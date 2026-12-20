@@ -147,6 +147,7 @@ label{font-weight:500;font-size:15px}
 input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid transparent;background:var(--field);color:var(--fink);width:100%}
 textarea{min-height:110px;resize:vertical}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+#mail{min-width:180px}
 .wa{background:var(--sat);color:#1e1416}
 .ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 #st{min-height:1.6em;margin-top:12px;color:var(--sat)}
@@ -642,7 +643,7 @@ main:focus{outline:none}
       <div class="row"><label for="f-msg">איך נוכל לעזור?</label><textarea id="f-msg" placeholder="היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין."></textarea></div>
       <div class="acts">
         <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
-        <a id="mail" class="btn wa" target="_blank" rel="noopener" hidden>שליחה במייל</a>
+        <a id="mail" class="btn wa" target="_blank" rel="noopener" hidden>שליחה</a>
         <button type="button" id="copy" class="btn ghost">העתקת ההודעה</button>
       </div>
       <p id="st" aria-live="polite"></p>
@@ -740,25 +741,30 @@ main:focus{outline:none}
     wa.hidden = !C.phone;
     if (C.phone) wa.href = 'https://wa.me/' + C.phone + '?text=' + encodeURIComponent(text());
     mail.hidden = !C.email;
+    mail.textContent = C.phone ? 'שליחה במייל' : 'שליחה';
+    $('copy').hidden = !!(C.email || C.phone);
     if (C.email) {
       mail.className = 'btn ' + (C.phone ? 'lt' : 'wa');
       const subj = $('f-role').value === 'caterers' ? 'פנייה מהאתר של משי: ספק הסעדה' : 'פנייה מהאתר של משי: מחפשים הסעדה';
       mail.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text());
     }
   }
-  $('mail').addEventListener('click', () => {
-    $('st').textContent = 'אם תוכנת המייל לא נפתחה, העתיקו את ההודעה ושלחו אותה אל ' + C.email;
-  });
+  function copyMsg(ok, fail) {
+    const t = text(), out = $('out'), st = $('st');
+    const fallback = () => { out.hidden = false; out.value = t; out.select(); st.textContent = fail; };
+    try {
+      navigator.clipboard.writeText(t).then(() => { out.hidden = true; st.textContent = ok; }, fallback);
+    } catch (err) { fallback(); }
+  }
+  $('mail').addEventListener('click', () => copyMsg(
+    'אם תוכנת המייל לא נפתחה, ההודעה כבר הועתקה: הדביקו ושלחו אותה אל ' + C.email,
+    'אם תוכנת המייל לא נפתחה, העתיקו את ההודעה שלמטה ושלחו אותה אל ' + C.email));
   $('form').addEventListener('input', e => { if (e.target.id === 'f-role') roleTouched = true; compose(); });
   $('form').addEventListener('change', compose);
   $('form').addEventListener('submit', e => e.preventDefault());
-  $('copy').addEventListener('click', () => {
-    const t = text(), out = $('out'), st = $('st');
-    const fallback = () => { out.hidden = false; out.value = t; out.select(); st.textContent = 'סמנו את ההודעה שלמטה, העתיקו ושלחו לנו.'; };
-    try {
-      navigator.clipboard.writeText(t).then(() => { out.hidden = true; st.textContent = 'ההודעה הועתקה. אפשר להדביק אותה בוואטסאפ או במייל.'; }, fallback);
-    } catch (err) { fallback(); }
-  });
+  $('copy').addEventListener('click', () => copyMsg(
+    'ההודעה הועתקה. אפשר להדביק אותה בוואטסאפ או במייל.',
+    'סמנו את ההודעה שלמטה, העתיקו ושלחו לנו.'));
 
   addEventListener('hashchange', show);
   show();
