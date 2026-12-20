@@ -157,6 +157,18 @@ textarea{min-height:110px;resize:vertical}
 .wa{background:var(--sat);color:#1e1416}
 .ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 #st{min-height:1.6em;margin-top:12px;color:var(--sat)}
+.fnote,.fpriv{font-size:15px;color:#eadde0;margin:0 0 16px}.fpriv{margin:14px 0 0}
+.err{margin:2px 0 0;color:#ffb4b4;font-size:15px;font-weight:500}
+.contact [aria-invalid=true]{border-color:#ff8a8a}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#send{min-width:180px}#send[disabled]{opacity:.75;cursor:progress}
+.sent{display:grid;justify-items:start;align-content:start;gap:10px;background:#ffffff10;border:1px solid #ffffff30;border-radius:18px;padding:30px 26px}
+.sent:focus{outline:none}
+.sent .ok{width:68px;height:68px;border-radius:50%;background:#23a05a;display:grid;place-items:center}
+.sent .ok svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40}
+@media(prefers-reduced-motion:no-preference){.sent .ok svg path{animation:draw .5s .15s ease-out both}}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.sent h3{font-size:30px;margin:6px 0 0;color:#fff}.sent p{margin:0 0 8px;font-size:18px}
 #out{margin-top:8px}
 .foot{background:var(--deep);color:#cbbcbf;font-size:14px;border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:22px}
 @media(min-width:900px){.top{position:sticky;top:0;z-index:5;background:linear-gradient(to left,var(--dA) 32%,var(--nA) 68%)}html{scroll-padding-top:84px}}
@@ -178,11 +190,11 @@ main:focus{outline:none}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sky-h{color-scheme:light;color:var(--ink);background:linear-gradient(to left,var(--dA) 32%,var(--nA) 68%)}
 .hero{position:relative}
-.still-btn{position:absolute;bottom:12px;right:max(12px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:0;background:#fffaf4e6;color:#1e1416;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004}
+.still-btn{position:absolute;bottom:12px;inset-inline-end:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:0;background:#fffaf4e6;color:#1e1416;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004}
 .still-btn svg{width:20px;height:20px;fill:currentColor}.still-btn .i-play,.still-btn[aria-pressed=true] .i-pause{display:none}.still-btn[aria-pressed=true] .i-play{display:block}
 @media(prefers-reduced-motion:reduce){.still-btn{display:none}}
-.a11y-fab{position:fixed;left:0;top:50%;transform:translateY(-50%);width:calc(46px + env(safe-area-inset-left,0px));height:56px;padding:0 0 0 env(safe-area-inset-left,0px);border-radius:0 14px 14px 0;border:2px solid #fff;border-left:0;background:#1e1416;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0004;z-index:10}
-.a11y-fab svg{width:28px;height:28px;fill:currentColor}
+.a11y-fab{position:fixed;inset-inline-start:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1e1416;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0005;z-index:10}
+.a11y-fab svg{width:30px;height:30px;fill:currentColor}
 .flink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 dialog.a11y{margin:0;inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:min(420px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 0 40px #0006;overflow:auto;overscroll-behavior:contain}
 dialog.a11y::backdrop{background:#0008}
@@ -712,13 +724,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <li>האתר מתאים את עצמו לכל גודל מסך, ואפשר להגדיל את העמוד עד 200% בלי לאבד תוכן.</li>
           <li>הטקסט בולט על הרקע, בתצוגה בהירה וגם בתצוגה כהה.</li>
           <li>לאיורים ולסמלים יש תיאור בטקסט, בשביל קוראי מסך.</li>
-          <li>האיור בראש העמוד זז. אפשר לעצור אותו בכפתור העצירה שבפינה הימנית התחתונה של האיור, ומי שהגדיר במכשיר "הפחתת תנועה" יקבל אתר בלי אנימציות.</li>
+          <li>האיור בראש העמוד זז. אפשר לעצור אותו בכפתור העצירה שבפינה השמאלית התחתונה של האיור, ומי שהגדיר במכשיר "הפחתת תנועה" יקבל אתר בלי אנימציות.</li>
           <li>לכל שדה בטופס יש תווית ברורה, והודעות הטופס מוקראות בקול.</li>
           <li>האתר נבדק בכלי בדיקה אוטומטיים ובבדיקה ידנית עם מקלדת.</li>
         </ul>
 
         <h2>הגדרות הנגישות באתר</h2>
-        <p>בכל עמוד יש כפתור "הגדרות נגישות": סמל הנגישות שבצד שמאל של המסך, וגם קישור בתחתית העמוד. בחלון שנפתח אפשר:</p>
+        <p>בכל עמוד יש כפתור "הגדרות נגישות": סמל הנגישות בפינה הימנית התחתונה של המסך, וגם קישור בתחתית העמוד. בחלון שנפתח אפשר:</p>
         <ul class="checks">
           <li>להגדיל את הטקסט בשלוש דרגות, עד 150%.</li>
           <li>להפעיל ניגודיות גבוהה: טקסט לבן על רקע שחור, וקישורים בצהוב.</li>
@@ -794,7 +806,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   </div>
 </main>
 
-<section id="contact" aria-labelledby="contact-t" class="band contact" data-phone="" data-email="meshismc12@gmail.com" data-person="">
+<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-phone="" data-email="meshismc12@gmail.com" data-person="">
   <div class="wrap cgrid">
     <div>
       <h2 id="contact-t">דברו איתנו</h2>
@@ -803,6 +815,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <p class="draft" id="draft" hidden>טיוטה: עוד לא הוזנו טלפון ומייל לחזרה.</p>
     </div>
     <form id="form" novalidate>
+      <p class="fnote">צריך רק שם, וטלפון או מייל כדי שנוכל לחזור אליכם.</p>
       <div class="row">
         <label for="f-role">אני פונה בתור</label>
         <select id="f-role">
@@ -812,22 +825,31 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         </select>
       </div>
       <div class="pair">
-        <div class="row"><label for="f-name">שם מלא</label><input id="f-name" autocomplete="name"></div>
+        <div class="row"><label for="f-name">שם מלא</label><input id="f-name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
         <div class="row"><label for="f-org">עסק או ארגון (אם יש)</label><input id="f-org" autocomplete="organization"></div>
       </div>
       <div class="pair">
-        <div class="row"><label for="f-tel">טלפון לחזרה</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
-        <div class="row"><label for="f-mail">אימייל לחזרה</label><input id="f-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+        <div class="row"><label for="f-tel">טלפון לחזרה</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
+        <div class="row"><label for="f-mail">אימייל לחזרה</label><input id="f-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" aria-describedby="e-mail"><p class="err" id="e-mail" hidden></p></div>
       </div>
       <div class="row"><label for="f-msg">איך נוכל לעזור?</label><textarea id="f-msg" placeholder="היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">לא למילוי</label><input id="f-hp" tabindex="-1" autocomplete="off"></div>
       <div class="acts">
-        <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
-        <a id="mail" class="btn wa" target="_blank" rel="noopener" hidden>שליחה</a>
-        <button type="button" id="copy" class="btn ghost">העתקת ההודעה</button>
+        <button type="submit" id="send" class="btn wa">שליחה</button>
+        <a id="wa" class="btn lt" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
+        <a id="mail" class="btn lt" target="_blank" rel="noopener" hidden>שליחה במייל</a>
+        <button type="button" id="copy" class="btn ghost" hidden>העתקת ההודעה</button>
       </div>
       <p id="st" aria-live="polite"></p>
       <textarea id="out" readonly hidden aria-label="ההודעה להעתקה"></textarea>
+      <p class="fpriv">הפרטים שתשאירו נשלחים אלינו במייל, ומשמשים רק כדי לחזור אליכם.</p>
     </form>
+    <div id="sent" class="sent" tabindex="-1" hidden>
+      <span class="ok" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M10 19.5l6.2 6.2L28.5 13"/></svg></span>
+      <h3>ההודעה נשלחה!</h3>
+      <p id="sent-t">תודה. קיבלנו את הפנייה, ונחזור אליכם בהקדם.</p>
+      <button type="button" class="btn ghost" id="again">לשליחת הודעה נוספת</button>
+    </div>
   </div>
 </section>
 <footer class="foot band">
@@ -954,19 +976,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     caterers: 'היי, אנחנו קייטרינג מהצפון ומספקים כ-300 מנות ביום. נשמח לשמוע על לקוחות חדשים ואיך עובדים איתכם.',
     services: 'היי, אנחנו פותחים בית קפה בחודשים הקרובים ומחפשים ליווי ברישוי ובציוד למטבח.'
   };
+  let failed = false;
+  function subject() {
+    return { caterers: 'פנייה מהאתר של משי: ספק הסעדה', services: 'פנייה מהאתר של משי: פתיחה או הרחבה של עסק' }[$('f-role').value] || 'פנייה מהאתר של משי: מחפשים הסעדה';
+  }
   function compose() {
     const wa = $('wa'), mail = $('mail');
     $('f-msg').placeholder = msgPh[$('f-role').value];
     wa.hidden = !C.phone;
     if (C.phone) wa.href = 'https://wa.me/' + C.phone + '?text=' + encodeURIComponent(text());
-    mail.hidden = !C.email;
-    mail.textContent = C.phone ? 'שליחה במייל' : 'שליחה';
-    $('copy').hidden = !!(C.email || C.phone);
-    if (C.email) {
-      mail.className = 'btn ' + (C.phone ? 'lt' : 'wa');
-      const subj = { caterers: 'פנייה מהאתר של משי: ספק הסעדה', services: 'פנייה מהאתר של משי: פתיחה או הרחבה של עסק' }[$('f-role').value] || 'פנייה מהאתר של משי: מחפשים הסעדה';
-      mail.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text());
-    }
+    mail.hidden = !(failed && C.email);
+    $('copy').hidden = !failed;
+    if (C.email) mail.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(text());
   }
   function copyMsg(ok, fail) {
     const t = text(), out = $('out'), st = $('st');
@@ -980,7 +1001,70 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     'אם תוכנת המייל לא נפתחה, העתיקו את ההודעה שלמטה ושלחו אותה אל ' + C.email));
   $('form').addEventListener('input', e => { if (e.target.id === 'f-role') roleTouched = true; compose(); });
   $('form').addEventListener('change', compose);
-  $('form').addEventListener('submit', e => e.preventDefault());
+  // send the form straight to the mailbox
+  const ENDPOINT = ct.dataset.endpoint.trim() || (C.email ? 'https://formsubmit.co/ajax/' + C.email : '');
+  function setErr(id, msg) {
+    const inp = $(id), e = $('e-' + id.slice(2));
+    e.textContent = msg || ''; e.hidden = !msg;
+    if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+  }
+  function validate() {
+    const g = id => $(id).value.trim();
+    const tel = g('f-tel').replace(/\D/g, ''), mail = g('f-mail');
+    const errs = [
+      ['f-name', g('f-name') ? '' : 'כתבו שם, כדי שנדע איך לפנות אליכם.'],
+      ['f-tel', tel && tel.length < 9 ? 'מספר הטלפון לא נראה תקין. בדקו שכתבתם את כל הספרות.' : (!tel && !mail ? 'השאירו טלפון או מייל, כדי שנוכל לחזור אליכם.' : '')],
+      ['f-mail', mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? 'כתובת המייל לא נראית תקינה.' : '']
+    ];
+    errs.forEach(([id, m]) => setErr(id, m));
+    const bad = errs.find(([, m]) => m);
+    if (bad) $(bad[0]).focus();
+    return !bad;
+  }
+  function done() {
+    const n = $('f-name').value.trim();
+    $('sent-t').textContent = (n ? 'תודה, ' + n + '. ' : 'תודה. ') + 'קיבלנו את הפנייה, ונחזור אליכם בהקדם.';
+    $('form').hidden = true; $('sent').hidden = false; $('sent').focus();
+  }
+  function fail(msg) {
+    failed = true; compose();
+    $('st').textContent = msg || 'לא הצלחנו לשלוח כרגע. אפשר לשלוח לנו את ההודעה במייל, בכפתור "שליחה במייל".';
+  }
+  let sending = false;
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending || !validate()) return;
+    if ($('f-hp').value) { done(); return; }
+    if (!ENDPOINT) { fail(); return; }
+    const send = $('send'), st = $('st'), g = id => $(id).value.trim();
+    sending = true; send.disabled = true; send.textContent = 'שולחים...'; st.textContent = 'שולחים את ההודעה...';
+    const body = {
+      _subject: subject(), _template: 'table', _captcha: 'false',
+      'פונה בתור': $('f-role').selectedOptions[0].textContent,
+      'שם': g('f-name'),
+      'עסק או ארגון': g('f-org') || '-',
+      'טלפון': g('f-tel') || '-',
+      'הודעה': g('f-msg') || '(לא נכתבה הודעה)'
+    };
+    if (g('f-mail')) body.email = g('f-mail');
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); }
+      else if (/activat/i.test(j.message || '')) fail('הטופס ממתין להפעלה: נשלח מייל הפעלה לתיבה של משי. בינתיים אפשר לשלוח לנו את ההודעה במייל.');
+      else fail();
+    } catch (err) { fail(); }
+    sending = false; send.disabled = false; send.textContent = 'שליחה';
+  });
+  $('again').addEventListener('click', () => {
+    const role = $('f-role').value;
+    $('form').reset(); $('f-role').value = role;
+    ['f-name', 'f-tel', 'f-mail'].forEach(id => setErr(id, ''));
+    failed = false; $('st').textContent = ''; $('out').hidden = true; compose();
+    $('sent').hidden = true; $('form').hidden = false; $('f-name').focus();
+  });
+  $('f-name').addEventListener('input', () => setErr('f-name', ''));
+  ['f-tel', 'f-mail'].forEach(id => $(id).addEventListener('input', () => { setErr('f-tel', ''); setErr('f-mail', ''); }));
   $('copy').addEventListener('click', () => copyMsg(
     'ההודעה הועתקה. אפשר להדביק אותה בוואטסאפ או במייל.',
     'סמנו את ההודעה שלמטה, העתיקו ושלחו לנו.'));
