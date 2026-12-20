@@ -633,7 +633,10 @@ main:focus{outline:none}
         <div class="row"><label for="f-name">שם מלא</label><input id="f-name" autocomplete="name"></div>
         <div class="row"><label for="f-org">עסק או ארגון (אם יש)</label><input id="f-org" autocomplete="organization"></div>
       </div>
-      <div class="row"><label for="f-tel">טלפון לחזרה</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+      <div class="pair">
+        <div class="row"><label for="f-tel">טלפון לחזרה</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div class="row"><label for="f-mail">אימייל לחזרה</label><input id="f-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+      </div>
       <div class="row"><label for="f-msg">איך נוכל לעזור?</label><textarea id="f-msg" placeholder="למשל: כ-40 עובדים, ארוחת צהריים בימים א׳-ה׳, כשר למהדרין"></textarea></div>
       <div class="acts">
         <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
@@ -721,7 +724,8 @@ main:focus{outline:none}
       g('f-org') && 'עסק או ארגון: ' + g('f-org'),
       roleTxt[$('f-role').value],
       g('f-msg'),
-      g('f-tel') && 'טלפון לחזרה: ' + g('f-tel')
+      g('f-tel') && 'טלפון לחזרה: ' + g('f-tel'),
+      g('f-mail') && 'אימייל לחזרה: ' + g('f-mail')
     ].filter(Boolean).join('\n');
   }
   function compose() {
