@@ -178,11 +178,11 @@ main:focus{outline:none}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sky-h{color-scheme:light;color:var(--ink);background:linear-gradient(to left,var(--dA) 32%,var(--nA) 68%)}
 .hero{position:relative}
-.still-btn{position:absolute;bottom:12px;inset-inline-end:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:0;background:#fffaf4e6;color:#1e1416;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004}
+.still-btn{position:absolute;bottom:12px;right:max(12px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:0;background:#fffaf4e6;color:#1e1416;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004}
 .still-btn svg{width:20px;height:20px;fill:currentColor}.still-btn .i-play,.still-btn[aria-pressed=true] .i-pause{display:none}.still-btn[aria-pressed=true] .i-play{display:block}
 @media(prefers-reduced-motion:reduce){.still-btn{display:none}}
-.a11y-fab{position:fixed;inset-inline-start:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1e1416;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0005;z-index:10}
-.a11y-fab svg{width:30px;height:30px;fill:currentColor}
+.a11y-fab{position:fixed;left:0;top:50%;transform:translateY(-50%);width:calc(46px + env(safe-area-inset-left,0px));height:56px;padding:0 0 0 env(safe-area-inset-left,0px);border-radius:0 14px 14px 0;border:2px solid #fff;border-left:0;background:#1e1416;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0004;z-index:10}
+.a11y-fab svg{width:28px;height:28px;fill:currentColor}
 .flink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 dialog.a11y{margin:0;inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:min(420px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 0 40px #0006;overflow:auto;overscroll-behavior:contain}
 dialog.a11y::backdrop{background:#0008}
@@ -712,13 +712,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <li>האתר מתאים את עצמו לכל גודל מסך, ואפשר להגדיל את העמוד עד 200% בלי לאבד תוכן.</li>
           <li>הטקסט בולט על הרקע, בתצוגה בהירה וגם בתצוגה כהה.</li>
           <li>לאיורים ולסמלים יש תיאור בטקסט, בשביל קוראי מסך.</li>
-          <li>האיור בראש העמוד זז. אפשר לעצור אותו בכפתור העצירה שבפינת האיור, ומי שהגדיר במכשיר "הפחתת תנועה" יקבל אתר בלי אנימציות.</li>
+          <li>האיור בראש העמוד זז. אפשר לעצור אותו בכפתור העצירה שבפינה הימנית התחתונה של האיור, ומי שהגדיר במכשיר "הפחתת תנועה" יקבל אתר בלי אנימציות.</li>
           <li>לכל שדה בטופס יש תווית ברורה, והודעות הטופס מוקראות בקול.</li>
           <li>האתר נבדק בכלי בדיקה אוטומטיים ובבדיקה ידנית עם מקלדת.</li>
         </ul>
 
         <h2>הגדרות הנגישות באתר</h2>
-        <p>בכל עמוד יש כפתור "הגדרות נגישות": סמל הנגישות בפינה הימנית התחתונה של המסך, וגם קישור בתחתית העמוד. בחלון שנפתח אפשר:</p>
+        <p>בכל עמוד יש כפתור "הגדרות נגישות": סמל הנגישות שבצד שמאל של המסך, וגם קישור בתחתית העמוד. בחלון שנפתח אפשר:</p>
         <ul class="checks">
           <li>להגדיל את הטקסט בשלוש דרגות, עד 150%.</li>
           <li>להפעיל ניגודיות גבוהה: טקסט לבן על רקע שחור, וקישורים בצהוב.</li>
