@@ -84,6 +84,9 @@ ul{margin:0;padding:0;list-style:none}
 .shade{fill:var(--shade);opacity:.35}.sun{fill:var(--sun)}.halo{fill:light-dark(#ffcf5c55,#ffb34733)}.moon{fill:var(--moon)}.mhalo{fill:light-dark(#ffffff47,#f4ecd61c)}.st{fill:var(--star)}.winl{fill:var(--winl)}.lbl.n{stroke:var(--lblbgn)}
 .steam{fill:none;stroke:var(--steam);stroke-width:7;stroke-linecap:round;opacity:.9}
 .tree{fill:var(--tree)}.treeh{fill:var(--treeh)}.trunk{fill:var(--trunk)}
+.cl{fill:#fffaf0;opacity:.85}.off{fill:#4d5079;opacity:0}.spk{fill:none;stroke:#231c1e;stroke-width:1.6}
+@media(prefers-reduced-motion:no-preference){.scene .st{animation:tw 3.4s ease-in-out infinite}.scene .st:nth-child(2n){animation-duration:4.6s;animation-delay:-1.2s}.scene .st:nth-child(3n){animation-duration:5.8s;animation-delay:-2.6s}.halo,.mhalo{transform-box:fill-box;transform-origin:center;animation:glow 5s ease-in-out infinite alternate}.mhalo{animation-duration:7s}.steam{animation:puff 3.6s ease-out infinite}.steam.s2{animation-delay:-1.2s}.steam.s3{animation-delay:-2.4s}.drive{animation:drive 14s linear -4.2s infinite}.bump{animation:bump .45s ease-in-out infinite}.spk{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}.drift{animation:drift 18s ease-in-out infinite alternate}.drift.d2{animation-duration:24s;animation-delay:-9s}.off{animation:lamp 11s ease infinite}.off.o2{animation-duration:17s;animation-delay:-6s}.off.o3{animation-duration:23s;animation-delay:-14s}.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}.sway.t2{animation-duration:5.5s;animation-delay:-2s}}
+@keyframes tw{50%{opacity:.25}}@keyframes glow{to{transform:scale(1.1)}}@keyframes puff{0%{transform:translateY(10px);opacity:0}25%{opacity:.9}100%{transform:translateY(-28px);opacity:0}}@keyframes drive{0%{transform:translateX(260px);opacity:0}6%,86%{opacity:1}92%,100%{transform:translateX(-560px);opacity:0}}@keyframes bump{50%{transform:translateY(-1.5px)}}@keyframes spin{to{transform:rotate(-360deg)}}@keyframes drift{to{transform:translateX(-46px)}}@keyframes lamp{0%,46%{opacity:0}50%,90%{opacity:1}94%,100%{opacity:0}}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 .van{fill:#fffaf4}.glass{fill:#9cc1da}.tire{fill:#231c1e}.hub{fill:#bdb3b0}.vred{fill:#b3202e}
 .vlbl{font:400 21px var(--fh);fill:#b3202e;text-anchor:middle}
 .edge{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2}
@@ -222,26 +225,32 @@ main:focus{outline:none}
     </div>
   </div>
 
-  <svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="איור: מטבח של קייטרינג, רכב חלוקה של משי בדרך, ובניינים של לקוחות: מפעל, משרד ובית ספר. בצד אחד שמש, ובצד השני ירח וכוכבים">
+  <svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="איור: מטבח של קייטרינג, רכב חלוקה של משי בדרך, ובניינים של לקוחות: מפעל, משרד ובית ספר. בצד אחד שמש ועננים, ובצד השני ירח וכוכבים">
     <defs>
       <pattern id="wp" x="454" y="224" width="17" height="24" patternUnits="userSpaceOnUse"><rect class="winl" width="11" height="15" rx="1"/></pattern>
       <pattern id="wq" x="546" y="330" width="30" height="30" patternUnits="userSpaceOnUse"><rect class="win" width="18" height="18" rx="2"/></pattern>
       <radialGradient id="ng"><stop offset="0" stop-color="#1a1644" stop-opacity=".85"/><stop offset=".5" stop-color="#262060" stop-opacity=".6"/><stop offset=".95" stop-color="#2a2462" stop-opacity="0"/></radialGradient>
       <radialGradient id="dg"><stop offset="0" stop-color="#fff3b8" stop-opacity=".9"/><stop offset=".55" stop-color="#ffe08a" stop-opacity=".4"/><stop offset=".95" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="nl" gradientUnits="userSpaceOnUse" x1="-1100" y1="0" x2="-100" y2="0"><stop offset="0" stop-color="#1a1644" stop-opacity=".45"/><stop offset=".65" stop-color="#1a1644" stop-opacity=".45"/><stop offset="1" stop-color="#1a1644" stop-opacity="0"/></linearGradient>
+      <linearGradient id="nlv" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="340"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="nlm" maskUnits="userSpaceOnUse" x="-1100" y="236" width="1000" height="264"><rect x="-1100" y="236" width="1000" height="264" fill="url(#nlv)"/></mask>
       <pattern id="stripe" width="16" height="20" patternUnits="userSpaceOnUse"><rect width="8" height="20" fill="#fff6ec"/></pattern>
     </defs>
         <g>
-      <circle class="st" cx="60" cy="110" r="2.5"/><circle class="st" cx="120" cy="60" r="2.5"/><circle class="st" cx="170" cy="150" r="2"/><circle class="st" cx="225" cy="95" r="2"/><circle class="st" cx="260" cy="40" r="2.5"/><circle class="st" cx="405" cy="52" r="2.5"/><circle class="st" cx="420" cy="160" r="2"/><circle class="st" cx="470" cy="96" r="2.5"/><circle class="st" cx="545" cy="138" r="2"/><circle class="st" cx="560" cy="42" r="2"/>
+      <circle class="st" cx="60" cy="110" r="2.5"/><circle class="st" cx="120" cy="60" r="2.5"/><circle class="st" cx="170" cy="150" r="2"/><circle class="st" cx="225" cy="95" r="2"/><circle class="st" cx="260" cy="40" r="2.5"/><circle class="st" cx="405" cy="52" r="2.5"/><circle class="st" cx="420" cy="160" r="2"/><circle class="st" cx="470" cy="96" r="2.5"/><circle class="st" cx="545" cy="138" r="2"/><circle class="st" cx="560" cy="42" r="2"/><circle class="st" cx="-50" cy="90" r="2.5"/><circle class="st" cx="-130" cy="160" r="2"/><circle class="st" cx="-210" cy="55" r="2.5"/><circle class="st" cx="-320" cy="125" r="2"/><circle class="st" cx="-420" cy="70" r="2.5"/><circle class="st" cx="-530" cy="165" r="2"/><circle class="st" cx="-640" cy="95" r="2.5"/><circle class="st" cx="-760" cy="140" r="2"/><circle class="st" cx="-880" cy="60" r="2.5"/>
     </g>
     <mask id="cres"><rect x="250" y="40" width="160" height="160" fill="#fff"/><circle cx="347" cy="106" r="36" fill="#000"/></mask>
     <circle class="mhalo" cx="330" cy="120" r="66"/>
     <circle class="moon" cx="330" cy="120" r="40" mask="url(#cres)"/>
     <circle class="halo" cx="870" cy="132" r="92"/>
     <circle class="sun" cx="870" cy="132" r="50"/>
-    <path class="h1" d="M0 290 C120 250 230 280 340 262 C470 240 560 282 690 258 C820 236 930 272 1040 250 C1110 238 1160 252 1200 258 V500 H0Z"/>
-    <path class="h2" d="M0 335 C140 300 260 338 400 318 C540 298 640 336 790 314 C930 294 1050 326 1200 306 V500 H0Z"/>
-    <path class="h3" d="M0 392 C300 380 700 398 1200 386 V500 H0Z"/>
+    <g transform="translate(730 62)"><g class="drift"><rect class="cl" x="-26" y="-8" width="92" height="22" rx="11"/><circle class="cl" cx="0" cy="-8" r="14"/><circle class="cl" cx="24" cy="-16" r="20"/><circle class="cl" cx="48" cy="-6" r="14"/></g></g>
+    <g transform="translate(1080 150) scale(.75)"><g class="drift d2"><rect class="cl" x="-26" y="-8" width="92" height="22" rx="11"/><circle class="cl" cx="0" cy="-8" r="14"/><circle class="cl" cx="24" cy="-16" r="20"/><circle class="cl" cx="48" cy="-6" r="14"/></g></g>
+    <path class="h1" d="M-1100 268 C-950 244 -800 282 -650 266 S-380 248 -240 296 S-120 330 0 290 C120 250 230 280 340 262 C470 240 560 282 690 258 C820 236 930 272 1040 250 C1110 238 1160 252 1200 258 C1240 264 1330 270 1450 256 S1700 236 1850 250 S2100 268 2300 252 V500 H-1100Z"/>
+    <path class="h2" d="M-1100 320 C-900 300 -750 336 -600 322 S-300 296 -200 330 S-140 370 0 335 C140 300 260 338 400 318 C540 298 640 336 790 314 C930 294 1050 326 1200 306 C1350 286 1450 320 1600 312 S1900 290 2050 310 S2200 320 2300 312 V500 H-1100Z"/>
+    <path class="h3" d="M-1100 388 C-700 384 -300 404 0 392 C300 380 700 398 1200 386 C1700 374 2000 392 2300 386 V500 H-1100Z"/>
     <ellipse cx="200" cy="360" rx="560" ry="160" fill="url(#ng)" opacity=".7"/>
+    <rect x="-1100" y="236" width="1000" height="264" fill="url(#nl)" mask="url(#nlm)"/>
 
     <!-- factory -->
     <g class="dest">
@@ -250,7 +259,7 @@ main:focus{outline:none}
       <path class="w2" d="M410 320 L430 310 L430 392 L410 398Z"/>
       <path class="roof" d="M240 322 L240 294 L296 320 L296 294 L353 320 L353 294 L410 320 L430 310 L410 322Z"/>
       <path class="edge" d="M240 294 L296 320 M296 294 L353 320 M353 294 L410 320"/>
-      <rect class="winl" x="252" y="338" width="18" height="22" rx="2"/><rect class="winl" x="282" y="338" width="18" height="22" rx="2"/><rect class="winl" x="312" y="338" width="18" height="22" rx="2"/><rect class="winl" x="342" y="338" width="18" height="22" rx="2"/>
+      <rect class="winl" x="252" y="338" width="18" height="22" rx="2"/><rect class="winl" x="282" y="338" width="18" height="22" rx="2"/><rect class="winl" x="312" y="338" width="18" height="22" rx="2"/><rect class="winl" x="342" y="338" width="18" height="22" rx="2"/><rect class="off o2" x="312" y="338" width="18" height="22" rx="2"/>
       <rect class="door" x="374" y="358" width="26" height="40"/>
       <text class="lbl n" x="325" y="272">מפעל</text>
     </g>
@@ -262,6 +271,7 @@ main:focus{outline:none}
       <rect class="roof" x="442" y="204" width="66" height="10"/>
       <path class="roof" d="M508 204 L524 196 L524 206 L508 214Z"/>
       <rect x="450" y="220" width="54" height="166" fill="url(#wp)"/>
+      <rect class="off" x="471" y="248" width="11" height="15" rx="1"/><rect class="off o3" x="454" y="320" width="11" height="15" rx="1"/><rect class="off o2" x="488" y="296" width="11" height="15" rx="1"/>
       <rect class="door" x="466" y="372" width="22" height="26"/>
       <text class="lbl n" x="482" y="184">משרד</text>
     </g>
@@ -281,13 +291,14 @@ main:focus{outline:none}
       <text class="lbl" x="600" y="258">בית ספר</text>
     </g>
     <!-- trees -->
-    <rect class="trunk" x="219" y="372" width="6" height="26"/><circle class="tree" cx="222" cy="362" r="19"/><circle class="treeh" cx="215" cy="355" r="9"/>
-    <rect class="trunk" x="785" y="370" width="7" height="28"/><circle class="tree" cx="788" cy="358" r="21"/><circle class="treeh" cx="780" cy="351" r="10"/>
+    <g class="sway"><rect class="trunk" x="219" y="372" width="6" height="26"/><circle class="tree" cx="222" cy="362" r="19"/><circle class="treeh" cx="215" cy="355" r="9"/></g>
+    <g class="sway t2"><rect class="trunk" x="785" y="370" width="7" height="28"/><circle class="tree" cx="788" cy="358" r="21"/><circle class="treeh" cx="780" cy="351" r="10"/></g>
     <!-- kitchen -->
     <g class="kit">
       <path class="shade" d="M952 398 L972 390 L1030 398 L1004 406Z"/>
       <path class="steam" d="M927 238 C915 222 940 210 928 192 C918 178 936 168 930 150"/>
-      <path class="steam" d="M944 232 C956 216 934 204 948 186" style="opacity:.6"/>
+      <path class="steam s2" d="M944 232 C956 216 934 204 948 186"/>
+      <path class="steam s3" d="M922 236 C934 220 912 208 926 190"/>
       <rect class="roof" x="918" y="250" width="18" height="46"/>
       <rect x="913" y="244" width="28" height="7" fill="var(--door)"/>
       <rect class="w1" x="812" y="300" width="140" height="98"/>
@@ -301,19 +312,21 @@ main:focus{outline:none}
       <rect class="door" x="920" y="352" width="24" height="46"/>
       <text class="lbl" x="862" y="270">קייטרינג</text>
     </g>
-    <path class="road" d="M0 418 C300 410 700 430 1200 414 V452 C700 466 300 446 0 454Z"/>
-    <path class="dash" d="M0 436 C300 428 700 448 1200 433"/>
-    <path class="h4" d="M0 474 C400 464 800 480 1200 468 V500 H0Z"/>
+    <path class="road" d="M-1100 422 C-600 430 -300 426 0 418 C300 410 700 430 1200 414 C1700 398 2000 420 2300 414 V452 C2000 458 1700 438 1200 452 C700 466 300 446 0 454 C-300 462 -600 450 -1100 458Z"/>
+    <path class="dash" d="M-1100 440 C-600 448 -300 444 0 436 C300 428 700 448 1200 433 C1700 418 2000 438 2300 433"/>
+    <path class="h4" d="M-1100 470 C-700 482 -400 484 0 474 C400 464 800 480 1200 468 C1600 456 2000 470 2300 466 V500 H-1100Z"/>
     <!-- van -->
-    <g>
+    <g class="drive">
       <ellipse class="shade" cx="740" cy="450" rx="62" ry="6" style="opacity:.5"/>
+      <g class="bump">
       <rect class="van" x="712" y="392" width="82" height="48" rx="5"/>
       <path class="van" d="M714 402 L698 404 Q688 406 686 414 L684 440 L714 440Z"/>
       <path class="glass" d="M710 407 L699 409 Q692 411 691 420 L710 420Z"/>
       <rect class="vred" x="712" y="428" width="82" height="5"/>
       <text class="vlbl" x="754" y="420">משי</text>
-      <circle class="tire" cx="702" cy="442" r="10"/><circle class="hub" cx="702" cy="442" r="4"/>
-      <circle class="tire" cx="774" cy="442" r="10"/><circle class="hub" cx="774" cy="442" r="4"/>
+      </g>
+      <circle class="tire" cx="702" cy="442" r="10"/><circle class="hub" cx="702" cy="442" r="4"/><path class="spk" d="M702 437.5v9M697.5 442h9"/>
+      <circle class="tire" cx="774" cy="442" r="10"/><circle class="hub" cx="774" cy="442" r="4"/><path class="spk" d="M774 437.5v9M769.5 442h9"/>
     </g>
   </svg>
 </section>
@@ -857,6 +870,14 @@ main:focus{outline:none}
   $('copy').addEventListener('click', () => copyMsg(
     'ההודעה הועתקה. אפשר להדביק אותה בוואטסאפ או במייל.',
     'סמנו את ההודעה שלמטה, העתיקו ושלחו לנו.'));
+
+  const scene = document.querySelector('.scene');
+  const fitScene = () => {
+    const r = scene.getBoundingClientRect();
+    scene.setAttribute('preserveAspectRatio', 'xMidYMax ' + (r.width > r.height * 2.4 ? 'meet' : 'slice'));
+  };
+  addEventListener('resize', fitScene);
+  fitScene();
 
   addEventListener('hashchange', show);
   show();
