@@ -637,7 +637,7 @@ main:focus{outline:none}
         <div class="row"><label for="f-tel">טלפון לחזרה</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
         <div class="row"><label for="f-mail">אימייל לחזרה</label><input id="f-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
       </div>
-      <div class="row"><label for="f-msg">איך נוכל לעזור?</label><textarea id="f-msg" placeholder="למשל: כ-40 עובדים, ארוחת צהריים בימים א׳-ה׳, כשר למהדרין"></textarea></div>
+      <div class="row"><label for="f-msg">איך נוכל לעזור?</label><textarea id="f-msg" placeholder="היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין."></textarea></div>
       <div class="acts">
         <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
         <a id="mail" class="btn wa" target="_blank" rel="noopener" hidden>שליחה במייל</a>
@@ -728,8 +728,13 @@ main:focus{outline:none}
       g('f-mail') && 'אימייל לחזרה: ' + g('f-mail')
     ].filter(Boolean).join('\n');
   }
+  const msgPh = {
+    clients: 'היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין.',
+    caterers: 'היי, אנחנו קייטרינג מהצפון ומספקים כ-300 מנות ביום. נשמח לשמוע על לקוחות חדשים ואיך עובדים איתכם.'
+  };
   function compose() {
     const wa = $('wa'), mail = $('mail');
+    $('f-msg').placeholder = msgPh[$('f-role').value];
     wa.hidden = !C.phone;
     if (C.phone) wa.href = 'https://wa.me/' + C.phone + '?text=' + encodeURIComponent(text());
     mail.hidden = !C.email;
