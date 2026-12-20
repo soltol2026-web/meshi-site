@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>משי אס.אמ.סי | מכירות, שיווק וייעוץ לעולם ההסעדה</title>
-<meta name="claude:search" content="אתר החברה של משי אס.אמ.סי, עם לוגו של סרטי משי באדום וזהב. חברת מכירות, שיווק וייעוץ להסעדה בכל הארץ, שמחברת בין קייטרינגים וספקי הסעדה לבין מפעלים, משרדים, מוסדות חינוך, ישיבות, מכרזים ולקוחות פרטיים. יש בו עמוד ללקוחות (עסקים, מוסדות ואירועים) ועמוד לספקי הסעדה, כל אחד עם &quot;למה צריך אותנו&quot; ושאלות נפוצות, עמוד מי אנחנו, וטופס פנייה שמכין הודעה למייל או לוואטסאפ, והצהרת נגישות. בראש העמוד איור של יום ולילה: שמש מעל המטבח בצד ימין, וירח וכוכבים מעל המפעל והמשרד בצד שמאל, עם רכב חלוקה ובנייני לקוחות על רקע הרים. Company website, landing page, catering brokerage.">
+<meta name="claude:search" content="אתר החברה של משי אס.אמ.סי, עם לוגו של סרטי משי באדום וזהב. חברת מכירות, שיווק וייעוץ להסעדה בכל הארץ, שמחברת בין קייטרינגים וספקי הסעדה לבין מפעלים, משרדים, מוסדות חינוך, ישיבות, מכרזים ולקוחות פרטיים. יש בו עמוד ללקוחות (עסקים, מוסדות ואירועים), עמוד לספקי הסעדה ועמוד שירותים לעסקי הסעדה שנפתחים או מתרחבים (שישה שלבים: תוכנית עסקית, מימון, תכנון וציוד, רישוי, לקוחות וליווי, עם אנשי המקצוע בכל שלב), כל אחד עם &quot;למה צריך אותנו&quot; ושאלות נפוצות, עמוד מי אנחנו, וטופס פנייה שמכין הודעה למייל או לוואטסאפ, והצהרת נגישות. בראש העמוד איור של יום ולילה: שמש מעל המטבח בצד ימין, וירח וכוכבים מעל המפעל והמשרד בצד שמאל, עם רכב חלוקה ובנייני לקוחות על רקע הרים. Company website, landing page, catering brokerage.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="description" content="מכירות, שיווק וייעוץ לעולם ההסעדה. מחברים בין קייטרינגים וספקי הסעדה ללקוחות בכל הארץ, ומלווים יד ביד לכל אורך ההתקשרות.">
 <meta property="og:url" content="https://meshismc.co.il/">
@@ -77,7 +77,7 @@ ul{margin:0;padding:0;list-style:none}
 .hero{padding-bottom:8px}
 .scene{display:block;width:100%;height:clamp(260px,40vw,500px)}
 .lbl{font:500 26px var(--fb);fill:var(--ink);stroke:var(--lblbg);stroke-width:8px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}
-:root[data-v=clients] .dest .lbl,:root[data-v=caterers] .kit .lbl{fill:var(--hl)}
+:root[data-v=clients] .dest .lbl,:root[data-v=caterers] .kit .lbl,:root[data-v=services] .kit .lbl{fill:var(--hl)}
 .h1{fill:var(--h1)}.h2{fill:var(--h2)}.h3{fill:var(--h3)}.h4{fill:var(--h4)}
 .road{fill:var(--road)}.dash{fill:none;stroke:var(--dash);stroke-width:3;stroke-dasharray:18 16}
 .w1{fill:var(--w1)}.w2{fill:var(--w2)}.roof{fill:var(--roof)}.win{fill:var(--win)}.door{fill:var(--door)}
@@ -118,6 +118,8 @@ ul{margin:0;padding:0;list-style:none}
 .checks li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--hl);font-weight:700}
 .redband{background:var(--red);color:#fff}
 .redband .lead{color:#fff}
+.steps .pro{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink)}.pro b{display:inline;font-size:inherit;margin:0;color:var(--hl);font-weight:500}
+.steps.six{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .tag{display:inline-block;background:var(--sat);color:#1e1416;border-radius:999px;padding:3px 14px;font-weight:500;font-size:15px;margin-bottom:14px}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 48px;margin-top:28px}
 .offer h3{color:var(--hl)}
@@ -180,6 +182,7 @@ main:focus{outline:none}
     <a href="#home">ראשי</a>
     <a href="#clients">ללקוחות</a>
     <a href="#caterers">לספקי הסעדה</a>
+    <a href="#services">שירותים</a>
     <a href="#about">מי אנחנו</a>
     <a href="#contact" class="go" data-go="contact">צרו קשר</a>
   </nav>
@@ -202,6 +205,11 @@ main:focus{outline:none}
       <h1>לקוחות חדשים<br> לעסק ההסעדה שלכם</h1>
       <p class="lead">קייטרינג, חברת הסעדה, מסעדה או ספק כיבוד? משי מאתרת מכרזים, בקשות להצעות מחיר ולקוחות פרטיים, ומביאה אותם לספק שמתאים להם. אין דמי הצטרפות. משלמים רק על לקוח שחתם אצלכם.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#k-what" data-go="k-what">למה צריך אותנו</a></div>
+    </div>
+    <div data-view="services" hidden>
+      <h1>פותחים או מרחיבים<br> עסק הסעדה?</h1>
+      <p class="lead">כתובת אחת לכל מה שעסק הסעדה צריך. מהתוכנית העסקית ועד הלקוחות הראשונים, משי מחברת אתכם לאנשי מקצוע שבחרנו בקפידה, ומלווה אתכם לאורך כל&nbsp;הדרך.</p>
+      <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#s-steps" data-go="s-steps">איך זה עובד</a></div>
     </div>
     <div data-view="about" hidden>
       <h1>מי אנחנו</h1>
@@ -360,6 +368,19 @@ main:focus{outline:none}
           <p>מחיר נכון, לא רק מחיר נמוך. אנחנו מוצאים לכל לקוח ספק שנותן אוכל טוב ושירות אמין במחיר הוגן, שמתאים לתקציב שלו. הצעה שנבנית רק סביב המחיר הכי נמוך לא פעם מתקשה להחזיק: האיכות יורדת, הלקוח מתאכזב וההתקשרות נגמרת מוקדם. אנחנו בונים התקשרויות שמחזיקות לאורך שנים, כי הן טובות לשני הצדדים.</p>
           <p>משי פועלת בכל תחומי ההסעדה ובכל הארץ: הסעדה מוסדית, מכרזים ציבוריים, חברות ומשרדים, אירועים ולקוחות פרטיים, ועוד.</p>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band redband">
+      <div class="wrap two">
+        <div>
+          <span class="tag">שירותים לעסקי הסעדה</span>
+          <h2>פותחים או מרחיבים<br> עסק הסעדה?</h2>
+        </div>
+        <div>
+          <p class="lead">יש לנו אנשי מקצוע לכל שלב: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. כתובת אחת, מהתוכנית העסקית ועד&nbsp;הלקוחות.</p>
+          <a class="btn lt" href="#services">לכל השירותים</a>
         </div>
       </div>
     </section>
@@ -531,11 +552,79 @@ main:focus{outline:none}
           <details><summary>מה אם הלקוח כבר מוכר לנו?</summary><p>כשאנחנו מעבירים לכם לקוח, אתם יכולים להודיע לנו תוך 3 ימי עסקים שהוא כבר שלכם. במקרה כזה לא משלמים עליו עמלה.</p></details>
           <details><summary>אתם עובדים גם עם המתחרים שלנו?</summary><p>כן, אנחנו עובדים עם כמה קייטרינגים וספקי הסעדה. כל הזדמנות מגיעה לספק שהכי מתאים לה, לפי אזור, כשרות, היקף וסוג הלקוח.</p></details>
           <details><summary>מה עם מכרזים ציבוריים?</summary><p>בכל מכרז בודקים קודם שאין בו איסור על תשלום עמלה לגורם שלישי. אם יש, מסכמים איתכם מראש איך עובדים במכרז הזה.</p></details>
+          <details><summary>צריכים גם ציוד, מימון או רישוי?</summary><p>כן. יש לנו אנשי מקצוע לכל שלב: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. הכול מפורט ב<a href="#services">עמוד השירותים</a>.</p></details>
           <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
         </div>
       </div>
     </section>
   </div>
+  <!-- שירותים לעסקי הסעדה -->
+  <div data-view="services" hidden>
+    <section class="band" id="s-steps">
+      <div class="wrap">
+        <h2>הדרך שלכם, שלב אחרי שלב</h2>
+        <p class="lead">לוקחים רק את מה שצריך, או את כל הדרך. בכל שלב יש לנו אנשי מקצוע מהתחום, שאנחנו עובדים איתם ובודקים: אדריכלים, יועצים פיננסיים וכלכליים, מומחי רישוי ועוד. משי מתאמת ביניהם&nbsp;בשבילכם.</p>
+        <ol class="steps six" style="padding:0;list-style:none">
+          <li><b>תוכנית עסקית</b><span>קונספט, תקציב, תמחור ותחזית, ותוכנית פעולה חכמה לפתיחה או להרחבה.</span><span class="pro"><b>מי איתכם:</b> יועצים עסקיים וכלכליים, שבונים תוכניות עסקיות לעסקי הסעדה.</span></li>
+          <li><b>מימון וליווי מול הבנק</b><span>תוכנית פיננסית נכונה, הלוואות ומימון בתנאים שמתאימים לעסק, וליווי מול הבנקים.</span><span class="pro"><b>מי איתכם:</b> יועצים פיננסיים וכלכליים, ומומחים למימון ולהלוואות לעסקים.</span></li>
+          <li><b>תכנון, הקמה וציוד</b><span>תכנון המקום והמטבח, תנורים וכל הציוד התעשייתי, עם התקנה ושירות.</span><span class="pro"><b>מי איתכם:</b> אדריכלים ומתכנני מטבחים מקצועיים, וספקי ציוד תעשייתי.</span></li>
+          <li><b>רישיונות ואישורים</b><span>ליווי בהוצאת רישיון עסק ובכל האישורים שעסק מזון צריך.</span><span class="pro"><b>מי איתכם:</b> מומחים לרישוי עסקים, שמכירים את הדרישות של עסקי מזון.</span></li>
+          <li><b>לקוחות ושיווק</b><span>כאן משי בבית: מביאים לקוחות, מכרזים והתקשרויות קבועות.</span><span class="pro"><b>מי איתכם:</b> הצוות של משי, עם יותר מ-10 שנים בתחום.</span></li>
+          <li><b>ליווי לאורך כל הדרך</b><span>נשארים איתכם גם אחרי הפתיחה, ושומרים על הקשר עם הלקוחות.</span><span class="pro"><b>מי איתכם:</b> משי, מהשיחה הראשונה ועד הרבה אחרי הפתיחה.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band soft">
+      <div class="wrap">
+        <h2>למי זה מתאים</h2>
+        <ul class="segs">
+          <li><b>עסק חדש שנפתח</b><span>מסעדה, בית קפה או קייטרינג בהקמה.</span></li>
+          <li><b>קייטרינג שמתרחב</b><span>זכיתם בהתקשרות גדולה, וצריך עוד ציוד, מימון או רישוי.</span></li>
+          <li><b>מוסד שמקים מטבח</b><span>חדר אוכל או מטבחון במפעל, בישיבה או בבית ספר.</span></li>
+          <li><b>עסק שרוצה לשדרג</b><span>מטבח חדש, מקום גדול יותר או קו מוצרים חדש.</span></li>
+          <li><b>רשת שפותחת סניף</b><span>סניף נוסף, או מטבח מרכזי שמשרת כמה סניפים.</span></li>
+          <li><b>מאפיות ויצרני מזון</b><span>מאפייה, קונדיטוריה או מפעל מזון קטן שרוצה לגדול.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>למה דרך משי</h2>
+        <div class="offer">
+          <div><h3>כתובת אחת</h3><p>לא צריך לחפש ולתאם בין חמישה אנשי מקצוע. מדברים עם משי, ואנחנו מחברים את כל הקצוות.</p></div>
+          <div><h3>אנשי מקצוע שנבחרו בקפידה</h3><p>אדריכלים, יועצים פיננסיים, מומחי רישוי וספקי ציוד: עובדים רק עם מי שבדקנו ושאנחנו סומכים עליו. ואם משהו לא מסתדר, אנחנו שם.</p></div>
+          <div><h3>מכירים את התחום מבפנים</h3><p>יותר מ-10 שנים בהסעדה ובקמעונאות. יודעים מה עסק מזון צריך, ומה עלול לעכב אותו.</p></div>
+          <div><h3>גם לקוחות, לא רק פתיחה</h3><p>כשהעסק מוכן, משי גם מביאה לו לקוחות. זה מה שמבדיל אותנו.</p></div>
+          <div><h3>חוסכים זמן וטעויות</h3><p>עברנו את הדרך הזאת עם עסקים אחרים. יודעים איפה נתקעים, ואיך לא להיתקע.</p></div>
+          <div><h3>הכול בכתב</h3><p>מקבלים הצעה מסודרת לפני שמתחילים, ויודעים מראש מי עושה מה.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band redband">
+      <div class="wrap two">
+        <h2>מתחילים בשיחה אחת</h2>
+        <div>
+          <p class="lead">ספרו לנו איפה אתם עומדים ולאן אתם רוצים להגיע. נבנה איתכם את הדרך, ונחבר אתכם לאנשים הנכונים בכל&nbsp;שלב.</p>
+          <a class="btn lt" href="#contact" data-go="contact">לשיחת היכרות</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band soft">
+      <div class="wrap">
+        <h2>שאלות נפוצות</h2>
+        <div class="faq">
+          <details><summary>צריך רק שירות אחד. אפשר?</summary><p>כן. אפשר לקחת רק את מה שצריך, למשל רק ציוד או רק רישוי, ואפשר את כל הדרך.</p></details>
+          <details><summary>מי נותן את השירות בפועל?</summary><p>אנשי מקצוע שמשי עובדת איתם בקביעות, כל אחד בתחום שלו: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. משי מחברת, מתאמת ומלווה אתכם לאורך כל הדרך.</p></details>
+          <details><summary>כבר יש לנו עסק פעיל. זה רלוונטי?</summary><p>בהחלט. דווקא עסק שמתרחב צריך לא פעם ציוד, מימון או רישוי חדש, וגם לקוחות כדי שההרחבה תשתלם.</p></details>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- הצהרת נגישות -->
   <div data-view="access" hidden>
     <section class="band">
@@ -630,6 +719,7 @@ main:focus{outline:none}
         <select id="f-role">
           <option value="clients">עסק, מוסד או לקוח פרטי שצריך הסעדה</option>
           <option value="caterers">קייטרינג או ספק הסעדה</option>
+          <option value="services">עסק שנפתח או מתרחב</option>
         </select>
       </div>
       <div class="pair">
@@ -663,7 +753,7 @@ main:focus{outline:none}
 
 <script>
 {
-  const V = ['home', 'clients', 'caterers', 'about', 'access'];
+  const V = ['home', 'clients', 'caterers', 'services', 'about', 'access'];
   const $ = id => document.getElementById(id);
   const ct = $('contact');
   const C = { phone: ct.dataset.phone.replace(/\D/g, ''), email: ct.dataset.email.trim(), person: ct.dataset.person.trim() };
@@ -679,7 +769,7 @@ main:focus{outline:none}
     document.querySelectorAll('.links a').forEach(a => {
       if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if ((v === 'clients' || v === 'caterers') && !roleTouched) $('f-role').value = v;
+    if ((v === 'clients' || v === 'caterers' || v === 'services') && !roleTouched) $('f-role').value = v;
     compose();
     scrollTo(0, 0);
   }
@@ -717,7 +807,8 @@ main:focus{outline:none}
 
   const roleTxt = {
     clients: 'אנחנו מחפשים הסעדה ונשמח לקבל הצעה.',
-    caterers: 'אנחנו עסק בתחום ההסעדה ונשמח לשמוע על שיתוף פעולה.'
+    caterers: 'אנחנו עסק בתחום ההסעדה ונשמח לשמוע על שיתוף פעולה.',
+    services: 'אנחנו פותחים או מרחיבים עסק הסעדה ונשמח לשמוע איך תוכלו לעזור.'
   };
   function text() {
     const g = id => $(id).value.trim();
@@ -733,7 +824,8 @@ main:focus{outline:none}
   }
   const msgPh = {
     clients: 'היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין.',
-    caterers: 'היי, אנחנו קייטרינג מהצפון ומספקים כ-300 מנות ביום. נשמח לשמוע על לקוחות חדשים ואיך עובדים איתכם.'
+    caterers: 'היי, אנחנו קייטרינג מהצפון ומספקים כ-300 מנות ביום. נשמח לשמוע על לקוחות חדשים ואיך עובדים איתכם.',
+    services: 'היי, אנחנו פותחים בית קפה בחודשים הקרובים ומחפשים ליווי ברישוי ובציוד למטבח.'
   };
   function compose() {
     const wa = $('wa'), mail = $('mail');
@@ -745,7 +837,7 @@ main:focus{outline:none}
     $('copy').hidden = !!(C.email || C.phone);
     if (C.email) {
       mail.className = 'btn ' + (C.phone ? 'lt' : 'wa');
-      const subj = $('f-role').value === 'caterers' ? 'פנייה מהאתר של משי: ספק הסעדה' : 'פנייה מהאתר של משי: מחפשים הסעדה';
+      const subj = { caterers: 'פנייה מהאתר של משי: ספק הסעדה', services: 'פנייה מהאתר של משי: פתיחה או הרחבה של עסק' }[$('f-role').value] || 'פנייה מהאתר של משי: מחפשים הסעדה';
       mail.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text());
     }
   }
