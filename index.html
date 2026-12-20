@@ -97,7 +97,7 @@ ul{margin:0;padding:0;list-style:none}
 .pane>div{max-width:560px}
 .pane.r{background:var(--red)}.pane.d{background:var(--deep)}
 .pane .who{font-weight:500;opacity:.85;margin-bottom:6px}
-.stmt{max-width:860px}.stmt h2{font-size:clamp(24px,2.6vw,30px);margin-top:1.4em}.stmt h2:first-child{margin-top:0}.stmt .checks{margin-bottom:1em}
+.stmt{max-width:860px}.stmt kbd{font:600 .85em/1.4 ui-monospace,Menlo,Consolas,monospace;padding:.05em .45em;border:1px solid var(--mute);border-bottom-width:2px;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}.stmt h2{font-size:clamp(24px,2.6vw,30px);margin-top:1.4em}.stmt h2:first-child{margin-top:0}.stmt .checks{margin-bottom:1em}
 .ticks li{padding:6px 0 6px;padding-inline-start:30px;position:relative}
 .ticks li::before{content:"✓";position:absolute;inset-inline-start:0;font-weight:700;color:var(--sat)}
 .pane .btn{margin-top:22px}
@@ -204,7 +204,7 @@ dialog.a11y::backdrop{background:#0008}
 .a11y-x{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
 .a11y fieldset{border:0;margin:0 0 6px;padding:0}
 .a11y legend{font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.seg.s3{grid-template-columns:repeat(3,1fr)}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:52px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:17px}
@@ -237,12 +237,15 @@ html.a-sp body :not(svg,svg *){line-height:1.9!important;letter-spacing:.05em!im
 html.a-sp p{margin-bottom:1.6em!important}
 html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
 html.a-still{scroll-behavior:auto!important}
+html.a-mono :is(.top,main,#contact,.foot){filter:grayscale(1)}
+#rguide{display:none}
+@media (hover:hover) and (pointer:fine){html.a-rg #rguide{display:block;position:fixed;inset-inline:0;top:calc(50vh - 34px);height:68px;pointer-events:none;z-index:20;border-block:3px solid #f0a52a;box-shadow:0 0 0 100vmax #0008}}
 html.a-fx :focus:not([tabindex="-1"]){outline:4px solid #1a5cff!important;outline-offset:3px!important;box-shadow:0 0 0 8px #fff!important}
 html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 1 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
 </style>
 </head>
 <body>
-<script>try{const s=JSON.parse(localStorage.getItem("meshi-a11y")||"{}")||{},r=document.documentElement;if(s.fs&&s.fs!=="100")r.dataset.fs=s.fs;for(const k of["hc","ul","hh","rf","sp","still","fx","cur"])if(s[k])r.classList.add("a-"+k)}catch(e){}</script>
+<script>try{const s=JSON.parse(localStorage.getItem("meshi-a11y")||"{}")||{},r=document.documentElement;if(s.fs&&s.fs!=="100")r.dataset.fs=s.fs;if(s.th==="light"||s.th==="dark")r.dataset.theme=s.th;for(const k of["hc","ul","hh","rf","sp","still","fx","cur","mono","rg"])if(s[k])r.classList.add("a-"+k)}catch(e){}</script>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <button type="button" id="a11y-btn" class="a11y-fab" aria-haspopup="dialog" aria-controls="a11y" title="הגדרות נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M3.6 7.5c2.8.9 5.6 1.3 8.4 1.3s5.6-.4 8.4-1.3l.5 1.9c-2.1.7-4.2 1.1-6.4 1.3v3.2l2.4 7.7-1.9.6-2.6-7.2h-.8l-2.6 7.2-1.9-.6 2.4-7.7v-3.2C7 10.5 5 10.1 3 9.4z"/></svg><span class="sr">הגדרות נגישות</span></button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 240 200"><path d="M232 15.7 L222.7 13.7 L213.2 12.4 L203.6 11.5 L194 11.1 L184.5 11.2 L175.1 11.6 L165.9 12.5 L157 13.8 L148.3 15.5 L140.1 17.5 L132.4 20 L125.1 22.9 L118.5 26.2 L112.4 29.9 L107.1 34.1 L102.5 38.8 L98.9 44.1 L96.4 50 L95.1 56.4 L95.4 63.2 L97.2 69.6 L100.4 75.4 L104.7 80.4 L109.8 84.7 L115.4 88.6 L121.5 92.1 L127.9 95.3 L134.5 98.3 L141.3 101.2 L148 104.1 L154.6 107 L160.8 110 L166.7 113.1 L172 116.3 L176.6 119.6 L180.4 123.1 L183.4 126.8 L185.6 130.6 L186.9 134.8 L187.3 139.9 L186.9 144.1 L186.1 148.2 L184.9 152.1 L183.2 155.7 L181.1 159.1 L178.6 162.3 L175.7 165.4 L172.4 168.2 L168.7 170.8 L164.6 173.2 L160.2 175.4 L155.6 177.4 L150.6 179.2 L145.5 180.7 L140.2 182 L134.7 183.1 L129.1 184 L123.4 184.7 L117.7 185.2 L112 185.7 L112 186.3 L117.7 187.2 L123.5 187.7 L129.3 187.8 L135.2 187.8 L141 187.4 L146.7 186.8 L152.3 185.9 L157.9 184.7 L163.2 183.1 L168.4 181.3 L173.3 179 L178 176.5 L182.5 173.5 L186.5 170 L190.2 166.2 L193.5 161.9 L196.2 157.1 L198.3 151.9 L199.9 146.3 L200.7 140.1 L200.4 132.6 L198.6 125.5 L195.4 119.1 L191.1 113.4 L186 108.4 L180.3 104.1 L174.1 100.2 L167.6 96.7 L160.8 93.4 L154 90.4 L147.2 87.5 L140.6 84.6 L134.2 81.8 L128.3 79 L123 76.1 L118.4 73.1 L114.6 70.1 L111.7 67.1 L109.8 64.1 L108.6 60.8 L108.2 57 L108.7 53.4 L109.9 49.8 L112 46.1 L115.1 42.4 L119 38.7 L123.9 35.2 L129.5 31.9 L135.9 28.8 L142.9 26 L150.4 23.4 L158.5 21.2 L167 19.4 L175.8 17.8 L184.9 16.6 L194.1 15.8 L203.6 15.4 L213 15.4 L222.5 15.7 L232 16.3Z" style="fill:var(--m1)"/><path d="M206 39.7 L199.2 38.4 L192.5 37.6 L186 37.1 L179.6 37 L173.4 37.2 L167.4 37.6 L161.7 38.4 L156.2 39.5 L151.1 40.9 L146.3 42.5 L141.9 44.4 L137.8 46.7 L134.2 49.2 L131 52.1 L128.3 55.3 L126.3 58.9 L124.9 62.7 L124.2 66.9 L124.4 71.2 L125.4 75.5 L127 79.6 L129 83.4 L131.4 86.8 L134.1 90 L136.9 92.9 L139.9 95.7 L142.9 98.3 L145.9 100.8 L148.9 103.3 L151.7 105.8 L154.4 108.3 L156.9 110.8 L159.1 113.3 L161 116 L162.5 118.8 L163.8 121.8 L164.6 125.1 L165 128.6 L164.9 132.6 L164.3 137 L163.2 140.6 L161.6 143.9 L159.6 147.1 L157.3 150 L154.5 152.7 L151.4 155.1 L147.9 157.4 L144 159.5 L139.8 161.3 L135.3 163 L130.6 164.4 L125.6 165.7 L120.4 166.7 L115 167.6 L109.4 168.3 L103.7 168.8 L97.9 169.2 L92 169.5 L86 169.6 L80 169.7 L80 170.3 L86 170.9 L92 171.2 L97.9 171.4 L103.8 171.4 L109.6 171.3 L115.3 170.9 L120.9 170.4 L126.3 169.7 L131.6 168.7 L136.7 167.5 L141.5 166.1 L146.2 164.4 L150.6 162.4 L154.7 160.1 L158.5 157.5 L162 154.6 L165.1 151.3 L167.7 147.6 L170 143.5 L171.7 139 L172.8 133.6 L173.2 128.5 L172.9 123.8 L172 119.4 L170.6 115.2 L168.7 111.4 L166.4 107.9 L163.9 104.6 L161.2 101.6 L158.3 98.7 L155.3 96 L152.3 93.4 L149.4 90.8 L146.6 88.3 L143.9 85.8 L141.5 83.3 L139.3 80.7 L137.4 78.1 L135.9 75.3 L134.6 72.5 L133.9 69.7 L133.7 67.2 L133.9 64.8 L134.6 62.5 L135.7 60.1 L137.4 57.8 L139.5 55.5 L142.3 53.2 L145.5 51 L149.2 49 L153.3 47.1 L157.9 45.4 L162.9 44 L168.2 42.7 L173.8 41.7 L179.8 40.9 L186 40.4 L192.4 40.1 L199.1 40.1 L206 40.3Z" style="fill:var(--m2)"/><path d="M117.9 95.7 L112.8 96.6 L107.7 97.8 L102.9 99.3 L98.1 100.9 L93.6 102.8 L89.2 104.8 L85.1 107 L81.2 109.3 L77.5 111.8 L74.1 114.4 L71 117.1 L68.1 120 L65.6 123 L63.5 126.2 L61.7 129.4 L60.3 132.8 L59.4 136.3 L59 139.9 L59.1 143.6 L59.8 147 L60.1 148.5 L60.1 149.6 L60 150.7 L59.7 151.8 L59.2 153.1 L58.4 154.5 L57.4 156.1 L56 157.8 L54.3 159.7 L52.2 161.7 L49.9 163.8 L47.2 166 L44.1 168.3 L40.8 170.7 L37.1 173.2 L33.1 175.8 L28.7 178.6 L24.1 181.5 L19.1 184.5 L13.9 187.7 L14.1 188.3 L20 186.2 L25.4 184.1 L30.5 182 L35.3 179.9 L39.7 177.9 L43.9 175.8 L47.7 173.8 L51.2 171.8 L54.4 169.8 L57.3 167.8 L59.9 165.8 L62.2 163.7 L64.2 161.6 L65.9 159.4 L67.2 157.1 L68.3 154.7 L68.9 152.2 L69.1 149.6 L68.8 147.1 L68.2 145 L67.5 142.4 L67.3 140 L67.3 137.5 L67.8 135 L68.6 132.3 L69.7 129.6 L71.2 126.9 L73.1 124.1 L75.3 121.4 L77.9 118.6 L80.8 115.9 L84 113.3 L87.4 110.7 L91.2 108.3 L95.2 106 L99.4 103.8 L103.8 101.7 L108.4 99.8 L113.2 98 L118.1 96.3Z" style="fill:var(--m3)"/></symbol></svg>
@@ -725,7 +728,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <li>הטקסט בולט על הרקע, בתצוגה בהירה וגם בתצוגה כהה.</li>
           <li>לאיורים ולסמלים יש תיאור בטקסט, בשביל קוראי מסך.</li>
           <li>האיור בראש העמוד זז. אפשר לעצור אותו בכפתור העצירה שבפינה השמאלית התחתונה של האיור, ומי שהגדיר במכשיר "הפחתת תנועה" יקבל אתר בלי אנימציות.</li>
-          <li>לכל שדה בטופס יש תווית ברורה, והודעות הטופס מוקראות בקול.</li>
+          <li>לכל שדה בטופס יש תווית ברורה. אם חסר פרט או שנפלה טעות, מופיעה הודעה שמסבירה מה לתקן, והמיקוד עובר לשדה. גם האישור שההודעה נשלחה מוקרא בקול.</li>
           <li>האתר נבדק בכלי בדיקה אוטומטיים ובבדיקה ידנית עם מקלדת.</li>
         </ul>
 
@@ -733,19 +736,31 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <p>בכל עמוד יש כפתור "הגדרות נגישות": סמל הנגישות בפינה הימנית התחתונה של המסך, וגם קישור בתחתית העמוד. בחלון שנפתח אפשר:</p>
         <ul class="checks">
           <li>להגדיל את הטקסט בשלוש דרגות, עד 150%.</li>
-          <li>להפעיל ניגודיות גבוהה: טקסט לבן על רקע שחור, וקישורים בצהוב.</li>
+          <li>לבחור צבעים בהירים או כהים, בלי קשר להגדרה של המכשיר.</li>
+          <li>להפעיל ניגודיות גבוהה (טקסט לבן על רקע שחור, וקישורים בצהוב), או להציג את האתר בגווני אפור.</li>
           <li>להדגיש את הקישורים ואת הכותרות.</li>
           <li>לעבור לגופן קריא, ולהוסיף ריווח בין השורות, המילים והאותיות.</li>
           <li>לעצור את כל האנימציות בעמוד.</li>
           <li>להדגיש את המיקוד, למי שגולש עם מקלדת, ולהגדיל את סמן העכבר.</li>
+          <li>להפעיל סרגל קריאה: פס שזז עם העכבר ועוזר לעקוב אחרי השורה שקוראים (במחשב).</li>
         </ul>
         <p>ההגדרות נשמרות במכשיר, ואפשר לאפס אותן בכל רגע.</p>
+
+        <h2>ניווט במקלדת</h2>
+        <p>אפשר להשתמש בכל האתר בלי עכבר:</p>
+        <ul class="checks">
+          <li><kbd>Tab</kbd> עובר לקישור, לכפתור או לשדה הבא, ו-<kbd>Shift</kbd>+<kbd>Tab</kbd> חוזר לקודם.</li>
+          <li><kbd>Enter</kbd> פותח קישור או לוחץ על כפתור, ומקש הרווח מסמן תיבת סימון או מבטל את הסימון.</li>
+          <li>החיצים בוחרים בין אפשרויות, למשל בגודל הטקסט ובשדה "אני פונה בתור".</li>
+          <li><kbd>Esc</kbd> סוגר את חלון הגדרות הנגישות, והמיקוד חוזר לכפתור שפתח אותו.</li>
+          <li>הלחיצה הראשונה על <kbd>Tab</kbd> בכל עמוד מגיעה לקישור "דילוג לתוכן", שמוביל ישר לתוכן העמוד.</li>
+        </ul>
 
         <h2>דפדפנים וטכנולוגיות מסייעות</h2>
         <p>האתר מותאם לגרסאות העדכניות של הדפדפנים הנפוצים: כרום, ספארי, אדג' ופיירפוקס, במחשב ובטלפון. הוא מותאם גם לקוראי מסך כמו NVDA, VoiceOver ו-TalkBack.</p>
 
         <h2>מגבלות</h2>
-        <p>ייתכן שחלקים באתר עדיין לא נגישים במלואם. אנחנו ממשיכים לבדוק ולשפר. שליחת הודעה מהטופס נעשית דרך תוכנת המייל או הוואטסאפ שלכם, והנגישות שלהן תלויה בהן ולא בנו.</p>
+        <p>ייתכן שחלקים באתר עדיין לא נגישים במלואם. אנחנו ממשיכים לבדוק ולשפר. ההודעות מהטופס נשלחות אלינו דרך שירות שליחה חיצוני. אם השליחה לא מצליחה, האתר מציע לשלוח את ההודעה במייל, ואז היא נשלחת מתוכנת המייל שלכם, שהנגישות שלה תלויה בה ולא בנו.</p>
 
         <h2>נתקלתם בבעיה? דברו איתנו</h2>
         <p>אם משהו באתר לא נגיש לכם, ספרו לנו ונטפל בזה. כדאי לכתוב באיזה עמוד הייתה הבעיה, מה ניסיתם לעשות, ובאיזה מכשיר ודפדפן השתמשתם.</p>
@@ -873,8 +888,17 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <label><input type="radio" name="a-fs" value="150"><span>150%</span></label>
       </div>
     </fieldset>
+    <fieldset>
+      <legend>צבעי האתר</legend>
+      <div class="seg s3">
+        <label><input type="radio" name="a-th" value="auto" checked><span>לפי המכשיר</span></label>
+        <label><input type="radio" name="a-th" value="light"><span>בהיר</span></label>
+        <label><input type="radio" name="a-th" value="dark"><span>כהה</span></label>
+      </div>
+    </fieldset>
     <ul class="opts">
       <li><label><input type="checkbox" data-a="hc"><span><b>ניגודיות גבוהה</b><small>טקסט לבן על רקע שחור, וקישורים בצהוב</small></span></label></li>
+      <li><label><input type="checkbox" data-a="mono"><span><b>גווני אפור</b><small>האתר בשחור-לבן, בלי צבעים</small></span></label></li>
       <li><label><input type="checkbox" data-a="ul"><span><b>הדגשת קישורים</b><small>קו תחתון ומסגרת לכל קישור</small></span></label></li>
       <li><label><input type="checkbox" data-a="hh"><span><b>הדגשת כותרות</b><small>רקע וקו לכל כותרת, כדי למצוא מהר כל חלק בעמוד</small></span></label></li>
       <li><label><input type="checkbox" data-a="rf"><span><b>גופן קריא</b><small>גופן פשוט וברור יותר</small></span></label></li>
@@ -882,12 +906,14 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <li><label><input type="checkbox" data-a="still"><span><b>עצירת אנימציות</b><small>עוצר את כל התנועה בעמוד</small></span></label></li>
       <li><label><input type="checkbox" data-a="fx"><span><b>הדגשת מיקוד</b><small>מסגרת עבה סביב מה שנבחר במקלדת</small></span></label></li>
       <li><label><input type="checkbox" data-a="cur"><span><b>סמן עכבר גדול</b><small>סמן גדול ובולט, למחשב</small></span></label></li>
+      <li><label><input type="checkbox" data-a="rg"><span><b>סרגל קריאה</b><small>פס שזז עם העכבר ועוזר לעקוב אחרי השורה, למחשב</small></span></label></li>
     </ul>
     <button type="button" class="btn sec a11y-reset" id="a11y-reset">איפוס ההגדרות</button>
     <p class="a11y-note" id="a11y-st" aria-live="polite">ההגדרות נשמרות במכשיר הזה. אפשר גם להגדיל את כל העמוד בתנועת צביטה בטלפון, או עם Ctrl ו-+ במחשב.</p>
     <p class="a11y-links"><a href="#access">הצהרת הנגישות</a> · <a id="a11y-report">דיווח על בעיית נגישות</a></p>
   </div>
 </dialog>
+<div id="rguide" aria-hidden="true"></div>
 <a id="fab" class="wafab" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.4 3 15c0 2.4.8 4.7 2.1 6.6L3.6 28.5l6.8-1.7c1.7.9 3.6 1.3 5.6 1.3 7.2 0 13-5.4 13-12.1S23.2 3 16 3z"/><path fill="#25d366" d="M11.6 9.4c.4 0 .8.2 1 .6l1.3 2.8c.2.4.1.9-.2 1.2l-.9.9c.7 1.5 1.9 2.7 3.4 3.4l.9-.9c.3-.3.8-.4 1.2-.2l2.8 1.3c.4.2.6.6.6 1v1.6c0 .9-.7 1.6-1.6 1.6-6.2 0-11.7-5.5-11.7-11.7 0-.9.7-1.6 1.6-1.6z"/></svg></a>
 
 <script>
@@ -1078,13 +1104,15 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   fitScene();
 
   // accessibility settings
-  const KEYS = ['hc', 'ul', 'hh', 'rf', 'sp', 'still', 'fx', 'cur'];
+  const KEYS = ['hc', 'ul', 'hh', 'rf', 'sp', 'still', 'fx', 'cur', 'mono', 'rg'];
   const dlg = $('a11y'), stillBtn = $('still-btn');
   let S = {}, opener = $('a11y-btn');
   try { S = JSON.parse(localStorage.getItem('meshi-a11y') || '{}') || {}; } catch (err) {}
   const saveA11y = () => { try { localStorage.setItem('meshi-a11y', JSON.stringify(S)); } catch (err) {} };
   function applyA11y() {
     if (S.fs && S.fs !== '100') root.dataset.fs = S.fs; else delete root.dataset.fs;
+    if (S.th === 'light' || S.th === 'dark') root.dataset.theme = S.th; else delete root.dataset.theme;
+    dlg.querySelectorAll('input[name="a-th"]').forEach(i => { i.checked = i.value === (S.th || 'auto'); });
     KEYS.forEach(k => root.classList.toggle('a-' + k, !!S[k]));
     dlg.querySelectorAll('input[name="a-fs"]').forEach(i => { i.checked = i.value === (S.fs || '100'); });
     dlg.querySelectorAll('input[data-a]').forEach(i => { i.checked = !!S[i.dataset.a]; });
@@ -1094,6 +1122,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   dlg.addEventListener('change', e => {
     const i = e.target;
     if (i.name === 'a-fs') S.fs = i.value;
+    else if (i.name === 'a-th') S.th = i.value;
     else if (i.dataset.a) S[i.dataset.a] = i.checked;
     saveA11y(); applyA11y();
   });
@@ -1103,6 +1132,8 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   $('a11y-btn').addEventListener('click', openA11y);
   $('a11y-foot').addEventListener('click', openA11y);
   $('a11y-x').addEventListener('click', () => dlg.close());
+  const guide = $('rguide');
+  addEventListener('pointermove', e => { if (S.rg && e.pointerType === 'mouse') guide.style.top = (e.clientY - 34) + 'px'; }, { passive: true });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   let toAccess = false;
   dlg.addEventListener('close', () => { if (!toAccess) opener.focus({ preventScroll: true }); toAccess = false; });
