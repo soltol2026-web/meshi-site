@@ -829,7 +829,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   </div>
 </main>
 
-<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-phone="" data-email="meshismc12@gmail.com" data-person="">
+<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-w3key="" data-phone="" data-email="meshismc12@gmail.com" data-person="">
   <div class="wrap cgrid">
     <div>
       <h2 id="contact-t">דברו איתנו</h2>
@@ -1036,7 +1036,8 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   $('form').addEventListener('input', e => { if (e.target.id === 'f-role') roleTouched = true; compose(); });
   $('form').addEventListener('change', compose);
   // send the form straight to the mailbox
-  const ENDPOINT = ct.dataset.endpoint.trim() || (C.email ? 'https://formsubmit.co/ajax/' + C.email : '');
+  const W3KEY = (ct.dataset.w3key || '').trim();
+  const ENDPOINT = W3KEY ? 'https://api.web3forms.com/submit' : (ct.dataset.endpoint.trim() || (C.email ? 'https://formsubmit.co/ajax/' + C.email : ''));
   function setErr(id, msg) {
     const inp = $(id), e = $('e-' + id.slice(2));
     e.textContent = msg || ''; e.hidden = !msg;
@@ -1081,7 +1082,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       'הודעה': g('f-msg') || '(לא נכתבה הודעה)'
     };
     if (g('f-mail')) body.email = g('f-mail');
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    if (W3KEY) { body.access_key = W3KEY; body.subject = body._subject; body.from_name = 'האתר של משי'; delete body._subject; delete body._template; delete body._captcha; }
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 180000);
+    const slow = setTimeout(() => { st.textContent = 'ההודעה בדרך אלינו. לפעמים זה לוקח עד דקה או שתיים, אפשר להשאיר את הדף פתוח.'; }, 8000);
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
@@ -1089,9 +1092,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       else if (/activat/i.test(j.message || '')) fail('הטופס ממתין להפעלה: נשלח מייל הפעלה לתיבה של משי. בינתיים אפשר לשלוח לנו את ההודעה במייל.');
       else fail();
     } catch (err) {
-      fail(err.name === 'AbortError' ? 'השליחה לוקחת יותר מדי זמן. אפשר לנסות שוב, או לשלוח לנו את ההודעה במייל, בכפתור "שליחה במייל".' : '');
+      fail(err.name === 'AbortError' ? 'השליחה לוקחת יותר מדי זמן. ייתכן שההודעה הגיעה אלינו בכל זאת. כדי להיות בטוחים, אפשר לשלוח אותה גם במייל, בכפתור "שליחה במייל".' : '');
     }
-    clearTimeout(timer);
+    clearTimeout(timer); clearTimeout(slow);
     sending = false; send.disabled = false; send.textContent = 'שליחה';
   });
   $('again').addEventListener('click', () => {
