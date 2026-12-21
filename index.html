@@ -1081,13 +1081,17 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       'הודעה': g('f-msg') || '(לא נכתבה הודעה)'
     };
     if (g('f-mail')) body.email = g('f-mail');
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
       if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); }
       else if (/activat/i.test(j.message || '')) fail('הטופס ממתין להפעלה: נשלח מייל הפעלה לתיבה של משי. בינתיים אפשר לשלוח לנו את ההודעה במייל.');
       else fail();
-    } catch (err) { fail(); }
+    } catch (err) {
+      fail(err.name === 'AbortError' ? 'השליחה לוקחת יותר מדי זמן. אפשר לנסות שוב, או לשלוח לנו את ההודעה במייל, בכפתור "שליחה במייל".' : '');
+    }
+    clearTimeout(timer);
     sending = false; send.disabled = false; send.textContent = 'שליחה';
   });
   $('again').addEventListener('click', () => {
