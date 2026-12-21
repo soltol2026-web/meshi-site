@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>משי אס.אמ.סי | מכירות, שיווק וייעוץ לעולם ההסעדה</title>
-<meta name="claude:search" content="אתר החברה של משי אס.אמ.סי, עם לוגו של סרטי משי באדום וזהב. חברת מכירות, שיווק וייעוץ להסעדה בכל הארץ, שמחברת בין קייטרינגים וספקי הסעדה לבין מפעלים, משרדים, מוסדות חינוך, ישיבות, מכרזים ולקוחות פרטיים. יש בו עמוד ללקוחות (עסקים, מוסדות ואירועים), עמוד לספקי הסעדה ועמוד שירותים לעסקי הסעדה שנפתחים או מתרחבים (שישה שלבים: תוכנית עסקית, מימון, תכנון וציוד, רישוי, לקוחות וליווי, עם אנשי המקצוע בכל שלב), כל אחד עם &quot;למה צריך אותנו&quot; ושאלות נפוצות, עמוד מי אנחנו, וטופס פנייה שמכין הודעה למייל או לוואטסאפ, והצהרת נגישות. בראש העמוד איור של יום ולילה: שמש מעל המטבח בצד ימין, וירח וכוכבים מעל המפעל והמשרד בצד שמאל, עם רכב חלוקה ובנייני לקוחות על רקע הרים. Company website, landing page, catering brokerage.">
+<meta name="claude:search" content="אתר החברה של משי אס.אמ.סי, עם לוגו של סרטי משי באדום וזהב. חברת מכירות, שיווק וייעוץ להסעדה בכל הארץ, שמחברת בין קייטרינגים וספקי הסעדה לבין מפעלים, משרדים, מוסדות חינוך, ישיבות, מכרזים ולקוחות פרטיים. יש בו עמוד ללקוחות (עסקים, מוסדות ואירועים), עמוד לספקי הסעדה ועמוד שירותים לעסקי הסעדה שנפתחים או מתרחבים (שישה שלבים: תוכנית עסקית, מימון, תכנון וציוד, רישוי, לקוחות וליווי, עם אנשי המקצוע בכל שלב), כל אחד עם &quot;למה צריך אותנו&quot; ושאלות נפוצות, עמוד שאלות נפוצות שמרכז את כל השאלות עם חיפוש, עמוד מי אנחנו, וטופס פנייה שמכין הודעה למייל או לוואטסאפ, והצהרת נגישות. בראש העמוד איור של יום ולילה: שמש מעל המטבח בצד ימין, וירח וכוכבים מעל המפעל והמשרד בצד שמאל, עם רכב חלוקה ובנייני לקוחות על רקע הרים. Company website, landing page, catering brokerage.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="description" content="מכירות, שיווק וייעוץ לעולם ההסעדה. מחברים בין קייטרינגים וספקי הסעדה ללקוחות בכל הארץ, ומלווים יד ביד לכל אורך ההתקשרות.">
 <meta property="og:url" content="https://meshismc.co.il/">
@@ -287,6 +287,24 @@ html.a-mono :is(.top,main,#contact,.foot){filter:grayscale(1)}
 @media (hover:hover) and (pointer:fine){html.a-rg #rguide{display:block;position:fixed;inset-inline:0;top:calc(50vh - 34px);height:68px;pointer-events:none;z-index:20;border-block:3px solid #f0a52a;box-shadow:0 0 0 100vmax #0008}}
 html.a-fx :focus:not([tabindex="-1"]){outline:4px solid #1a5cff!important;outline-offset:3px!important;box-shadow:0 0 0 8px #fff!important}
 html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 1 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
+/* faq page */
+.fsearch{display:flex;align-items:center;gap:10px;max-width:560px;margin-top:22px;padding:0 16px;min-height:58px;border:2px solid #f0a52a;border-radius:18px;background:light-dark(#fff,#1c1418);box-shadow:0 8px 22px #1e14161f}
+.fsearch:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.fsearch svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--hl);stroke-width:2.4;stroke-linecap:round}
+.fsearch input{flex:1;width:auto;min-width:0;min-height:0;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:18px;padding:14px 0}
+.fsearch input:focus{outline:none}
+.fsearch input::placeholder{color:var(--mute);opacity:1}
+.fcount{min-height:1.5em;margin:10px 0 0;font-weight:500;color:var(--mute)}
+.fjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.fjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid light-dark(#f3d39a,#5a4122);background:light-dark(#fffaf1,#1c1316);color:var(--ink);text-decoration:none;font-weight:500}
+.fjump a:hover{border-color:#f0a52a}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;max-width:900px}
+.fhead h2{margin:0}
+.fhead a,.fmore a{color:var(--hl);font-weight:500}
+.fmore{margin:18px 0 0}
+.fnone{font-size:19px;margin:0}
+@media(min-width:900px) and (max-width:1059px){.top{column-gap:12px}.links{gap:2px}.links a{padding:0 10px;font-size:16px}}  /* the menu has one more page: still one row on small laptops */
+/* end faq page */
 </style>
 </head>
 <body>
@@ -305,6 +323,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <a href="#caterers">לספקי הסעדה</a>
     <a href="#services">שירותים</a>
     <a href="#about">מי אנחנו</a>
+    <a href="#faq">שאלות נפוצות</a>
     <a href="#contact" class="go" data-go="contact">צרו קשר</a>
   </nav>
 </header>
@@ -344,6 +363,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <h1>מי אנחנו</h1>
       <p class="lead">משי אס.אמ.סי בע"מ היא חברת מכירות, שיווק וייעוץ לעולם ההסעדה, שפועלת כבר <span class="nw">יותר מ-10 שנים</span>. הצוות שלנו, אנשי השיווק והספקים שאנחנו עובדים איתם מביאים <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מחברים בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר ללקוחות שצריכים אותם, בכל הארץ. ואנחנו לא נעלמים אחרי החתימה: נשארים איתכם ומלווים אתכם יד ביד לכל אורך&nbsp;ההתקשרות.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">דברו איתנו</a><a class="btn sec" href="#a-story" data-go="a-story">הסיפור שלנו</a></div>
+    </div>
+    <div data-view="faq" hidden>
+      <h1>שאלות נפוצות</h1>
+      <p class="lead">כל השאלות במקום אחד: ללקוחות, לספקי הסעדה, לעסקים שנפתחים ולמי שקונה ציוד. לא מצאתם תשובה? <a href="#contact" data-go="contact">כתבו לנו</a>, ונחזור&nbsp;אליכם.</p>
+      <div class="fsearch" role="search"><label class="sr" for="faq-q">חיפוש בשאלות הנפוצות</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="faq-q" type="search" placeholder="חיפוש, למשל: עמלה, כשרות, אלרגיות" autocomplete="off" enterkeyhint="search"></div>
+      <p class="fcount" id="faq-count" role="status"></p>
+      <nav class="fjump" aria-label="נושאים בשאלות הנפוצות"><a href="#faq-gen" data-go="faq-gen">על משי</a><a href="#faq-clients" data-go="faq-clients">ללקוחות</a><a href="#faq-caterers" data-go="faq-caterers">לספקי הסעדה</a><a href="#faq-services" data-go="faq-services">לעסקים שנפתחים</a><a href="#faq-eq" data-go="faq-eq">ציוד למטבח</a></nav>
     </div>
     <div data-view="access" hidden>
       <h1>הצהרת נגישות</h1>
@@ -671,6 +697,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>אם אנחנו לא משלמים, איך משי מרוויחה?</summary><p>מהספק. הספק משלם לנו עמלה מהרווח שלו על כל לקוח שהבאנו לו, והיא לא מתווספת למחיר שלכם. ככה אנחנו לא עולים לכם כלום, ויש לנו אינטרס שתהיו מרוצים ותישארו לאורך זמן.</p></details>
           <details><summary>ומה אם לא נהיה מרוצים?</summary><p>קודם כל, את הספקים שלנו אנחנו בוחרים בקפידה ובודקים מראש, בדיוק כדי שבעיות כאלה לא יקרו. ואם בכל זאת משהו לא מסתדר, מה שנוח לכם: אפשר לדבר ישירות עם הקייטרינג, ואפשר לדבר איתנו. וגם אם הקייטרינג לא זמין, אנחנו כאן בכל מקרה: מדברים איתו, דואגים לתקן ומוודאים שזה לא חוזר. בשביל זה אנחנו שם לאורך כל ההתקשרות.</p></details>
         </div>
+        <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
       </div>
     </section>
   </div>
@@ -767,6 +794,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>צריכים גם ציוד, מימון או רישוי?</summary><p>כן. יש לנו אנשי מקצוע לכל שלב: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. הכול מפורט ב<a href="#services">עמוד השירותים</a>.</p></details>
           <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
         </div>
+        <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
       </div>
     </section>
   </div>
@@ -851,6 +879,66 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>מי נותן את השירות בפועל?</summary><p>אנשי מקצוע שמשי עובדת איתם בקביעות, כל אחד בתחום שלו: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. משי מחברת, מתאמת ומלווה אתכם לאורך כל הדרך.</p></details>
           <details><summary>כבר יש לנו עסק פעיל. זה רלוונטי?</summary><p>בהחלט. דווקא עסק שמתרחב צריך לא פעם ציוד, מימון או רישוי חדש, וגם לקוחות כדי שההרחבה תשתלם.</p></details>
         </div>
+        <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- שאלות נפוצות -->
+  <div data-view="faq" id="faq-page" hidden>
+    <section class="band fgroup" id="faq-gen">
+      <div class="wrap">
+        <div class="fhead"><h2>על משי</h2></div>
+        <div class="faq">
+          <details><summary>מה משי עושה?</summary><p>משי אס.אמ.סי היא חברת מכירות, שיווק וייעוץ לעולם ההסעדה. אנחנו מחברים בין קייטרינגים וספקי הסעדה שבחרנו בקפידה לבין לקוחות שצריכים אותם: מפעלים, משרדים, מוסדות, ישיבות, אירועים ולקוחות פרטיים. אנחנו מלווים גם עסקי הסעדה שנפתחים או מתרחבים, ובודקים הצעות מחיר על ציוד למטבחים מקצועיים. ואחרי החתימה אנחנו לא נעלמים: נשארים איתכם לאורך כל&nbsp;ההתקשרות.</p></details>
+          <details><summary>כמה זה עולה?</summary><p>ללקוחות זה לא עולה כלום: את העמלה שלנו משלם הספק, והיא לא מתווספת למחיר שלכם. ספקי הסעדה לא משלמים דמי הצטרפות, ומשלמים עמלה רק על לקוח שחתם אצלם. ולעסקים שנפתחים, שיחת ההיכרות ומפת הדרכים הראשונה בלי&nbsp;עלות.</p></details>
+          <details><summary>מה זה "ההתחייבות של משי"?</summary><p>ההבטחות שלנו אליכם, בכתב. ללקוחות: לא משלמים לנו שקל, ואם הספק לא עומד במה שסוכם, אנחנו מטפלים. לספקי הסעדה: לא הבאנו לקוח? לא שילמתם שקל. לעסקים שנפתחים: מתחילים בשיחה אחת, בלי התחייבות. את ההתחייבות המלאה ואת התנאים שלה תמצאו בעמוד של כל אחד: <a href="#clients">ללקוחות</a>, <a href="#caterers">לספקי הסעדה</a> ו<a href="#services">לעסקים שנפתחים</a>.</p></details>
+          <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ. אנחנו מתאימים לכם ספק שמגיע לאזור שלכם ועומד בהיקף שאתם&nbsp;צריכים.</p></details>
+          <details><summary>יש לכם משרד? אפשר להיפגש?</summary><p>אין לנו משרד שמקבל קהל. נפגשים במקום שנוח לכם, או בשיחת וידאו. ואם צריך התאמת נגישות לפגישה, ספרו לנו ונדאג&nbsp;לה.</p></details>
+          <details><summary>איך פונים אליכם?</summary><p>משאירים פרטים <a href="#contact" data-go="contact">בטופס שבתחתית העמוד</a>, ואנחנו חוזרים&nbsp;אליכם.</p></details>
+          <details><summary>האתר נגיש?</summary><p>כן. בכפתור הנגישות שבפינת המסך אפשר להגדיל את הטקסט, להגביר את הניגודיות, לעצור את התנועה ועוד. כל הפרטים ב<a href="#access">הצהרת הנגישות</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="band soft fgroup" id="faq-clients">
+      <div class="wrap">
+        <div class="fhead"><h2>ללקוחות</h2><a href="#clients">לעמוד ללקוחות<span aria-hidden="true"> ←</span></a></div>
+        <div class="faq">
+        </div>
+      </div>
+    </section>
+    <section class="band fgroup" id="faq-caterers">
+      <div class="wrap">
+        <div class="fhead"><h2>לספקי הסעדה</h2><a href="#caterers">לעמוד לספקי הסעדה<span aria-hidden="true"> ←</span></a></div>
+        <div class="faq">
+        </div>
+      </div>
+    </section>
+    <section class="band soft fgroup" id="faq-services">
+      <div class="wrap">
+        <div class="fhead"><h2>לעסקים שנפתחים או מתרחבים</h2><a href="#services">לעמוד השירותים<span aria-hidden="true"> ←</span></a></div>
+        <div class="faq">
+        </div>
+      </div>
+    </section>
+    <section class="band fgroup" id="faq-eq">
+      <div class="wrap">
+        <div class="fhead"><h2>ציוד למטבחים מקצועיים</h2><a href="https://meshismc.co.il/tziyud/">לדף על בדיקת הצעות לציוד<span aria-hidden="true"> ←</span></a></div>
+        <div class="faq">
+          <details><summary>כמה זה עולה לנו?</summary><p>כלום. בדיקת ההצעה בלי עלות ובלי התחייבות. אם תקנו דרכנו, את העמלה שלנו משלם הספק, ואתם משלמים רק את המחיר שסיכמנו.</p></details>
+          <details><summary>ואם לא תמצאו מחיר טוב יותר?</summary><p>נגיד לכם. לפעמים ההצעה שקיבלתם כבר טובה, ואז ההמלצה שלנו היא לחתום עליה. לא שילמתם כלום, ואתם יודעים שהמחיר הוגן.</p></details>
+          <details><summary>זה אותו ציוד?</summary><p>משווים את אותו דגם. אם אנחנו מציעים דגם אחר, אומרים לכם את זה במפורש ומסבירים מה ההבדל. בודקים גם אחריות, אספקה, התקנה ושירות, כדי שההשוואה תהיה הוגנת.</p></details>
+          <details><summary>מי נותן אחריות ושירות?</summary><p>הספק שממנו קונים, כמו בכל קנייה. אנחנו בודקים מראש מה כלול, ואם יש בעיה, אנחנו מול הספק בשבילכם.</p></details>
+          <details><summary>אפשר גם לפריט אחד?</summary><p>כן. תנור אחד, מקרר אחד, או מטבח שלם.</p></details>
+          <details><summary>אין לנו עדיין הצעת מחיר. אפשר בכל זאת?</summary><p>בטח. ספרו לנו מה אתם צריכים, ונביא לכם הצעה מספק שאנחנו מכירים.</p></details>
+          <details><summary>אנחנו פותחים עסק. אתם עוזרים גם ברישוי?</summary><p>כן. יש לנו אנשי מקצוע לתוכנית עסקית, לרישיון עסק ולאישורים, וגם לתכנון המטבח. כל הפרטים ב<a href="#services">עמוד השירותים</a>.</p></details>
+          <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="faq-none" hidden>
+      <div class="wrap">
+        <p class="fnone">לא מצאנו שאלה כזאת. <a href="#contact" data-go="contact">שאלו אותנו</a>, ונחזור אליכם.</p>
       </div>
     </section>
   </div>
@@ -1073,13 +1161,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <script>
 {
-  const V = ['home', 'clients', 'caterers', 'services', 'about', 'access'];
+  const V = ['home', 'clients', 'caterers', 'services', 'about', 'faq', 'access'];
   const $ = id => document.getElementById(id);
   const ct = $('contact');
   const C = { phone: ct.dataset.phone.replace(/\D/g, ''), email: ct.dataset.email.trim(), person: ct.dataset.person.trim() };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
-  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', services: 'שירותים', about: 'מי אנחנו', access: 'הצהרת נגישות' };
+  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', services: 'שירותים', about: 'מי אנחנו', faq: 'שאלות נפוצות', access: 'הצהרת נגישות' };
   const baseTitle = document.title;
   let firstShow = true;
   let roleTouched = false;
@@ -1102,6 +1190,38 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
     }
     firstShow = false;
+  }
+
+  // the FAQ page: the questions of every page in one place (copied from the pages, so they stay the same), with a search
+  {
+    const page = $('faq-page');
+    for (const [id, view] of [['faq-clients', 'clients'], ['faq-caterers', 'caterers'], ['faq-services', 'services']]) {
+      const to = $(id).querySelector('.faq');
+      document.querySelectorAll('[data-view="' + view + '"] .faq details').forEach(d => to.append(d.cloneNode(true)));
+    }
+    const seen = new Set();  // a question that is already higher up on the page (like "which areas") appears once
+    page.querySelectorAll('.faq details').forEach(d => {
+      const k = d.querySelector('summary').textContent.trim();
+      if (seen.has(k)) d.remove(); else seen.add(k);
+    });
+    const fq = $('faq-q'), fcount = $('faq-count'), fnone = $('faq-none');
+    const norm = t => t.toLowerCase().replace(/[״"׳'.,?!:;()\-–]/g, ' ').replace(/\s+/g, ' ').trim();
+    fq.addEventListener('input', () => {
+      const words = norm(fq.value).split(' ').filter(Boolean);
+      let n = 0;
+      page.querySelectorAll('.fgroup').forEach(g => {
+        let k = 0;
+        g.querySelectorAll('.faq details').forEach(d => {
+          const t = norm(d.textContent), hit = words.every(w => t.includes(w));
+          d.hidden = !hit;
+          if (hit) k++;
+        });
+        g.hidden = !k;
+        n += k;
+      });
+      fcount.textContent = !words.length ? '' : n === 1 ? 'נמצאה שאלה אחת' : n ? 'נמצאו ' + n + ' שאלות' : 'לא נמצאו שאלות';
+      fnone.hidden = !words.length || n > 0;
+    });
   }
 
   document.addEventListener('click', e => {
