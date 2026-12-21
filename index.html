@@ -125,6 +125,19 @@ ul{margin:0;padding:0;list-style:none}
 .steps .pro{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink)}.pro b{display:inline;font-size:inherit;margin:0;color:var(--hl);font-weight:500}
 .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 
+.pbadge{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:600px;padding:12px 18px;border:2px solid #f0a52a;border-radius:18px;background:#fffaf1;color:#1e1416;text-decoration:none;box-shadow:inset 0 0 0 4px #fffaf1,inset 0 0 0 5px #f3d39a,0 8px 22px #1e14161f;transition:transform .15s}
+.pbadge:hover{transform:translateY(-2px)}
+.pbadge .pseal{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #f0a52a;background:#fff;display:grid;place-items:center;--m1:#b3202e;--m2:#c73a45;--m3:#f0a52a}
+.pbadge .pseal svg{width:32px;height:27px}
+.pbadge .ptxt{display:block;font-size:16px;line-height:1.4}
+.pbadge .ptxt b{display:block;font:400 15px/1.3 var(--fh);color:#b3202e;margin-bottom:2px}
+.pbadge .pgo{flex:none;margin-inline-start:auto;color:#b3202e;font-size:22px;line-height:1}
+.pband{background:light-dark(#fff4e0,#1c1316);border-block:1px solid light-dark(#f3d39a,#5a4122)}
+.kick{font:500 clamp(16px,1.7vw,20px)/1.3 var(--fb);color:#9c1b28;margin:0 0 10px}
+.hero h1.ph1{max-width:20ch;font-size:clamp(38px,6vw,64px);line-height:1.12}
+.mk{display:inline-block;background:#f0a52a;color:#1e1416;padding:.02em .22em .06em;border-radius:10px;transform:rotate(-1.5deg);box-shadow:0 .07em 0 #c4840f}
+.h1sub{font:400 clamp(22px,2.7vw,30px)/1.25 var(--fh);margin:14px 0 0;max-width:30ch}
+.terms{font-size:14px;margin:8px 0 0}.terms a{color:inherit}
 .pledges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;margin-top:26px}
 .pledge{position:relative;border:2px solid var(--m3);border-radius:24px;padding:30px clamp(18px,3vw,34px) 26px;background:light-dark(#fffaf1,#1f161a);box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 8px light-dark(#f3d39a,#5a4122)}
 .pledge .seal{position:absolute;top:-26px;inset-inline-end:26px;width:58px;height:58px;border-radius:50%;background:var(--bg);border:2px solid var(--m3);display:grid;place-items:center}
@@ -194,7 +207,29 @@ main:focus{outline:none}
 .stats b{display:block;font:400 clamp(40px,4.4vw,60px)/1.05 var(--fh);color:var(--sat)}
 .stats span{display:block;margin-top:8px;font-size:18px}
 .stats b span{display:inline;margin:0;font-size:inherit}
-@media(max-width:640px){.links{flex-wrap:wrap;overflow:visible;margin-inline-start:0;width:100%}.links a{padding:0 13px;font-size:16px}}
+.menu-btn,.mcta{display:none}
+@media(max-width:899px){
+.top{position:sticky;top:0;z-index:6;flex-wrap:nowrap;gap:8px;padding-top:10px;padding-bottom:10px}
+.top .logo{flex:none}
+html{scroll-padding-top:80px}
+.mcta{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:500;margin-inline-start:auto;flex:none}
+.menu-btn{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:14px;background:#1e1416;color:#fff;cursor:pointer}
+.menu-btn .bars,.menu-btn .bars::before,.menu-btn .bars::after{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.menu-btn .bars{position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;inset-inline-start:0}
+.menu-btn .bars::before{top:-7px}.menu-btn .bars::after{top:7px}
+.top.open .menu-btn .bars{background:transparent}
+.top.open .menu-btn .bars::before{transform:translateY(7px) rotate(45deg)}
+.top.open .menu-btn .bars::after{transform:translateY(-7px) rotate(-45deg)}
+.links{display:none;position:absolute;top:calc(100% + 4px);inset-inline:12px;flex-direction:column;gap:2px;margin:0;padding:10px;overflow:visible;background:#fffaf1;border:1px solid #f3d39a;border-radius:20px;box-shadow:0 18px 40px #1e141638}
+.top.open .links{display:flex}
+.links a{min-height:52px;padding:0 18px;font-size:18px;border-radius:14px}
+.links a.go{justify-content:center;margin-top:6px}
+}
+@media(max-width:369px){.mcta{display:none}.menu-btn{margin-inline-start:auto}}
+html:is([data-fs="130"],[data-fs="150"]) .mcta{display:none}
+html:is([data-fs="130"],[data-fs="150"]) .menu-btn{margin-inline-start:auto}
+
 
 /* accessibility */
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -262,7 +297,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <header class="top band sky-h">
   <a class="logo" href="#home"><svg aria-hidden="true"><use href="#mk"/></svg><span class="lw"><b>משי SMC</b><small><i>מ</i>כירות, <i>ש</i>יווק, <i>י</i>יעוץ</small></span><span class="sr">, לעמוד הבית</span></a>
-  <nav class="links" aria-label="ניווט ראשי">
+  <a href="#contact" class="mcta" data-go="contact">צרו קשר</a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr">תפריט</span></button>
+  <nav class="links" id="site-nav" aria-label="ניווט ראשי">
     <a href="#home">ראשי</a>
     <a href="#clients">ללקוחות</a>
     <a href="#caterers">לספקי הסעדה</a>
@@ -278,22 +315,29 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <div data-view="home">
       <h1>דרך המשי<br> של עולם ההסעדה</h1>
       <p class="lead">פעם, דרך המשי חיברה בין סוחרים לקונים. היום, משי עושה את אותו הדבר בעולם ההסעדה: מחברת בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר לבין לקוחות שמחפשים אוכל טוב ושירות אמין, בכל&nbsp;הארץ.</p>
+      <a class="pbadge" href="#h-pledge" data-go="h-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>ללקוחות: לא משלמים לנו שקל. לספקים: לא הבאנו לקוח? לא שילמתם שקל.</span><span class="pgo" aria-hidden="true">←</span></a>
       <p class="lead">משי פועלת כבר <span class="nw">יותר מ-10 שנים</span>, ומאחוריה צוות וספקים עם <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מכירים את התחום מבפנים: את השוק, את הרישיונות, האישורים והדרישות, ואת האנשים. והכי חשוב, אנחנו דואגים שכולם יישארו עם <b class="hl nw">טעם של עוד</b>: הלקוח, הקייטרינג&nbsp;והסועדים.</p>
       <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a></div>
     </div>
     <div data-view="clients" hidden>
-      <h1>ארוחות טובות לעובדים, למוסדות ולאירועים</h1>
-      <p class="lead">ספרו לנו כמה סועדים או אורחים יש לכם, איזו כשרות אתם צריכים, אם יש אלרגיות ומה התקציב. בין אם זה ארוחות קבועות לעובדים ובין אם אירוע אחד, נמצא לכם ספק שמתאים: קייטרינג, חברת הסעדה או מסעדה באזור, נבדוק אותו ונביא לכם הצעת מחיר. אתם לא משלמים למשי, והמחיר שלכם לא&nbsp;עולה.</p>
+      <p class="kick">ארוחות טובות לעובדים, למוסדות ולאירועים</p>
+      <h1 class="ph1">אתם לא משלמים לנו <span class="mk">שקל.</span></h1>
+      <p class="h1sub">ואם הספק לא עומד במה שסוכם, <span class="nw">אנחנו מטפלים.</span></p>
+      <p class="terms">*בכפוף ל<a href="#c-pledge" data-go="c-pledge">תנאי ההתחייבות</a></p>
+      <p class="lead">ספרו לנו כמה סועדים או אורחים יש לכם, איזו כשרות אתם צריכים, אם יש אלרגיות ומה התקציב. בין אם זה ארוחות קבועות לעובדים ובין אם אירוע אחד, נמצא לכם ספק שמתאים: קייטרינג, חברת הסעדה או מסעדה באזור, נבדוק אותו ונביא לכם הצעת מחיר. וגם המחיר שלכם לא עולה בגלל שעבדתם&nbsp;דרכנו.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לקבלת הצעה</a><a class="btn sec" href="#c-why" data-go="c-why">למה צריך אותנו</a></div>
     </div>
     <div data-view="caterers" hidden>
-      <h1>לקוחות חדשים<br> לעסק ההסעדה שלכם</h1>
+      <p class="kick">לקוחות חדשים לעסק ההסעדה שלכם</p>
+      <h1 class="ph1">לא הבאנו לקוח?<br> <span class="mk">לא שילמתם שקל.</span></h1>
+      <p class="terms">*בכפוף ל<a href="#k-pledge" data-go="k-pledge">תנאי ההתחייבות</a></p>
       <p class="lead">קייטרינג, חברת הסעדה, מסעדה או ספק כיבוד? משי מאתרת מכרזים, בקשות להצעות מחיר ולקוחות פרטיים, ומביאה אותם לספק שמתאים להם. אין דמי הצטרפות. משלמים רק על לקוח שחתם אצלכם.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#k-what" data-go="k-what">למה צריך אותנו</a></div>
     </div>
     <div data-view="services" hidden>
       <h1>פותחים או מרחיבים<br> עסק הסעדה?</h1>
       <p class="lead">כתובת אחת לכל מה שעסק הסעדה צריך. מהתוכנית העסקית ועד הלקוחות הראשונים, משי מחברת אתכם לאנשי מקצוע שבחרנו בקפידה, ומלווה אתכם לאורך כל&nbsp;הדרך.</p>
+      <a class="pbadge" href="#s-pledge" data-go="s-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>מתחילים בשיחה אחת, בלי התחייבות. שיחת היכרות ומפת דרכים ראשונה, בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#s-steps" data-go="s-steps">איך זה עובד</a></div>
     </div>
     <div data-view="about" hidden>
@@ -416,30 +460,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
   <!-- ראשי -->
   <div data-view="home">
-    <section class="split" aria-label="למי אנחנו עובדים">
-      <div class="pane r"><div>
-        <p class="who">ללקוחות</p>
-        <h2>צריכים הסעדה לעובדים, למוסד או לאירוע?</h2>
-        <ul class="ticks">
-          <li>ספק הסעדה שמתאים לכם באוכל, בכשרות, באזור ובמחיר</li>
-          <li>הצעת מחיר בלי התחייבות</li>
-          <li>אתם לא משלמים למשי, וזה לא מייקר את המחיר</li>
-        </ul>
-        <a class="btn lt" href="#clients">איך זה עובד אצלכם</a>
-      </div></div>
-      <div class="pane d"><div>
-        <p class="who">לקייטרינגים ולספקי הסעדה</p>
-        <h2>רוצים עוד לקוחות קבועים?</h2>
-        <ul class="ticks">
-          <li>מכרזים, בקשות להצעות מחיר ולקוחות פרטיים</li>
-          <li>כל הזדמנות עם לקוח מסוים, היקף ומועד</li>
-          <li>משלמים רק על לקוח שחתם אצלכם</li>
-        </ul>
-        <a class="btn lt" href="#caterers">איך עובדים איתנו</a>
-      </div></div>
-    </section>
-
-    <section class="band">
+    <section class="band pband" id="h-pledge">
       <div class="wrap">
         <h2>ההתחייבות של משי</h2>
         <p class="lead">מה שאנחנו מבטיחים, כתוב כאן בפשטות. ככה אתם יודעים בדיוק למה לצפות.</p>
@@ -467,6 +488,30 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         </div>
       </div>
     </section>
+
+    <section class="split" aria-label="למי אנחנו עובדים">
+      <div class="pane r"><div>
+        <p class="who">ללקוחות</p>
+        <h2>צריכים הסעדה לעובדים, למוסד או לאירוע?</h2>
+        <ul class="ticks">
+          <li>ספק הסעדה שמתאים לכם באוכל, בכשרות, באזור ובמחיר</li>
+          <li>הצעת מחיר בלי התחייבות</li>
+          <li>אתם לא משלמים למשי, וזה לא מייקר את המחיר</li>
+        </ul>
+        <a class="btn lt" href="#clients">איך זה עובד אצלכם</a>
+      </div></div>
+      <div class="pane d"><div>
+        <p class="who">לקייטרינגים ולספקי הסעדה</p>
+        <h2>רוצים עוד לקוחות קבועים?</h2>
+        <ul class="ticks">
+          <li>מכרזים, בקשות להצעות מחיר ולקוחות פרטיים</li>
+          <li>כל הזדמנות עם לקוח מסוים, היקף ומועד</li>
+          <li>משלמים רק על לקוח שחתם אצלכם</li>
+        </ul>
+        <a class="btn lt" href="#caterers">איך עובדים איתנו</a>
+      </div></div>
+    </section>
+
 
     <section class="band">
       <div class="wrap">
@@ -511,23 +556,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
   <!-- ללקוחות -->
   <div data-view="clients" hidden>
-    <section class="band" id="c-why">
-      <div class="wrap">
-        <h2>אז למה צריך אותנו?</h2>
-        <div class="offer">
-          <div><h3>שקט נפשי</h3><p>הספקים שלנו נבחרים בקפידה, ולא כל ספק עובד איתנו. בודקים רישיונות, כשרות, הקפדה על אלרגנים, ניסיון, שם טוב בשוק ויכולת לעמוד בהיקף שלכם, עוד לפני שאתם נפגשים.</p></div>
-          <div><h3>חוסכים שבועות של בירורים</h3><p>לא צריך לחפש, להתקשר ולהשוות לבד. אנחנו מכירים ספקי הסעדה בכל הארץ, ויודעים מי מתאים לכם.</p></div>
-          <div><h3>מחיר הוגן, בלי להתמקח לבד</h3><p>אנחנו מול הספקים, בשבילכם: בודקים את ההצעה, משווים ודואגים שתתאים לתקציב.</p></div>
-          <div><h3>ספק שמחזיק לאורך זמן</h3><p>מחיר נכון, לא רק נמוך: ספק שיכול לעמוד במחיר ובאיכות לאורך כל ההתקשרות, בלי הפתעות באמצע.</p></div>
-          <div><h3>לא מתעמתים עם אף אחד</h3><p>תקלה באוכל או בשירות? אנחנו מטפלים מול הספק, ומוודאים שזה לא חוזר.</p></div>
-          <div><h3>כולם אוכלים</h3><p>ספקים לכל רמת כשרות, וגם לצמחונים, לטבעונים, ללא גלוטן ולאלרגיות.</p></div>
-          <div><h3>לא משלמים יותר מדי בחידוש</h3><p>כבר יש לכם ספק? לפני שההתקשרות מתחדשת, נביא לכם הצעה להשוואה, בלי התחייבות.</p></div>
-          <div><h3>בלי התחייבות ארוכה</h3><p>גם לאירוע אחד: כנס, יום גיבוש או אירוע פרטי.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band soft">
+    <section class="band pband" id="c-pledge">
       <div class="wrap">
         <h2>ההתחייבות שלנו אליכם</h2>
         <div class="pledges">
@@ -547,6 +576,23 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         </div>
       </div>
     </section>
+
+    <section class="band" id="c-why">
+      <div class="wrap">
+        <h2>אז למה צריך אותנו?</h2>
+        <div class="offer">
+          <div><h3>שקט נפשי</h3><p>הספקים שלנו נבחרים בקפידה, ולא כל ספק עובד איתנו. בודקים רישיונות, כשרות, הקפדה על אלרגנים, ניסיון, שם טוב בשוק ויכולת לעמוד בהיקף שלכם, עוד לפני שאתם נפגשים.</p></div>
+          <div><h3>חוסכים שבועות של בירורים</h3><p>לא צריך לחפש, להתקשר ולהשוות לבד. אנחנו מכירים ספקי הסעדה בכל הארץ, ויודעים מי מתאים לכם.</p></div>
+          <div><h3>מחיר הוגן, בלי להתמקח לבד</h3><p>אנחנו מול הספקים, בשבילכם: בודקים את ההצעה, משווים ודואגים שתתאים לתקציב.</p></div>
+          <div><h3>ספק שמחזיק לאורך זמן</h3><p>מחיר נכון, לא רק נמוך: ספק שיכול לעמוד במחיר ובאיכות לאורך כל ההתקשרות, בלי הפתעות באמצע.</p></div>
+          <div><h3>לא מתעמתים עם אף אחד</h3><p>תקלה באוכל או בשירות? אנחנו מטפלים מול הספק, ומוודאים שזה לא חוזר.</p></div>
+          <div><h3>כולם אוכלים</h3><p>ספקים לכל רמת כשרות, וגם לצמחונים, לטבעונים, ללא גלוטן ולאלרגיות.</p></div>
+          <div><h3>לא משלמים יותר מדי בחידוש</h3><p>כבר יש לכם ספק? לפני שההתקשרות מתחדשת, נביא לכם הצעה להשוואה, בלי התחייבות.</p></div>
+          <div><h3>בלי התחייבות ארוכה</h3><p>גם לאירוע אחד: כנס, יום גיבוש או אירוע פרטי.</p></div>
+        </div>
+      </div>
+    </section>
+
 
     <section class="band soft" id="c-how">
       <div class="wrap">
@@ -631,23 +677,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
   <!-- לספקי הסעדה -->
   <div data-view="caterers" hidden>
-    <section class="band" id="k-what">
-      <div class="wrap">
-        <h2>אז למה צריך אותנו?</h2>
-        <div class="offer">
-          <div><h3>מחלקת מכירות בלי משכורת</h3><p>איש מכירות עולה משכורת, רכב ובונוסים, גם בחודש בלי עסקאות. איתנו משלמים רק על לקוח שחתם אצלכם.</p></div>
-          <div><h3>לא מפספסים אף מכרז</h3><p>סורקים פעמיים ביום מכרזים ובקשות להצעות מחיר של רשויות, משרדי ממשלה, מערכת הביטחון, בתי חולים ומוסדות חינוך.</p></div>
-          <div><h3>לקוחות שהמתחרים לא רואים</h3><p>מפעלים, משרדים, ישיבות וצהרונים רבים לא מוציאים מכרז. מגיעים אליהם רק בפנייה ישירה, ואת זה אנחנו עושים.</p></div>
-          <div><h3>רק מה שמתאים לכם</h3><p>כל פנייה מגיעה עם לקוח או מכרז מסוים, היקף ומועד, לפי המגזר, האזור והכשרות שלכם. אתם מחליטים אם להתקדם.</p></div>
-          <div><h3>יותר ניקוד, פחות פסילות</h3><p>קוראים איתכם את מסמכי המכרז, מכינים רשימת דרישות, ובונים הצעה שמבליטה את האוכל, השירות והניסיון שלכם.</p></div>
-          <div><h3>הכנסה יציבה לשנים</h3><p>נשארים בקשר עם הלקוח לאורך כל ההתקשרות ומטפלים בבעיות לפני שהן גדלות. גם לנו יש אינטרס שהוא יחדש.</p></div>
-          <div><h3>מנצחים בפעם הבאה</h3><p>משוב מהשטח: מה הלקוחות אומרים, ולמה הצעה לא זכתה.</p></div>
-          <div><h3>גדלים מהר כשזוכים</h3><p>זכיתם בהתקשרות גדולה? יש לנו אנשי מקצוע לציוד, למימון ולרישוי.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band soft">
+    <section class="band pband" id="k-pledge">
       <div class="wrap">
         <h2>ההתחייבות שלנו אליכם</h2>
         <div class="pledges">
@@ -668,6 +698,23 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         </div>
       </div>
     </section>
+
+    <section class="band" id="k-what">
+      <div class="wrap">
+        <h2>אז למה צריך אותנו?</h2>
+        <div class="offer">
+          <div><h3>מחלקת מכירות בלי משכורת</h3><p>איש מכירות עולה משכורת, רכב ובונוסים, גם בחודש בלי עסקאות. איתנו משלמים רק על לקוח שחתם אצלכם.</p></div>
+          <div><h3>לא מפספסים אף מכרז</h3><p>סורקים פעמיים ביום מכרזים ובקשות להצעות מחיר של רשויות, משרדי ממשלה, מערכת הביטחון, בתי חולים ומוסדות חינוך.</p></div>
+          <div><h3>לקוחות שהמתחרים לא רואים</h3><p>מפעלים, משרדים, ישיבות וצהרונים רבים לא מוציאים מכרז. מגיעים אליהם רק בפנייה ישירה, ואת זה אנחנו עושים.</p></div>
+          <div><h3>רק מה שמתאים לכם</h3><p>כל פנייה מגיעה עם לקוח או מכרז מסוים, היקף ומועד, לפי המגזר, האזור והכשרות שלכם. אתם מחליטים אם להתקדם.</p></div>
+          <div><h3>יותר ניקוד, פחות פסילות</h3><p>קוראים איתכם את מסמכי המכרז, מכינים רשימת דרישות, ובונים הצעה שמבליטה את האוכל, השירות והניסיון שלכם.</p></div>
+          <div><h3>הכנסה יציבה לשנים</h3><p>נשארים בקשר עם הלקוח לאורך כל ההתקשרות ומטפלים בבעיות לפני שהן גדלות. גם לנו יש אינטרס שהוא יחדש.</p></div>
+          <div><h3>מנצחים בפעם הבאה</h3><p>משוב מהשטח: מה הלקוחות אומרים, ולמה הצעה לא זכתה.</p></div>
+          <div><h3>גדלים מהר כשזוכים</h3><p>זכיתם בהתקשרות גדולה? יש לנו אנשי מקצוע לציוד, למימון ולרישוי.</p></div>
+        </div>
+      </div>
+    </section>
+
 
     <section class="band">
       <div class="wrap">
@@ -725,6 +772,23 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   </div>
   <!-- שירותים לעסקי הסעדה -->
   <div data-view="services" hidden>
+    <section class="band pband" id="s-pledge">
+      <div class="wrap">
+        <h2>ההתחייבות שלנו אליכם</h2>
+        <div class="pledges">
+          <div class="pledge sm"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+            <p class="who">ההתחייבות של משי לעסקים שנפתחים</p>
+            <h3>מתחילים בשיחה אחת, בלי התחייבות.</h3>
+            <ul class="checks">
+              <li>שיחת היכרות ומפת דרכים ראשונה, בלי עלות</li>
+              <li>לפני כל שלב מקבלים הצעת מחיר כתובה, ומחליטים אם להמשיך</li>
+              <li>איש מקצוע לכל תחום, ואנחנו מתאמים ביניהם</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="band" id="s-steps">
       <div class="wrap">
         <h2>הדרך שלכם, שלב אחרי שלב</h2>
@@ -740,21 +804,6 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       </div>
     </section>
 
-    <section class="band">
-      <div class="wrap">
-        <div class="pledges">
-          <div class="pledge sm"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
-            <p class="who">ההתחייבות של משי לעסקים שנפתחים</p>
-            <h3>מתחילים בשיחה אחת, בלי התחייבות.</h3>
-            <ul class="checks">
-              <li>שיחת היכרות ומפת דרכים ראשונה, בלי עלות</li>
-              <li>לפני כל שלב מקבלים הצעת מחיר כתובה, ומחליטים אם להמשיך</li>
-              <li>איש מקצוע לכל תחום, ואנחנו מתאמים ביניהם</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="band soft">
       <div class="wrap">
@@ -1062,6 +1111,14 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     const el = $(a.dataset.go);
     if (el) el.scrollIntoView({ behavior: reduce || root.classList.contains('a-still') ? 'auto' : 'smooth' });
   });
+
+  // menu on phones and tablets
+  const topbar = document.querySelector('.top'), mbtn = $('menu-btn');
+  const setMenu = o => { topbar.classList.toggle('open', o); mbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  mbtn.addEventListener('click', () => setMenu(!topbar.classList.contains('open')));
+  document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && topbar.classList.contains('open')) { setMenu(false); mbtn.focus(); } });
+  document.addEventListener('click', e => { if (topbar.classList.contains('open') && !topbar.contains(e.target)) setMenu(false); });
 
   // contact details
   const info = $('info');
