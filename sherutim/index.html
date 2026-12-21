@@ -390,6 +390,24 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 .lp-must h3{font-size:24px;margin:0 0 6px}
 .lp-must .checks{margin:0}.lp-must .checks li:last-child{border-bottom:0}
 @media(max-width:900px){.lp-who{grid-template-columns:minmax(0,1fr)}}
+/* link to the main site, in the header (computers) */
+.lp-site{margin-inline-start:auto;color:#fff;font-weight:500;text-decoration:none;padding:10px 4px;border-bottom:2px solid transparent;flex:none}
+.lp-site:hover{border-bottom-color:#f0a52a;color:#ffd58a}
+.lp-site + .lp-cta{margin-inline-start:20px}
+@media(max-width:699px){.lp-site{display:none}.lp-site + .lp-cta{margin-inline-start:auto}}
+@media(max-width:1099px){html:is([data-fs="130"],[data-fs="150"]) .lp-site{display:none}html:is([data-fs="130"],[data-fs="150"]) .lp-site + .lp-cta{margin-inline-start:auto}}
+/* nice to meet you: Meshi, and a way to the main site */
+.lp-about{background:var(--bg)}
+.lp-ab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4.5vw,60px);align-items:center}
+.lp-ab-mk{width:clamp(120px,15vw,190px);height:auto;aspect-ratio:240/200;display:block}
+.lp-about .lp-kick{margin:0 0 6px;font-weight:700;color:var(--hl,#b3202e);font-size:17px}
+.lp-about h2{margin:0 0 10px}
+.lp-ab .stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 0;gap:18px 26px}
+.lp-ab .stats div{border-top:3px solid #f0a52a;padding-top:12px}
+.lp-ab .stats b{font-size:clamp(32px,3.4vw,46px);color:var(--hl)}
+.lp-ab .stats div>span{font-size:16px;color:var(--mute)}
+.lp-ab .lp-ctas{margin-top:28px}
+@media(max-width:700px){.lp-ab{grid-template-columns:minmax(0,1fr)}.lp-ab-mk{width:104px}.lp-ab .stats{grid-template-columns:minmax(0,1fr)}}
 /* closing band */
 .lp-close{color-scheme:light;background:#f0a52a;color:#1e1416;text-align:center}
 .lp-close h2{font-size:clamp(34px,5.4vw,64px);line-height:1.05;margin:0 auto 12px;max-width:18ch}
@@ -414,6 +432,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <header class="top band lp-top">
   <a class="logo" href="https://meshismc.co.il/"><svg aria-hidden="true"><use href="#mk"/></svg><span class="lw"><b>משי SMC</b><small><i>מ</i>כירות, <i>ש</i>יווק, <i>י</i>יעוץ</small></span><span class="sr">, לאתר של משי</span></a>
+  <a class="lp-site" href="https://meshismc.co.il/">לאתר של משי</a>
   <a href="#contact" class="lp-cta" data-go="contact">לשיחת היכרות</a>
 </header>
 
@@ -528,6 +547,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>מי נותן את השירות בפועל?</summary><p>אנשי מקצוע שמשי עובדת איתם בקביעות, כל אחד בתחום שלו: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. משי מחברת, מתאמת ומלווה אתכם לאורך כל הדרך.</p></details>
           <details><summary>כבר יש לנו עסק פעיל. זה רלוונטי?</summary><p>בהחלט. דווקא עסק שמתרחב צריך לא פעם ציוד, מימון או רישוי חדש, וגם לקוחות כדי שההרחבה תשתלם.</p></details>
         </div>
+    </div>
+  </div>
+</section>
+<section class="band lp-sec lp-about" aria-labelledby="l-about-t">
+  <div class="wrap lp-ab">
+    <svg class="lp-ab-mk" viewBox="0 0 240 200" aria-hidden="true"><use href="#mk"/></svg>
+    <div>
+      <p class="lp-kick">נעים להכיר</p>
+      <h2 id="l-about-t">משי אס.אמ.סי</h2>
+      <p class="sub">חברת מכירות, שיווק וייעוץ לעולם ההסעדה. אנחנו מחברים בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר ללקוחות שצריכים אותם, ונשארים איתם לאורך כל&nbsp;ההתקשרות.</p>
+      <div class="stats"><div><b><span dir="ltr">10+</span></b><span>שנים שמשי פועלת בהסעדה ובקמעונאות</span></div><div><b>עשרות</b><span>שנות ניסיון של הצוות, אנשי השיווק והספקים&nbsp;שלנו</span></div><div><b>כל הארץ</b><span>ספקים ולקוחות מהצפון ועד הדרום</span></div></div>
+      <div class="lp-ctas"><a class="btn pri big" href="https://meshismc.co.il/">לאתר של משי</a><a class="btn sec big" href="https://meshismc.co.il/#about">מי אנחנו</a></div>
     </div>
   </div>
 </section>
