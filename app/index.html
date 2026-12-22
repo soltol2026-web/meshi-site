@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מערכת משי</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1b3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { color-scheme:light; --bg:#f5f6f8; --card:#fff; --ink:#1d2433; --muted:#5d6577; --line:#e3e6ec; --accent:#1f5eff; --ok:#1a8a4a; --warn:#c77700; --bad:#c62828; --navy:#0d1b3e; }
+  * { box-sizing:border-box; min-width:0; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); overflow-x:clip; }
+  header { background:var(--navy); color:#fff; padding:10px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-height:56px; }
+  header h1 { font-size:20px; margin:0; }
+  header .sub { color:#b9c3dd; font-size:13px; }
+  .grow { flex:1; }
+  .menu-btn { display:none; background:transparent; color:#fff; border:1px solid #3a4a72; border-radius:8px; font-size:20px; width:44px; height:40px; cursor:pointer; }
+  .hbtn { padding:6px 12px; font-size:13px; text-decoration:none; }
+  .layout { display:flex; align-items:flex-start; }
+  #menu { width:236px; flex:none; background:#fff; border-inline-end:1px solid var(--line); position:sticky; top:0; height:100vh; overflow:auto; padding:10px 8px 24px; }
+  #menu a, #menu .mlink { display:flex; align-items:center; gap:10px; width:100%; padding:9px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:15px; min-height:42px; background:none; border:0; font-family:inherit; cursor:pointer; text-align:start; }
+  #menu a:hover, #menu .mlink:hover { background:#f1f4fa; }
+  #menu a.on { background:#e8f0ff; color:#1749d1; font-weight:600; }
+  #menu .mi { width:22px; text-align:center; }
+  #menu .mn { margin-inline-start:auto; font-size:12px; background:#eef1f7; color:var(--muted); border-radius:20px; padding:1px 8px; }
+  #menu .mn.hot { background:var(--accent); color:#fff; }
+  #menu .mgroup { font-size:12px; color:var(--muted); padding:14px 12px 4px; }
+  #scrim { position:fixed; inset:0; background:rgba(13,27,62,.35); z-index:40; }
+  main { flex:1; padding:16px 20px 30px; max-width:1300px; }
+  .pagehead { display:flex; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+  .pagehead h2 { margin:0; font-size:22px; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; min-width:170px; flex:1 1 170px; }
+  .stat .n { font-size:22px; font-weight:700; }
+  .stat .l { color:var(--muted); font-size:13px; }
+  .goalbox { flex:2 1 280px; }
+  .bar { height:10px; background:#e6e9f0; border-radius:6px; overflow:hidden; margin:8px 0 6px; }
+  .bar span { display:block; height:100%; background:linear-gradient(90deg,#1f5eff,#1a8a4a); border-radius:6px; }
+  .toolbar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:flex-end; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+  .fl { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  .fl select { padding:7px 8px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:14px; color:var(--ink); background:#fff; min-height:38px; }
+  .fl.chk { flex-direction:row; align-items:center; gap:6px; font-size:14px; color:var(--ink); min-height:38px; }
+  .fl.chk input { width:18px; height:18px; }
+  .count { font-size:13px; color:var(--muted); margin:0 0 8px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; font-family:inherit; text-decoration:none; display:inline-block; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .btn.danger { background:var(--bad); }
+  .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, button:focus-visible, li:focus-visible, tr:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .linkbtn { background:none; border:0; color:var(--bad); cursor:pointer; font:inherit; font-size:12px; padding:0 4px; }
+  input[type=search] { padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-width:220px; font:inherit; font-size:16px; min-height:38px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
+  th { background:#eef1f7; font-weight:600; white-space:nowrap; }
+  tbody tr:hover td { background:#fafbff; cursor:pointer; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; background:#eef1f7; }
+  .pill.ok { background:#e3f5ea; color:var(--ok); }
+  .soon { color:var(--bad); font-weight:600; }
+  .muted { color:var(--muted); }
+  dialog#dlg { border:none; border-radius:12px; padding:0; width:min(560px, 94vw); }
+  dialog#dlg form { padding:18px; }
+  dialog h3 { margin:0 0 12px; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:3px; }
+  .field input, .field select, .field textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:16px; }
+  .field textarea { min-height:70px; }
+  .actions { display:flex; gap:8px; justify-content:space-between; margin-top:14px; }
+  .empty { padding:30px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:10px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .card h4 { margin:0 0 6px; font-size:16px; }
+  .card .meta { color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .card .why { font-size:14px; margin-bottom:8px; }
+  .badge { display:inline-block; background:#e8f0ff; color:#1846c4; border-radius:20px; padding:2px 8px; font-size:12px; margin-left:6px; }
+  .note { font-size:12px; color:#5d6577; margin-top:16px; }
+  .docs { background:#f7f9fd; border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:14px; }
+  details.docs summary { cursor:pointer; font-weight:600; color:var(--accent); min-height:28px; }
+  details.docs[open] summary { margin-bottom:8px; }
+  .docs .sum { line-height:1.6; margin-bottom:8px; }
+  .docs .sub2 { font-size:13px; color:var(--muted); margin-top:8px; }
+  .docs .dnote { line-height:1.55; margin:0 0 8px; padding:6px 10px; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .docs .dnote.warn { background:#fff6e5; border-color:#f3d9a6; color:#5c3a00; }
+  .dtag { font-size:12px; font-weight:600; padding:1px 7px; border-radius:10px; margin-inline-start:6px; background:#fff6e5; color:#5c3a00; white-space:nowrap; }
+  .doclist { margin:0; padding:0; list-style:none; }
+  .doclist li { margin:6px 0; }
+  .doclist a { text-decoration:none; }
+  .doclist a:hover { text-decoration:underline; }
+  .src { font-size:12px; color:var(--muted); }
+  .funnel { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .funnel button { flex:1 1 110px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; text-align:start; cursor:pointer; min-height:44px; }
+  .funnel button.on { border-color:var(--accent); background:#e8f0ff; }
+  .funnel b { display:block; font-size:20px; }
+  .funnel span { font-size:12px; color:var(--muted); }
+  .loglist { list-style:none; margin:0 0 10px; padding:0; font-size:14px; }
+  .loglist li { padding:6px 0; border-bottom:1px solid var(--line); }
+  .loglist .ld { color:var(--muted); font-size:12px; margin-inline-end:6px; }
+  .logadd { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+  .logadd input { flex:1 1 220px; padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:16px; min-height:40px; }
+  .logadd select { padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:15px; min-height:40px; background:#fff; }
+  .grp { font-size:13px; color:var(--muted); margin:14px 0 6px; font-weight:600; }
+  .grp.late { color:var(--bad); }
+  .who { font-size:12px; color:var(--muted); white-space:nowrap; }
+  /* היועצים */
+  .md { line-height:1.65; font-size:15px; overflow-wrap:anywhere; }
+  .md h3 { font-size:18px; margin:2px 0 8px; }
+  .md h4 { font-size:16px; margin:18px 0 6px; }
+  .md h5 { font-size:15px; margin:12px 0 4px; }
+  .md p { margin:6px 0; }
+  .md ul, .md ol { margin:6px 0; padding-inline-start:22px; }
+  .md li { margin:3px 0; }
+  .md li.sub { margin-inline-start:18px; list-style:circle; }
+  .md hr { border:0; border-top:1px solid var(--line); margin:14px 0; }
+  .md code { background:#f1f3f8; border-radius:4px; padding:0 4px; font-size:13px; }
+  .md pre { background:#f1f3f8; border-radius:8px; padding:8px 10px; overflow:auto; direction:ltr; text-align:left; font-size:13px; }
+  .md blockquote { margin:6px 0; padding:4px 12px; border-inline-start:3px solid var(--line); color:var(--muted); }
+  .md table { margin:8px 0; }
+  .md th, .md td { text-align:start; vertical-align:top; }
+  details.rep { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 16px; margin-bottom:10px; }
+  details.rep summary { cursor:pointer; font-weight:600; min-height:28px; }
+  details.rep[open] summary { margin-bottom:8px; }
+  .attach { margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; }
+  /* מסך היום */
+  .next { background:var(--navy); color:#fff; border-radius:12px; padding:16px 18px; margin-bottom:14px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .next .t { flex:1 1 280px; font-size:17px; line-height:1.5; }
+  .next .k { font-size:12px; color:#b9c3dd; display:block; margin-bottom:2px; }
+  .next .btn { background:#fff; color:var(--navy); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:12px; }
+  .grid .card { margin:0; }
+  .brief h4 .when { font-weight:400; color:var(--muted); font-size:12px; margin-right:6px; }
+  .brief .head { margin:0 0 6px; font-weight:600; }
+  .brief-none { background:var(--card); border:1px dashed var(--line); border-radius:10px; padding:10px 14px; margin-bottom:14px; color:var(--muted); font-size:14px; }
+  .rows li.nogo { cursor:default; }
+  .rows li.nogo:hover .rt { color:inherit; }
+  .st { font-weight:700; min-width:18px; display:inline-block; text-align:center; }
+  .st.ok { color:var(--ok); } .st.warn { color:var(--warn); } .st.bad { color:var(--bad); }
+  .facts { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; margin:2px 0 8px; }
+  .req { font-size:13px; margin:0 0 8px; color:var(--muted); }
+  .req b { color:var(--ink); }
+  .news { font-size:13px; background:#fff6dc; color:#6b4a00; border-radius:8px; padding:6px 10px; margin:0 0 8px; }
+  .skipq { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; }
+  .skipq .chip { background:#eef1f7; color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  .skipq .chip:hover, .skipq .chip:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .rows { list-style:none; margin:0; padding:0; }
+  .rows li { display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  .rows li:last-child { border-bottom:0; }
+  .rows li:hover .rt { color:var(--accent); }
+  .rows .rt { flex:1; }
+  .rows .rm { font-size:12px; color:var(--muted); white-space:nowrap; }
+  /* צפייה במסמך */
+  dialog#viewer { width:100vw; height:100vh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#525659; }
+  dialog#viewer[open] { display:flex; flex-direction:column; }
+  .vbar { background:var(--navy); color:#fff; display:flex; gap:8px; align-items:center; padding:8px 12px; flex-wrap:wrap; }
+  .vbar .muted { color:#b9c3dd; font-size:13px; }
+  .vbar .btn { padding:6px 12px; }
+  #vBody { flex:1; overflow:auto; padding:12px; }
+  #vBody .empty { max-width:520px; margin:40px auto; }
+  #vBody iframe { width:100%; height:100%; border:0; background:#fff; }
+  .vpage { margin:0 auto 12px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.4); direction:ltr; }
+  .vpage canvas { display:block; width:100%; height:auto; }
+  @media (max-width: 860px) {
+    .menu-btn { display:inline-block; }
+    #menu { position:fixed; top:0; right:0; height:100%; z-index:50; transform:translateX(100%); transition:transform .2s; box-shadow:0 0 24px rgba(0,0,0,.2); visibility:hidden; }
+    body.menu-open #menu { transform:none; visibility:visible; }
+    main { padding:12px; }
+    header .hbtn.agr { display:none; }
+  }
+  @media (max-width: 600px) {
+    table { font-size:13px; }
+    table.stack thead { display:none; }
+    table.stack tr { display:grid; padding-block:8px; border-bottom:1px solid var(--line); }
+    table.stack td { display:flow-root; border:0; padding:3px 10px; padding-inline-start:8em; text-align:start; }
+    table.stack td::before { content:attr(data-l); float:inline-start; width:7.5em; margin-inline-start:-8em; color:var(--muted); white-space:normal; }
+    table.stack td:empty { display:none; }
+    input[type=search] { min-width:0; width:100%; }
+    .toolbar > * { flex:1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { #menu { transition:none; } }
+  /* גרסת האינטרנט (meshismc.co.il/app): מסך כניסה, חשבון, צפייה בלבד */
+  #login { position:fixed; inset:0; z-index:100; background:var(--navy); display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
+  #login .box { background:#fff; border-radius:14px; padding:26px 24px 20px; width:100%; max-width:380px; box-shadow:0 10px 40px rgba(0,0,0,.25); }
+  #login h2 { margin:0 0 4px; font-size:24px; }
+  #login .lsub { color:var(--muted); margin:0 0 18px; font-size:14px; }
+  #login label { display:block; font-size:14px; font-weight:600; margin:12px 0 4px; }
+  #login input[type=email], #login input[type=password], #login input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9cfdb; border-radius:8px; font-family:inherit; }
+  #login .show { display:flex; align-items:center; gap:6px; font-weight:400; margin-top:8px; }
+  #login .lbtn { width:100%; margin-top:16px; padding:11px; font-size:16px; }
+  #login .lmsg { min-height:22px; margin:12px 0 0; font-size:14px; }
+  #login .lmsg.bad { color:var(--bad); } #login .lmsg.ok { color:var(--ok); }
+  #login .lrow { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .linkbtn2 { background:none; border:0; color:var(--accent); cursor:pointer; padding:6px 0; font:inherit; text-decoration:underline; }
+  #pwdDlg form { display:grid; gap:8px; min-width:min(340px, 80vw); }
+  #pwdDlg input { padding:9px 10px; font-size:16px; border:1px solid #c9cfdb; border-radius:8px; font-family:inherit; }
+  #menu .who { padding:8px 12px 2px; font-size:13px; color:var(--muted); }
+  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice] { display:none !important; }
+  /* 📚 מחירון ורישוי: הידע של סוכני הציוד והרישוי (docs/agents-equipment.md) */
+  .kintro { color:#4f5668; font-size:14px; margin:0 0 10px; }
+  .kjump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .kjump a { background:#fff; border:1px solid var(--line); border-radius:20px; padding:6px 12px; font-size:14px; color:var(--ink); text-decoration:none; min-height:36px; display:inline-flex; align-items:center; }
+  .kjump a:hover, .kjump a:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .ksec { font-size:18px; margin:22px 0 8px; scroll-margin-top:12px; }
+  .krange { font-weight:700; white-space:nowrap; }
+  details.kd > summary { cursor:pointer; font-weight:600; font-size:16px; min-height:30px; }
+  details.kd[open] > summary { margin-bottom:8px; }
+  details.kd h5 { margin:12px 0 4px; font-size:14px; }
+  details.kd ul, details.kd ol { margin:0; padding-inline-start:20px; font-size:14px; }
+  details.kd li { margin-bottom:3px; }
+  .kwarn { font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+  .khint { font-size:14px; background:#fff6dc; color:#6b4a00; border-radius:8px; padding:6px 10px; margin:6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="פתח את התפריט">☰</button>
+  <h1>מערכת משי</h1>
+  <span class="sub">משי אס.אמ.סי בע"מ · <span id="syncState">מתחבר...</span></span>
+  <span class="grow"></span>
+  <button class="btn ghost hbtn" id="installBtn" type="button" hidden></button>
+  <a class="btn ghost hbtn agr" href="https://claude.ai/artifact/NZQNj5fXANxmsxZHMFQqKb" target="_blank">📄 הסכם עמלה</a>
+</header>
+<div class="layout">
+  <aside id="menu" aria-label="תפריט"></aside>
+  <main>
+    <div class="pagehead"><h2 id="pageTitle"></h2><button class="btn" id="addBtn" type="button">+ הוספה</button></div>
+    <div class="toolbar" id="toolbar">
+      <input type="search" id="search" placeholder="חיפוש..." aria-label="חיפוש">
+      <div id="filters" class="filters"></div>
+    </div>
+    <div id="view"></div>
+    <p class="note" id="note"></p>
+  </main>
+</div>
+<div id="scrim" hidden></div>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<dialog id="viewer" aria-label="צפייה במסמך">
+  <div class="vbar">
+    <b id="vTitle"></b><span class="grow"></span><span id="vInfo" class="muted"></span>
+    <button type="button" class="btn ghost" id="vOut" aria-label="הקטנה">−</button>
+    <button type="button" class="btn ghost" id="vIn" aria-label="הגדלה">+</button>
+    <a class="btn ghost" id="vOpen" target="_blank">פתח בחלון נפרד</a>
+    <button type="button" class="btn" id="vClose">✕ סגור</button>
+  </div>
+  <div id="vBody"></div>
+</dialog>
+<div id="login" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <h2>מערכת משי</h2>
+    <p class="lsub">משי אס.אמ.סי בע"מ · כניסה למערכת</p>
+    <label for="lEmail">מייל</label>
+    <input type="email" id="lEmail" autocomplete="username" dir="ltr" required>
+    <label for="lPass">סיסמה</label>
+    <input type="password" id="lPass" autocomplete="current-password" dir="ltr" required>
+    <label class="show"><input type="checkbox" id="lShow"> הצג סיסמה</label>
+    <button type="submit" class="btn lbtn" id="lGo">כניסה</button>
+    <p class="lmsg" id="lMsg" role="status" aria-live="polite"></p>
+    <div class="lrow"><button type="button" class="linkbtn2" id="lForgot">שכחתי סיסמה</button><span>אין לך משתמש? גלעד פותח אותו.</span></div>
+  </form>
+</div>
+<dialog id="pwdDlg" aria-labelledby="pwdTitle">
+  <form id="pwdForm" novalidate>
+    <h3 id="pwdTitle" style="margin:0">בחירת סיסמה חדשה</h3>
+    <label for="pw1">סיסמה חדשה (לפחות 8 תווים)</label>
+    <input type="password" id="pw1" autocomplete="new-password" dir="ltr">
+    <label for="pw2">שוב, לאימות</label>
+    <input type="password" id="pw2" autocomplete="new-password" dir="ltr">
+    <p class="lmsg" id="pwMsg" role="status" aria-live="polite" style="margin:0;min-height:20px"></p>
+    <div class="actions"><span></span><span><button type="button" class="btn ghost" id="pwCancel">ביטול</button> <button type="submit" class="btn" id="pwGo">שמירה</button></span></div>
+  </form>
+</dialog>
+<input type="file" id="importFile" accept=".json" hidden>
+<input type="file" id="attachFile" multiple hidden>
+
+<script>window.MESHI_WEB = {"url": "https://ubtbjswlgyaqjumafarx.supabase.co", "key": "sb_publishable_LTiARmC9lP6sTlGefEw6sg_8zdKFdCr"};</script>
+<script src="supabase-2.120.1.js"></script>
+<script>
+"use strict";
+{
+// אותו קובץ עובד בשני מקומות:
+// 1. במחשב (פותחים את app/index.html בדאבל-קליק): הנתונים נשמרים בדפדפן, הממצאים מ-found.js.
+// 2. אונליין (ה-artifact ב-claude.ai, או כתוכנה מותקנת): הנתונים במסד הנתונים בענן, מסונכרנים בין כל המכשירים.
+const $ = id => document.getElementById(id);
+const LOCAL = location.protocol === "file:";
+// 3. באינטרנט, עם שם משתמש וסיסמה (meshismc.co.il/app): app/web/build.py מכניס את window.MESHI_WEB, והנתונים ב-Supabase
+const WEB = !LOCAL && !!(window.MESHI_WEB && window.MESHI_WEB.url);
+let sb = null, me = null; // החיבור ל-Supabase, ומי מחובר: { email, name, role }
+const canEdit = () => !WEB || !me || me.role !== "viewer";
+// המחירון שלנו וספקי הציוד פרטיים לגלעד: בגרסת האינטרנט רק מי שהוא "admin" רואה אותם (וגם מסד הנתונים חוסם את השאר)
+const PRIV = ["myprices", "suppliers"];
+const canPriv = () => !WEB || !!(me && me.role === "admin");
+const KEY = "meshi-system-v1";
+const VAT = 0.18; // מע"מ בישראל, 18% מ-1.1.2025
+let FOUND = [], FOUND_UPDATED = "";
+let BRIEF = null; // דוח הבוקר של המנהל: brief.js במחשב, meta/brief באונליין
+let KNOW = null; // הידע של סוכני הציוד והרישוי (מחירון, מדריכי רישוי, תקנות, ספקים): knowledge.js במחשב, meta/knowledge באונליין
+let ADV = []; // דוחות היועצים: במחשב מ-advisors.js, אונליין מהאוסף advisors. החדש ראשון
+const sortAdv = a => a.filter(r => r && r.id).sort((x, y) => String(y.id).localeCompare(String(x.id)));
+let DL = { files: {} }; // מסמכים שהמוריד (tools/download-docs.ps1) שמר במחשב
+
+// ----- הגדרת המסכים והשדות -----
+const KINDS = ["מפעל / חברה","משרד / הייטק","ישיבה / פנימייה","בית ספר / גן / צהרון","בית אבות / בית חולים","עירייה / רשות","אירוע / כנס","עסק הסעדה שנפתח","אחר"];
+const LEAD_STATUS = ["חדש","נשלחה פנייה","בשיחה","פגישה נקבעה","הצעת מחיר נשלחה","נסגר ✓","לא רלוונטי"];
+const LEAD_CLOSED = ["נסגר ✓","לא רלוונטי"];
+// ציוד ושירותים (מ-21/12/2026): ציוד למטבח, רישוי, תוכנית עסקית ועוד. משי מתווכת ומקבלת עמלה מהספק או מהשותף
+const DEAL_KINDS = ["ציוד למטבח","רישוי ואישורים","תוכנית עסקית","תכנון מטבח","מימון","אחר"];
+const DEAL_STATUS = ["פנייה חדשה","מחכים להצעה מהספק","הצעה נשלחה ללקוח","נסגר ✓","שולם ✓","לא נסגר"];
+const DEAL_WON = ["נסגר ✓","שולם ✓"], DEAL_CLOSED = ["נסגר ✓","שולם ✓","לא נסגר"];
+const DEAL_SRC = ["דף הנחיתה","הפניה","הסוכנים","פנייה שלנו","אחר"];
+// 🔒 המחירון שלנו (מ-22/12/2026): המחירים שהספקים שלנו נותנים. פרטי: הסוכנים לא נוגעים בו, ושום דבר ממנו לא נשלח ללקוח או לספק
+const PRICE_CATS = ["בישול ואפייה","קירור והקפאה","שטיפה","קפה ומשקאות","נירוסטה וריהוט","אוורור ומנדפים","הכנה (מיקסרים, מעבדי מזון)","אחר"];
+const PRICE_SRC = ["מחירון של הספק","הצעת מחיר מהספק","עסקה שעשינו","אחר"];
+const SCHEMA = {
+  tenders: {
+    title: "מכרזים והצעות מחיר", one: "מכרז / בקשה",
+    fields: [
+      { k:"name", l:"שם המכרז / הבקשה", t:"text" },
+      { k:"body", l:"גוף מפרסם", t:"text" },
+      { k:"type", l:"סוג", t:"select", o:["מכרז פומבי","בקשה להצעת מחיר","לקוח פרטי"] },
+      { k:"deadline", l:"מועד אחרון", t:"date" },
+      { k:"tour", l:"מפגש מציעים", t:"date" },
+      { k:"tourMust", l:"מפגש המציעים חובה?", t:"select", o:["לא ידוע","כן, חובה","לא חובה"] },
+      { k:"questions", l:"שאלות הבהרה עד", t:"date" },
+      { k:"meals", l:"מנות ביום (הערכה)", t:"number" },
+      { k:"value", l:"היקף משוער (₪)", t:"number" },
+      { k:"quality", l:"משקל לאיכות?", t:"select", o:["לא ידוע","כן","לא"] },
+      { k:"qweight", l:"איכות מול מחיר (למשל: איכות 40%, מחיר 60%)", t:"text" },
+      { k:"bond", l:"ערבות", t:"text" },
+      { k:"req", l:"תנאי סף", t:"textarea" },
+      { k:"caterer", l:"קייטרינג מתאים", t:"caterer" },
+      { k:"status", l:"סטטוס", t:"select", o:["חדש","בבדיקה","נשלח לקייטרינג","בהכנה","הוגש","זכינו","הפסדנו","ויתרנו"] },
+      { k:"link", l:"קישור", t:"text" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","body","type","deadline","caterer","status","added"],
+  },
+  leads: {
+    title: "לקוחות פוטנציאליים", one: "לקוח פוטנציאלי",
+    fields: [
+      { k:"name", l:"שם הארגון / הלקוח", t:"text" },
+      { k:"kind", l:"סוג", t:"select", o:KINDS },
+      { k:"area", l:"אזור / כתובת", t:"text" },
+      { k:"contact", l:"איש קשר (תפקיד או שם)", t:"text" },
+      { k:"phone", l:"טלפון", t:"text" },
+      { k:"email", l:"מייל", t:"text" },
+      { k:"meals", l:"מנות ביום (הערכה)", t:"number" },
+      { k:"status", l:"סטטוס", t:"select", o:LEAD_STATUS },
+      { k:"caterer", l:"קייטרינג מוצע", t:"caterer" },
+      { k:"nextDate", l:"מעקב הבא (מתי לחזור אליהם)", t:"date" },
+      { k:"link", l:"מקור / אתר", t:"text" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","kind","area","status","caterer","nextDate","last"],
+  },
+  deals: {
+    title: "ציוד ושירותים", one: "עסקה",
+    fields: [
+      { k:"name", l:"הלקוח (שם העסק או האדם)", t:"text" },
+      { k:"kind", l:"מה", t:"select", o:DEAL_KINDS },
+      { k:"item", l:"מה בדיוק צריך (למשל: תנור קומבי 10 מגשים)", t:"text" },
+      { k:"area", l:"אזור / כתובת", t:"text" },
+      { k:"contact", l:"איש קשר", t:"text" },
+      { k:"phone", l:"טלפון", t:"text" },
+      { k:"email", l:"מייל", t:"text" },
+      { k:"due", l:"עד מתי צריך (או מועד אחרון במכרז)", t:"date" },
+      { k:"quote", l:"ההצעה שהלקוח קיבל ממקום אחר (₪)", t:"number" },
+      { k:"price", l:"המחיר דרך משי (₪)", t:"number" },
+      { k:"fee", l:"העמלה למשי (₪, לפני מע\"מ)", t:"number" },
+      { k:"feePct", l:"או: העמלה באחוזים מהמחיר דרך משי (%)", t:"number" },
+      { k:"partner", l:"הספק / השותף (מי נותן את השירות)", t:"text", dl:true },
+      { k:"partnerPhone", l:"הטלפון של הספק", t:"text" },
+      { k:"status", l:"סטטוס", t:"select", o:DEAL_STATUS },
+      { k:"source", l:"מאיפה הגיע", t:"select", o:DEAL_SRC },
+      { k:"referrer", l:"מי הפנה (אם מישהו הפנה)", t:"text" },
+      { k:"nextDate", l:"מעקב הבא (מתי לחזור)", t:"date" },
+      { k:"closeDate", l:"תאריך סגירה (נרשם לבד כשמסמנים נסגר)", t:"date" },
+      { k:"link", l:"קישור / מסמכים", t:"text" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","kind","item","status","savings","dealFee","nextDate"],
+  },
+  suppliers: {
+    title: "ספקי ציוד", one: "ספק",
+    fields: [
+      { k:"name", l:"שם הספק", t:"text" },
+      { k:"contact", l:"איש קשר", t:"text" },
+      { k:"phone", l:"טלפון", t:"text" },
+      { k:"email", l:"מייל", t:"text" },
+      { k:"site", l:"אתר", t:"text" },
+      { k:"cats", l:"מה הם מוכרים (מופרד בפסיקים: בישול ואפייה, קירור והקפאה, שטיפה, קפה ומשקאות, נירוסטה וריהוט, אוורור ומנדפים, הכנה, או: מטבח מלא)", s:"מה מוכרים", t:"text" },
+      { k:"brands", l:"מותגים שהם מוכרים", t:"text" },
+      { k:"area", l:"אזור (או: ארצי)", t:"text" },
+      { k:"services", l:"מה כלול אצלם (הובלה, התקנה, שירות, אחריות)", t:"text" },
+      { k:"feePct", l:"העמלה למשי (%)", s:"עמלה %", t:"number" },
+      { k:"agreement", l:"הסכם עמלה", t:"select", o:["אין","בשיחות","נחתם"] },
+      { k:"status", l:"סטטוס", t:"select", o:["עוד לא פנינו","נשלחה הודעה","בשיחה","מעוניין","עובדים איתו","לא מעוניין"] },
+      { k:"nextDate", l:"מעקב הבא (מתי לחזור אליהם)", t:"date" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","cats","area","nsopps","status","agreement","nextDate","nsdeals","supFees"],
+  },
+  myprices: {
+    title: "המחירון שלנו", one: "פריט",
+    fields: [
+      { k:"name", l:"הפריט, במילים שהלקוחות כותבים (למשל: תנור קומבי 10 מגשים)", s:"הפריט", t:"text" },
+      { k:"model", l:"מותג ודגם (למשל: Rational iCombi Pro 10-1/1)", s:"מותג ודגם", t:"text" },
+      { k:"cat", l:"סוג", t:"select", o:PRICE_CATS },
+      { k:"price", l:"המחיר שלנו: כמה הלקוח משלם דרך הספק שלנו (₪)", t:"number" },
+      { k:"vatMode", l:"המחיר הזה", t:"select", o:["לפני מע\"מ","כולל מע\"מ"] },
+      { k:"market", l:"מחיר להשוואה: הצעה שלקוח קיבל ממקום אחר (₪, אם יש)", t:"number" },
+      { k:"incl", l:"מה כלול (הובלה, התקנה, אחריות)", t:"text" },
+      { k:"partner", l:"הספק", t:"text", dl:true },
+      { k:"date", l:"מתי קיבלנו את המחיר", s:"מתי", t:"date" },
+      { k:"source", l:"מאיפה המחיר", t:"select", o:PRICE_SRC },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","model","myPrice","market","partner","date"],
+  },
+  caterers: {
+    title: "קייטרינגים", one: "קייטרינג",
+    fields: [
+      { k:"name", l:"שם", t:"text" },
+      { k:"contact", l:"איש קשר", t:"text" },
+      { k:"phone", l:"טלפון", t:"text" },
+      { k:"email", l:"מייל", t:"text" },
+      { k:"area", l:"אזור", t:"text" },
+      { k:"sectors", l:"מגזרים (מופרד בפסיקים: בתי ספר, גנים וצהרונים, ישיבות, צבא וביטחון, משרדים והייטק, מפעלים, בתי אבות וקשישים, פנימיות, בתי חולים, אירועים וכנסים)", t:"text" },
+      { k:"kosher", l:"כשרות", t:"text" },
+      { k:"capacity", l:"יכולת / מה מספקים", t:"text" },
+      { k:"size", l:"גודל", t:"select", o:["בינוני","קטן","גדול"] },
+      { k:"agreement", l:"הסכם עמלה", t:"select", o:["אין","בשיחות","נחתם"] },
+      { k:"status", l:"סטטוס פנייה", t:"select", o:["עוד לא פנינו","נשלחה הודעה","בשיחה","מעוניין","לא מעוניין"] },
+      { k:"nextDate", l:"מעקב הבא (מתי לחזור אליהם)", t:"date" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","area","nopps","status","agreement","nextDate","nclients","catMonthly"],
+  },
+  clients: {
+    title: "לקוחות ועמלות", one: "לקוח",
+    fields: [
+      { k:"name", l:"לקוח", t:"text" },
+      { k:"source", l:"סוג עסקה", t:"select", o:["עסקה חדשה","עסקה קיימת (הקייטרינג הנוכחי)"] },
+      { k:"caterer", l:"אצל איזה קייטרינג", t:"caterer" },
+      { k:"start", l:"תחילת התקשרות", t:"date" },
+      { k:"meals", l:"מנות בחודש", t:"number" },
+      { k:"price", l:"מחיר מנה (₪)", t:"number" },
+      { k:"priceVat", l:"מחיר המנה כולל מע\"מ?", t:"select", o:["לא","כן"] },
+      { k:"pct", l:"עמלה (%)", t:"number" },
+      { k:"paid", l:"שולם עד היום (₪)", t:"number" },
+      { k:"status", l:"סטטוס", t:"select", o:["פעיל","בהקמה","הסתיים"] },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","source","caterer","meals","price","pct","monthly","status"],
+  },
+  invoices: {
+    title: "חשבוניות", one: "חשבונית",
+    fields: [
+      { k:"name", l:"למי (קייטרינג / לקוח)", t:"text" },
+      { k:"date", l:"תאריך החשבונית", t:"date" },
+      { k:"net", l:"סכום לפני מע\"מ (₪)", t:"number" },
+      { k:"paid", l:"שולם?", t:"select", o:["לא","כן"] },
+      { k:"notes", l:"על מה (לקוח, חודש)", t:"textarea" },
+    ],
+    cols: ["name","date","net","vat","gross","paid"],
+  },
+  expenses: {
+    title: "הוצאות", one: "הוצאה",
+    fields: [
+      { k:"name", l:"ספק / על מה", t:"text" },
+      { k:"date", l:"תאריך", t:"date" },
+      { k:"gross", l:"סכום כולל מע\"מ (₪)", t:"number" },
+      { k:"hasVat", l:"יש חשבונית מס עם מע\"מ?", t:"select", o:["כן","לא"] },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","date","gross","vatIn"],
+  },
+  tasks: {
+    title: "משימות", one: "משימה",
+    fields: [
+      { k:"name", l:"משימה", t:"text" },
+      { k:"who", l:"מי", t:"select", o:["גלעד","Claude"] },
+      { k:"due", l:"עד מתי", t:"date" },
+      { k:"status", l:"סטטוס", t:"select", o:["לביצוע","בתהליך","בוצע"] },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","who","due","status"],
+  },
+};
+const LABEL = { nsopps:"הזדמנויות מתאימות", nsdeals:"עסקאות שהבאנו", supFees:"עמלות מהספק (₪)", myPrice:"המחיר שלנו (₪)", market:"מחיר להשוואה (₪)", savings:"הלקוח חוסך (₪)", dealFee:"עמלה למשי (₪)", monthly:"עמלה נטו בחודש (₪)", vat:"מע\"מ (₪)", gross:"סה\"כ כולל מע\"מ (₪)", vatIn:"מע\"מ לקיזוז (₪)", nclients:"לקוחות שהבאנו", nopps:"הזדמנויות מתאימות", catMonthly:"עמלה נטו בחודש (₪)", added:"נוסף", last:"פנייה אחרונה" };
+const COLS = Object.keys(SCHEMA);
+const colLabel = (s, k) => { if (LABEL[k]) return LABEL[k]; const f = s.fields.find(x => x.k === k); return f.s || f.l; }; // s = כותרת קצרה לטבלה
+
+// ----- נתוני התחלה (רק בגרסה המקומית, בפעם הראשונה) -----
+const SEED = { tenders: [], caterers: [], clients: [], invoices: [], expenses: [], tasks: [] }; // בגרסת האינטרנט אין נתוני התחלה
+
+// ----- אחסון -----
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+let db = { handled: [], skips: {}, settings: { taxPct: 0 } };
+for (const t of COLS) db[t] = [];
+let store = null, assets = null, desktop = null;
+let loaded = LOCAL, loadErr = "";
+const clean = o => JSON.parse(JSON.stringify(o));
+function setSync(t) { $("syncState").textContent = t; }
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { setSync("השמירה נכשלה. כדאי לעשות גיבוי לקובץ"); } }
+const RO_MSG = "צפייה בלבד: השינוי לא נשמר";
+async function saveRow(t, row) {
+  if (LOCAL) return saveLocal();
+  if (!canEdit()) return setSync(RO_MSG);
+  if (!store) return setSync("לא מחובר, השינוי לא נשמר");
+  try { await store.doc(`${t}/${row.id}`).set(clean(row)); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה, נסה שוב"); }
+}
+async function deleteRow(t, id) {
+  if (LOCAL) return saveLocal();
+  if (!canEdit()) return setSync(RO_MSG);
+  if (!store) return;
+  try { await store.doc(`${t}/${id}`).delete(); setSync("נמחק ✓"); } catch(e) { setSync("המחיקה נכשלה"); }
+}
+async function saveMeta() {
+  if (LOCAL) return saveLocal();
+  if (!canEdit()) return setSync(RO_MSG);
+  if (!store) return;
+  try { await store.doc("meta/state").set(clean({ handled: db.handled, skips: db.skips || {}, taxPct: num(db.settings.taxPct) })); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה"); }
+}
+function loadLocal() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  if (!d) { d = clean(SEED); for (const t in d) d[t].forEach(r => r.id = uid()); }
+  for (const t of COLS) if (!Array.isArray(d[t])) d[t] = [];
+  if (!Array.isArray(d.handled)) d.handled = [];
+  if (!d.skips || typeof d.skips !== "object") d.skips = {};
+  if (!d.settings) d.settings = { taxPct: 0 };
+  db = d; saveLocal();
+}
+function loadScript(src) {
+  return new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+}
+async function startLocal() {
+  loadLocal();
+  await loadScript("found.js");
+  await loadScript("brief.js"); // דוח הבוקר של המנהל (docs/manager.md). אם אין, לא קורה כלום
+  BRIEF = window.MESHI_BRIEF || null;
+  await loadScript("advisors.js"); // דוחות היועצים, נכתב כל ערב ע"י "יועצי משי"
+  ADV = sortAdv((window.MESHI_ADVISORS && window.MESHI_ADVISORS.items) || []);
+  await loadScript("knowledge.js"); // הידע של סוכני הציוד והרישוי (docs/agents-equipment.md)
+  KNOW = window.MESHI_KNOWLEDGE || null;
+  await loadScript("../tenders/downloaded.js"); // נוצר במחשב ע"י tools/download-docs.ps1. אם אין, לא קורה כלום
+  FOUND = (window.MESHI_FOUND && window.MESHI_FOUND.items) || [];
+  FOUND_UPDATED = (window.MESHI_FOUND && window.MESHI_FOUND.updated) || "";
+  DL = window.MESHI_DOWNLOADED || { files: {} };
+  setSync("נשמר רק במחשב הזה");
+  render();
+}
+async function connect() {
+  const timer = setTimeout(() => { if (!loaded) setSync("החיבור לענן איטי... אם זה נמשך, רענן את הדף"); }, 10000);
+  if (!WEB) { try { store = await window.claude?.use?.("db"); } catch(e) { store = null; } }
+  if (!store) {
+    clearTimeout(timer);
+    loadErr = "לא מחובר. צריך להיות מחובר לחשבון Claude עם גישה למערכת";
+    setSync(loadErr); render(); return;
+  }
+  const got = new Set();
+  const arrived = t => {
+    got.add(t);
+    if (!loaded && got.size >= COLS.length) { loaded = true; clearTimeout(timer); setSync("מחובר לענן ✓"); tryRestore(); afterLoad(); }
+  };
+  for (const t of COLS) store.collection(t).onSnapshot(snap => {
+    db[t] = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    arrived(t); render();
+  }, () => { setSync("בעיה בקריאה מהענן"); arrived(t); render(); }); // מסך אחד שלא נטען לא חוסם את כל השאר
+  store.collection("found").onSnapshot(snap => {
+    FOUND = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    const dates = FOUND.map(foundKey).filter(Boolean).sort();
+    const last = dates.pop() || "";
+    FOUND_UPDATED = last ? `${last.slice(6,8)}/${last.slice(4,6)}/${last.slice(0,4)}` : "";
+    render();
+  });
+  store.collection("advisors").onSnapshot(snap => {
+    ADV = sortAdv(snap.docs.map(d => ({ ...d.data(), id: d.id })));
+    render();
+  }, () => {}); // אם האוסף לא נטען, פשוט אין דוחות
+  store.doc("meta/state").onSnapshot(snap => {
+    if (snap.exists) { const m = snap.data(); db.handled = [...(m.handled || [])]; db.skips = { ...(m.skips || {}) }; db.settings = { taxPct: m.taxPct || 0 }; }
+    render();
+  });
+  store.doc("meta/brief").onSnapshot(snap => { BRIEF = snap.exists ? snap.data() : null; render(); }, () => {});
+  store.doc("meta/knowledge").onSnapshot(snap => { KNOW = snap.exists ? snap.data() : null; render(); }, () => {});
+  if (WEB) assets = webAssets(sb);
+  else { try { assets = await window.claude.use("assets"); } catch(e) { assets = null; } }
+  if (assets && $("dlg").open && formCtx && formCtx.t === "tenders") refreshDocsCard();
+}
+
+// ----- גרסת האינטרנט: Supabase -----
+// מתאם עם אותו ממשק כמו מסד הנתונים של Claude (collection/doc, onSnapshot, set, delete),
+// כך שכל שאר המערכת לא צריכה לדעת איפה היא רצה. הכול בטבלה אחת: docs(coll, id, data)
+function webStore(sb) {
+  const cache = {}, subs = {}, errs = {}, queue = {};
+  let live = false, wasDown = false, lastAll = 0, qTimer = null;
+  const emit = c => (subs[c] || []).forEach(f => { try { f(); } catch (e) {} });
+  async function fetchColl(c) {
+    const m = new Map();
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from("docs").select("id,data").eq("coll", c).order("id").range(from, from + 999);
+      if (error) throw error;
+      data.forEach(r => m.set(r.id, r.data || {}));
+      if (data.length < 1000) break;
+    }
+    cache[c] = m;
+  }
+  async function load(c) {
+    try { await fetchColl(c); emit(c); }
+    catch (e) { (errs[c] || []).forEach(f => { try { f(e); } catch (x) {} }); }
+  }
+  function refreshAll() { lastAll = Date.now(); Object.keys(subs).forEach(load); }
+  async function flush() { // שורות שהשתנו אצל מישהו אחר (אבא, הסוכנים): קוראים רק אותן מחדש
+    qTimer = null;
+    for (const c of Object.keys(queue)) {
+      const ids = [...queue[c]]; delete queue[c];
+      if (!cache[c]) continue;
+      const { data, error } = await sb.from("docs").select("id,data").eq("coll", c).in("id", ids);
+      if (error) { load(c); continue; }
+      const got = new Set();
+      data.forEach(r => { cache[c].set(r.id, r.data || {}); got.add(r.id); });
+      ids.forEach(id => { if (!got.has(id)) cache[c].delete(id); });
+      emit(c);
+    }
+  }
+  function onChange(p) {
+    const r = (p.new && p.new.coll) ? p.new : (p.old || {});
+    if (!r.coll || !subs[r.coll]) return;
+    if (p.eventType === "DELETE" && cache[r.coll]) { cache[r.coll].delete(r.id); emit(r.coll); return; }
+    (queue[r.coll] = queue[r.coll] || new Set()).add(r.id);
+    if (!qTimer) qTimer = setTimeout(flush, 400);
+  }
+  try {
+    sb.channel("meshi-docs").on("postgres_changes", { event: "*", schema: "public", table: "docs" }, onChange).subscribe(st => {
+      if (st === "SUBSCRIBED") { live = true; if (wasDown) refreshAll(); wasDown = false; }
+      else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") { live = false; wasDown = true; }
+    });
+  } catch (e) { live = false; }
+  // גיבוי לעדכונים בזמן אמת: אם הם לא עובדים, קוראים הכול כל דקה, ותמיד כשחוזרים לחלון
+  setInterval(() => { if (!live && !document.hidden) refreshAll(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastAll > 60000) refreshAll(); });
+  addEventListener("online", refreshAll);
+  function listen(c, fn, err) {
+    (subs[c] = subs[c] || []).push(fn);
+    if (err) (errs[c] = errs[c] || []).push(err);
+    if (cache[c]) fn(); else if (subs[c].length === 1) { lastAll = Date.now(); load(c); }
+  }
+  return {
+    collection(c) {
+      return { onSnapshot(cb, err) { listen(c, () => cb({ docs: [...cache[c]].map(([id, d]) => ({ id, data: () => d })) }), err); } };
+    },
+    doc(path) {
+      const [c, id] = path.split("/");
+      return {
+        onSnapshot(cb, err) { listen(c, () => { const d = cache[c].get(id); cb({ exists: !!d, data: () => d }); }, err); },
+        async set(data) {
+          const { error } = await sb.from("docs").upsert({ coll: c, id, data });
+          if (error) throw error;
+          if (cache[c]) { cache[c].set(id, data); emit(c); }
+        },
+        async delete() {
+          const { error } = await sb.from("docs").delete().eq("coll", c).eq("id", id);
+          if (error) throw error;
+          if (cache[c]) { cache[c].delete(id); emit(c); }
+        },
+      };
+    },
+  };
+}
+function webAssets(sb) { // מסמכים שמצרפים: בתיקייה הפרטית "files". השם בעברית נשמר בשורה, הקובץ נשמר בשם באנגלית
+  const bucket = () => sb.storage.from("files");
+  return {
+    async upload(f) {
+      const ext = (String(f.name).match(/\.[A-Za-z0-9]{1,8}$/) || [""])[0].toLowerCase();
+      const path = `tenders/${uid()}${ext}`;
+      const { error } = await bucket().upload(path, f, { contentType: f.type || "application/octet-stream", upsert: false });
+      if (error) throw error;
+      return { id: "sb:" + path, contentType: f.type || "", sizeBytes: f.size || 0 };
+    },
+    async delete(id) { if (String(id).startsWith("sb:")) await bucket().remove([id.slice(3)]); },
+    async url(id) {
+      const { data, error } = await bucket().createSignedUrl(String(id).replace(/^sb:/, ""), 3600);
+      if (error) throw error;
+      return data.signedUrl;
+    },
+  };
+}
+function loginMsg(t, kind) { const m = $("lMsg"); m.textContent = t || ""; m.className = "lmsg" + (kind ? " " + kind : ""); }
+function authErr(e) {
+  const s = String((e && (e.message || e.error_description || e.code)) || e || "");
+  if (/invalid login|invalid_credentials|invalid grant/i.test(s)) return "המייל או הסיסמה לא נכונים.";
+  if (/not confirmed/i.test(s)) return "המשתמש עוד לא אושר. בקש מגלעד לאשר אותו.";
+  if (/rate limit|too many|429/i.test(s)) return "יותר מדי ניסיונות. חכה כמה דקות ונסה שוב.";
+  if (/different from the old/i.test(s)) return "הסיסמה החדשה צריכה להיות שונה מהקודמת.";
+  if (/weak|at least|short/i.test(s)) return "הסיסמה חלשה מדי. בחר סיסמה ארוכה יותר, עם אותיות ומספרים.";
+  if (/fetch|network|failed to/i.test(s)) return "אין חיבור לשרת. בדוק את האינטרנט ונסה שוב.";
+  return "משהו השתבש" + (s ? ` (${s})` : "") + ". נסה שוב.";
+}
+function showLogin(msg, kind) {
+  $("login").hidden = false;
+  loginMsg(msg, kind);
+  setTimeout(() => { const e = $("lEmail"); (e.value ? $("lPass") : e).focus(); }, 0);
+}
+async function enterWeb(session) {
+  const email = String(session.user.email || "").toLowerCase();
+  const { data, error } = await sb.from("members").select("email,name,role");
+  if (error) { showLogin(authErr(error), "bad"); return; }
+  const mine = (data || []).find(m => String(m.email).toLowerCase() === email);
+  if (!mine) {
+    await sb.auth.signOut().catch(() => {});
+    showLogin(`המשתמש ${email} עוד לא קיבל הרשאה למערכת. בקש מגלעד להוסיף אותו.`, "bad");
+    return;
+  }
+  me = { email, name: mine.name || email, role: mine.role };
+  document.body.classList.toggle("ro", !canEdit());
+  $("login").hidden = true; loginMsg("");
+  $("lPass").value = "";
+  store = webStore(sb);
+  render();
+  connect();
+}
+async function startWeb() {
+  const cfg = window.MESHI_WEB;
+  if (!window.supabase || !window.supabase.createClient) {
+    loadErr = "לא הצלחתי לטעון את המערכת. בדוק את החיבור לאינטרנט ורענן את הדף.";
+    setSync(loadErr); render(); return;
+  }
+  $("loginForm").insertAdjacentHTML("afterbegin", `<img src="icon-192.png" alt="" width="56" height="56" style="border-radius:12px;display:block;margin-bottom:10px">`);
+  sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  sb.auth.onAuthStateChange(ev => { // בלי await כאן: Supabase ממליץ לא לחכות בתוך הפונקציה הזאת
+    if (ev === "PASSWORD_RECOVERY") setTimeout(() => openPwd(true), 0);
+    if (ev === "SIGNED_OUT" && me) setTimeout(() => location.reload(), 0);
+  });
+  setSync("מתחבר...");
+  let session = null;
+  try { session = (await sb.auth.getSession()).data.session; } catch (e) {}
+  if (session) await enterWeb(session); else { setSync("לא מחובר"); showLogin(); }
+}
+$("lShow").onchange = e => { $("lPass").type = e.target.checked ? "text" : "password"; };
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("lEmail").value.trim(), password = $("lPass").value;
+  if (!email || !password) { loginMsg("צריך למלא מייל וסיסמה.", "bad"); (email ? $("lPass") : $("lEmail")).focus(); return; }
+  $("lGo").disabled = true; loginMsg("נכנס...");
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await enterWeb(data.session);
+  } catch (x) { loginMsg(authErr(x), "bad"); $("lPass").focus(); }
+  $("lGo").disabled = false;
+};
+$("lForgot").onclick = async () => {
+  const email = $("lEmail").value.trim();
+  if (!email) { loginMsg("כתוב קודם את המייל שלך, ואז לחץ שוב על \"שכחתי סיסמה\".", "bad"); $("lEmail").focus(); return; }
+  try {
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0].split("?")[0] });
+    if (error) throw error;
+    loginMsg("אם המייל רשום במערכת, נשלח אליו קישור לבחירת סיסמה חדשה. לא הגיע תוך כמה דקות? גלעד יכול לאפס לך את הסיסמה.", "ok");
+  } catch (x) { loginMsg(authErr(x), "bad"); }
+};
+let pwdRecovery = false;
+function openPwd(recovery) {
+  pwdRecovery = !!recovery;
+  $("pwdTitle").textContent = recovery ? "בחירת סיסמה חדשה" : "שינוי סיסמה";
+  $("pw1").value = $("pw2").value = ""; $("pwMsg").textContent = ""; $("pwMsg").className = "lmsg";
+  if (!$("pwdDlg").open) $("pwdDlg").showModal();
+  $("pw1").focus();
+}
+$("pwCancel").onclick = () => $("pwdDlg").close();
+$("pwdForm").onsubmit = async e => {
+  e.preventDefault();
+  const a = $("pw1").value, b = $("pw2").value, m = $("pwMsg");
+  const bad = t => { m.textContent = t; m.className = "lmsg bad"; };
+  if (a.length < 8) return bad("הסיסמה צריכה להיות לפחות 8 תווים.");
+  if (a !== b) return bad("שתי הסיסמאות לא זהות.");
+  $("pwGo").disabled = true;
+  try {
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) throw error;
+    m.textContent = "הסיסמה עודכנה ✓"; m.className = "lmsg ok";
+    setTimeout(() => $("pwdDlg").close(), 1200);
+    if (pwdRecovery && !me) { const s = (await sb.auth.getSession()).data.session; if (s) enterWeb(s); }
+  } catch (x) { bad(authErr(x)); }
+  $("pwGo").disabled = false;
+};
+async function logout() {
+  setSync("יוצא...");
+  try { await sb.auth.signOut(); } catch (e) {}
+  location.reload();
+}
+// מסמך שצורף באינטרנט: קישור זמני (לשעה) שנוצר רק כשלוחצים
+document.addEventListener("click", async e => {
+  const a = e.target.closest("[data-sfile]");
+  if (!a || !WEB || !assets) return;
+  e.preventDefault(); e.stopPropagation();
+  const pdf = a.dataset.pdf === "1";
+  const w = pdf ? null : window.open("", "_blank");
+  try {
+    const u = await assets.url(a.dataset.sfile);
+    if (pdf) openViewer(u, a.dataset.vt);
+    else if (w) w.location.href = u; else location.href = u;
+  } catch (x) { if (w) w.close(); alert("לא הצלחתי לפתוח את המסמך. נסה שוב בעוד רגע."); }
+}, true);
+
+// ----- חישובים -----
+const num = v => Number(v) || 0;
+const priceNet = c => c.priceVat === "כן" ? num(c.price) / (1 + VAT) : num(c.price);
+// עמלה נטו, לפני מע"מ. זה מה שנשאר למשי. המע"מ נגבה מהקייטרינג ומועבר למדינה.
+const monthly = c => num(c.meals) * priceNet(c) * num(c.pct) / 100;
+const vatIn = e => e.hasVat === "לא" ? 0 : num(e.gross) - num(e.gross) / (1 + VAT);
+const clientsOf = name => db.clients.filter(c => c.caterer === name);
+// ציוד ושירותים: עמלה חד-פעמית. אם לא נכתב סכום, מחשבים מהאחוז
+const dealFee = d => num(d.fee) || num(d.price) * num(d.feePct) / 100;
+const dealSave = d => num(d.quote) && num(d.price) ? num(d.quote) - num(d.price) : 0;
+const openDeals = () => db.deals.filter(d => !DEAL_CLOSED.includes(d.status));
+const wonDeals = () => db.deals.filter(d => DEAL_WON.includes(d.status));
+const dealsMonth = () => wonDeals().filter(d => String(d.closeDate || "").slice(0, 7) === isoDay(0).slice(0, 7)).reduce((s, d) => s + dealFee(d), 0);
+const catMonthly = name => clientsOf(name).filter(c => c.status === "פעיל").reduce((s,c) => s + monthly(c), 0);
+const money = v => "₪" + Math.round(v).toLocaleString("he-IL");
+function daysTo(d) { if (!d) return null; const [y,m,dd] = String(d).split("-").map(Number); if (!y || !m || !dd) return null; const t = new Date(); return Math.round((new Date(y, m-1, dd) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000); }
+function fmtDate(d) { if (!d) return ""; const [y,m,dd] = String(d).split("-"); return `${dd}/${m}/${y}`; }
+function added(r) { if (r.created) return num(r.created); const t = parseInt(String(r.id || "").slice(0, -5), 36); return t > 1.6e12 && t < 2.2e12 ? t : 0; }
+function fmtTs(t) { if (!t) return ""; const d = new Date(t); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`; }
+function foundKey(f) { const [d,m,y] = String(f.found || "").split("/"); return y && m && d ? y + m.padStart(2,"0") + d.padStart(2,"0") : ""; }
+const byDeadline = (a,b) => (a.deadline||"9999").localeCompare(b.deadline||"9999");
+const byDue = (a,b) => (a.due||"9999").localeCompare(b.due||"9999");
+const CLOSED = ["זכינו","הפסדנו","ויתרנו"];
+const openTenders = () => db.tenders.filter(t => !CLOSED.includes(t.status));
+function handled(id) { return (db.handled || []).includes(id); }
+function markHandled(id) { db.handled = [...(db.handled || [])]; if (!db.handled.includes(id)) db.handled.push(id); saveMeta(); }
+const safeUrl = u => /^https:\/\//i.test(String(u || "")) ? String(u) : "";
+const inDays = (v, a, b) => { const d = daysTo(v); return d !== null && d >= a && d <= b; };
+const isoDay = n => { const t = new Date(); t.setDate(t.getDate() + (n || 0)); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`; };
+const openLeads = () => db.leads.filter(l => !LEAD_CLOSED.includes(l.status));
+const isLeadFound = f => /^lead-/.test(f.id || "") || f.type === "לקוח פרטי";
+const isEqFound = f => /^(eq|lic)-/.test(f.id || "") || f.cat === "ציוד" || f.cat === "רישוי"; // ממצא של ציוד או רישוי (docs/agents-equipment.md): נכנס ל"ציוד ושירותים", ולא עובר התאמה לקייטרינגים
+const isLicFound = f => /^lic-/.test(f.id || "") || f.cat === "רישוי";
+// מעקב פניות: קייטרינגים ולקוחות שעוד בתהליך
+const CAT_ACTIVE = ["נשלחה הודעה","בשיחה","מעוניין"], SUP_ACTIVE = ["נשלחה הודעה","בשיחה","מעוניין"], LEAD_ACTIVE = ["נשלחה פנייה","בשיחה","פגישה נקבעה","הצעת מחיר נשלחה"];
+function followItems() {
+  return [
+    ...db.caterers.filter(c => c.status !== "לא מעוניין").map(r => ({ t: "caterers", r })),
+    ...db.suppliers.filter(c => c.status !== "לא מעוניין").map(r => ({ t: "suppliers", r })),
+    ...openLeads().map(r => ({ t: "leads", r })),
+    ...openDeals().map(r => ({ t: "deals", r })),
+  ];
+}
+const WHO = { caterers: "קייטרינג", suppliers: "ספק ציוד", leads: "לקוח", deals: "ציוד ושירותים" };
+const dueFollow = () => followItems().filter(x => x.r.nextDate && daysTo(x.r.nextDate) !== null && daysTo(x.r.nextDate) <= 0).sort((a,b) => a.r.nextDate.localeCompare(b.r.nextDate));
+
+// ----- ציור -----
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+let tab = "today";
+const TITLES = { today:"היום", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי" };
+const freshFound = () => FOUND.filter(f => !handled(f.id) && !(daysTo(f.deadline) < 0));
+const MENU = [
+  { k:"today", i:"🏠", l:"היום" },
+  { k:"brief", i:"🧭", l:"דוח המנהל", n: () => briefFresh() ? bItems(BRIEF.today).length : null },
+  { k:"advisors", i:"🧠", l:"היועצים", n: () => newAdv() || null, hot: true },
+  { g:"עבודה" },
+  { k:"found", i:"🔎", l:"הסוכנים מצאו", n: () => freshFound().length, hot: true },
+  { k:"tenders", i:"📋", l:"מכרזים והצעות מחיר", n: () => openTenders().length },
+  { k:"leads", i:"👥", l:"לקוחות פוטנציאליים", n: () => openLeads().length },
+  { k:"deals", i:"🔧", l:"ציוד ושירותים", n: () => openDeals().length, hot: true },
+  { k:"suppliers", i:"🏭", l:"ספקי ציוד", n: () => db.suppliers.length, priv: true },
+  { k:"know", i:"📚", l:"מחירון ורישוי" },
+  { k:"myprices", i:"🔒", l:"המחירון שלנו", n: () => db.myprices.length, priv: true },
+  { k:"followups", i:"📞", l:"מעקב פניות", n: () => dueFollow().length, hot: true },
+  { k:"caterers", i:"🍽️", l:"קייטרינגים", n: () => db.caterers.length },
+  { k:"clients", i:"🤝", l:"לקוחות ועמלות", n: () => db.clients.length },
+  { k:"tasks", i:"✅", l:"משימות", n: () => db.tasks.filter(t => t.status !== "בוצע").length },
+  { g:"כסף" },
+  { k:"invoices", i:"🧾", l:"חשבוניות", n: () => db.invoices.length },
+  { k:"expenses", i:"💸", l:"הוצאות", n: () => db.expenses.length },
+  { k:"taxes", i:"💰", l:"מע\"מ ומיסים" },
+];
+const VIEWS = MENU.filter(m => m.k).map(m => m.k);
+const okView = v => VIEWS.includes(v) && (canPriv() || !PRIV.includes(v));
+function renderMenu() {
+  $("menu").innerHTML = MENU.map(m => {
+    if (m.g) return `<div class="mgroup">${m.g}</div>`;
+    if (m.priv && !canPriv()) return "";
+    const n = m.n && loaded ? m.n() : null; // null = לא מציגים מספר
+    return `<a href="#${m.k}" class="${m.k === tab ? "on" : ""}"${m.k === tab ? ' aria-current="page"' : ""}><span class="mi">${m.i}</span><span>${m.l}</span>${n !== null ? `<span class="mn${m.hot && n ? " hot" : ""}">${n}</span>` : ""}</a>`;
+  }).join("") +
+    `<div class="mgroup">עוד</div><a href="https://claude.ai/artifact/NZQNj5fXANxmsxZHMFQqKb" target="_blank"><span class="mi">📄</span><span>טיוטת הסכם עמלה</span></a>` +
+    (LOCAL ? `<button type="button" class="mlink" id="exportBtn"><span class="mi">💾</span><span>גיבוי לקובץ</span></button><button type="button" class="mlink" id="importBtn"><span class="mi">📂</span><span>שחזור מגיבוי</span></button>` : "") +
+    (WEB && me ? `<button type="button" class="mlink" id="exportBtn"><span class="mi">💾</span><span>הורדת גיבוי לקובץ</span></button>` +
+      `<div class="mgroup">החשבון</div><div class="who">👤 ${esc(me.name)}${me.role === "viewer" ? " · צפייה בלבד" : ""}</div>` +
+      `<button type="button" class="mlink" id="pwdBtn"><span class="mi">🔑</span><span>שינוי סיסמה</span></button><button type="button" class="mlink" id="logoutBtn"><span class="mi">🚪</span><span>יציאה</span></button>` : "");
+}
+function openMenu() { document.body.classList.add("menu-open"); $("scrim").hidden = false; }
+function closeMenu() { document.body.classList.remove("menu-open"); $("scrim").hidden = true; }
+
+function statsHtml() {
+  const active = db.clients.filter(c => c.status === "פעיל");
+  const fixed = active.reduce((s,c) => s + monthly(c), 0), eq = dealsMonth();
+  const income = fixed + eq; // עמלות קבועות, ועמלות מציוד ושירותים שנסגרו החודש
+  const open = openTenders();
+  const soon = open.filter(t => inDays(t.deadline, 0, 7));
+  const partners = db.caterers.filter(c => c.agreement === "נחתם").length;
+  const GOALS = [50000, 100000, 200000, 300000, 500000, 1000000];
+  const lvl = GOALS.findIndex(g => income < g);
+  const goal = lvl === -1 ? GOALS[GOALS.length-1] : GOALS[lvl];
+  const prev = lvl > 0 ? GOALS[lvl-1] : 0;
+  const pct = Math.min(100, Math.round(income / goal * 100));
+  const nextG = lvl === -1 ? null : GOALS[lvl+1];
+  return `<div class="stats">
+    <div class="stat"><div class="n">${money(income)}</div><div class="l">עמלות נטו ${eq ? "החודש (אחרי מע\"מ): " + money(fixed) + " קבועות, " + money(eq) + " מציוד ושירותים" : "בחודש (אחרי מע\"מ)"}</div></div>
+    <div class="stat goalbox"><div class="l">${lvl === -1 ? "🏆 עברת את כל היעדים! זמן להציב יעד חדש" : `שלב ${lvl+1}: היעד הנוכחי ${money(goal)} נטו בחודש`}</div>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+      <div class="l"><b>${pct}%</b> · ${prev ? "עברת את " + money(prev) + " ✓ · " : ""}${nextG ? "אחרי זה: " + money(nextG) : ""}</div></div>
+    <div class="stat"><div class="n">${open.length}</div><div class="l">מכרזים פתוחים · ${soon.length} נסגרים השבוע</div></div>
+    <div class="stat"><div class="n">${partners}</div><div class="l">קייטרינגים עם הסכם</div></div>
+  </div>`;
+}
+
+function cell(row, k) {
+  if (k === "nsopps") { const n = supOpps(row, 99).length; return n ? `<span class="pill">🎯 ${n}</span>` : ""; }
+  if (k === "nsdeals") { const n = supDeals(row).length; return n ? String(n) : ""; }
+  if (k === "supFees") { const v = supDeals(row).filter(d => DEAL_WON.includes(d.status)).reduce((a, d) => a + dealFee(d), 0); return v ? money(v) : ""; }
+  if (tab === "suppliers" && k === "cats") return row.cats ? esc(row.cats) : supCats(row).length ? `<span class="muted">${esc(supCats(row).join(", "))}</span>` : "";
+  if (k === "myPrice") return num(row.price) ? money(row.price) + (row.vatMode ? ` <span class="muted">(${esc(row.vatMode)})</span>` : "") + (priceOld(row) ? ' <span class="pill" title="המחיר בן יותר מחצי שנה">ישן</span>' : "") : "";
+  if (k === "market") return num(row.market) ? money(row.market) : "";
+  if (k === "model") return row.model ? `<bdi>${esc(row.model)}</bdi>` : "";
+  if (tab === "tenders" && k === "name") return esc(row.name) + (docInfo(row).count ? ' <span title="יש מסמכי מכרז">📄</span>' : "");
+  if (k === "added") return fmtTs(added(row));
+  if (k === "nextDate") return dueHtml(row.nextDate);
+  if (k === "last") { const x = lastLog(row); return x ? `${fmtDate(x.d)} · ${esc(x.ch)}` : `<span class="muted">עוד לא</span>`; }
+  if (k === "kind") return row.kind ? `<span class="pill">${esc(row.kind)}</span>` : "";
+  if (k === "monthly") return money(monthly(row));
+  if (k === "savings") { const v = dealSave(row); return v > 0 ? money(v) : ""; }
+  if (k === "dealFee") { const v = dealFee(row); return v ? money(v) : ""; }
+  if (k === "nopps") { const n = bestOpps(row, 99).length; return n ? `<span class="pill">🎯 ${n}</span>` : ""; }
+  if (k === "nclients") { const n = clientsOf(row.name).length; return n ? String(n) : ""; }
+  if (k === "catMonthly") { const v = catMonthly(row.name); return v ? money(v) : ""; }
+  if (tab === "invoices" && k === "net") return money(num(row.net));
+  if (k === "vat") return money(num(row.net) * VAT);
+  if (tab === "invoices" && k === "gross") return money(num(row.net) * (1 + VAT));
+  if (tab === "expenses" && k === "gross") return money(num(row.gross));
+  if (k === "vatIn") return money(vatIn(row));
+  if (k === "date") return fmtDate(row.date);
+  if (k === "paid" || k === "source") return row[k] ? `<span class="pill">${esc(row[k])}</span>` : "";
+  if (k === "price") return row.price ? money(row.price) : "";
+  if (k === "pct") return row.pct ? esc(row.pct) + "%" : "";
+  if (k === "deadline" || k === "due" || k === "tour" || k === "questions") return dueHtml(row[k]);
+  if (k === "status" || k === "agreement" || k === "type") return row[k] ? `<span class="pill">${esc(row[k])}</span>` : "";
+  return esc(row[k]);
+}
+function dueHtml(v) {
+  const d = daysTo(v); if (d === null) return "";
+  const cls = d >= 0 && d <= 7 ? "soon" : "";
+  const hint = d < 0 ? " (עבר)" : d === 0 ? " (היום)" : ` (עוד ${d} ימים)`;
+  return `<span class="${cls}">${fmtDate(v)}${hint}</span>`;
+}
+
+// ----- התאמה: איזה קייטרינג מתאים לאיזו הזדמנות -----
+const SECTORS = {
+  "בתי ספר": ["בית ספר","בתי ספר","בתי הספר","תלמיד","חינוך","הזנה","אולפנ"],
+  "גנים וצהרונים": ["גן ","גנים","גני ילדים","צהרון","מעון","מעונות"],
+  "ישיבות": ["ישיב","מכינ","כולל"],
+  "צבא וביטחון": ["משרד הביטחון","צה\"ל","בסיס","יחידה","יחידות","משטרה","מג\"ב","ביטחון"],
+  "משרדים והייטק": ["משרד","משרדים","הייטק","היי טק","עובדים","ממשלה","ממשלתי"],
+  "מפעלים": ["מפעל","מפעלים","תעשייה","תעשיה","אלומיניום","פארק"],
+  "בתי אבות וקשישים": ["בית אבות","בתי אבות","קשיש","מעון יום","גיל הזהב","דיור מוגן"],
+  "פנימיות": ["פנימי","כפר נוער","כפרי נוער"],
+  "בתי חולים": ["בית חולים","בתי חולים","מרכז רפואי","רפואי"],
+  "אירועים וכנסים": ["אירוע","כנס","כיבוד","קפיטריה"],
+};
+const REGIONS = {
+  "ירושלים והסביבה": ["ירושלים","מעלה אדומים","מישור אדומים","עטרות","גבעון","בית שמש","מכמש","בנימין"],
+  "מרכז": ["תל אביב","גוש דן","פתח תקווה","רחובות","מרכז","ראשון","חולון","בני ברק","רמת גן"],
+  "צפון": ["חיפה","כרמיאל","גולן","גליל","צפון","טבריה","עפולה"],
+  "דרום": ["באר שבע","אשדוד","אשקלון","קריית גת","קרית גת","דרום","אילת","נגב"],
+};
+function tagsIn(text, dict) { text = " " + (text || "") + " "; return Object.keys(dict).filter(k => dict[k].some(w => text.includes(w))); }
+function oppText(o) { return [o.name, o.kind, o.body, o.why, o.notes, o.area].join(" "); }
+function catSectors(c) {
+  const own = (c.sectors || "").split(",").map(s => s.trim()).filter(Boolean);
+  return own.length ? own : tagsIn([c.capacity, c.notes].join(" "), SECTORS);
+}
+function matchScore(c, o) {
+  if (c.status === "לא מעוניין") return 0;
+  const os = tagsIn(oppText(o), SECTORS), cs = catSectors(c);
+  const common = os.filter(s => cs.includes(s));
+  let score = 0;
+  if (common.length) score += 50 + 10 * Math.min(common.length - 1, 2);
+  else if (!os.length) score += 20;
+  const orr = tagsIn(o.area + " " + o.name, REGIONS), cr = tagsIn(c.area, REGIONS);
+  const national = (c.area || "").includes("ארצי");
+  if (!orr.length || national) score += 15;
+  if (orr.some(r => cr.includes(r))) score += 25;
+  if (c.agreement === "נחתם") score += 15; else if (c.agreement === "בשיחות") score += 7;
+  if (c.status === "מעוניין") score += 5;
+  return Math.min(score, 100);
+}
+function opportunities() { // הזדמנויות פתוחות: ממצאי הסוכנים + המכרזים שלי שעוד לא נסגרו
+  const closed = ["זכינו","הפסדנו","ויתרנו","הוגש"];
+  const mine = db.tenders.filter(t => !closed.includes(t.status)).map(t => ({ ...t, _mine: true }));
+  const leads = openLeads().map(l => ({ ...l, type: "לקוח פרטי", _mine: true, _lead: true }));
+  const names = new Set([...mine, ...leads].map(t => t.name));
+  return [...mine, ...leads, ...FOUND.filter(f => !names.has(f.name) && !handled(f.id) && !isEqFound(f))]
+    .filter(o => { const d = daysTo(o.deadline); return d === null || d >= 0; });
+}
+function bestCaterers(o, n = 3) {
+  return db.caterers.map(c => ({ c, s: matchScore(c, o) })).filter(x => x.s >= 50).sort((a, b) => b.s - a.s).slice(0, n);
+}
+function bestOpps(c, n = 5) {
+  return opportunities().map(o => ({ o, s: matchScore(c, o) })).filter(x => x.s >= 50).sort((a, b) => b.s - a.s || byDeadline(a.o, b.o)).slice(0, n);
+}
+function isPublic(o) { return !o._lead && /מכרז|בקשה להצעת/.test(o.type || "") && !/^lead-/.test(o.id || ""); }
+function oppLine(o) { // לקוח פרטי לא נחשף בשם לפני חתימה על הסכם
+  if (isPublic(o)) return `${o.name}${o.body && !/מוסתר|לא צוין/.test(o.body) ? " (" + o.body + ")" : ""}${o.deadline ? ", הגשה עד " + fmtDate(o.deadline) : ""}`;
+  const tg = tagsIn(oppText(o), SECTORS);
+  const sec = ["מפעלים","ישיבות","פנימיות","בתי אבות וקשישים","גנים וצהרונים","בתי ספר"].find(x => tg.includes(x)) || tg[0] || "לקוח מוסדי";
+  const word = { "מפעלים":"מפעל", "ישיבות":"ישיבה", "פנימיות":"פנימייה", "בתי אבות וקשישים":"מוסד לקשישים", "גנים וצהרונים":"מסגרת גנים וצהרונים", "בתי ספר":"מוסד חינוך" }[sec];
+  if (word) return `${word}${o.area ? " באזור " + o.area : ""}`;
+  return `לקוח (${sec})${o.area ? " באזור " + o.area : ""}`;
+}
+function catMessage(c, opps) {
+  const hi = c.contact ? `שלום ${c.contact},` : "שלום,";
+  const list = opps.length ? [...new Set(opps.map(x => "• " + oppLine(x.o)))].slice(0, 3).join("\n") : "• מכרזים ולקוחות בתחום שלכם";
+  return `${hi}
+אני גלעד ממשי אס.אמ.סי. אנחנו מביאים לקייטרינגים ולספקי הסעדה לקוחות ומכרזים, ומקבלים עמלה רק כשהלקוח חותם. אין עלות מראש.
+יש לנו כרגע כמה הזדמנויות שנראות לי מתאימות ל${c.name}:
+${list}
+אפשר 10 דקות לשיחה השבוע?
+כל הפרטים כאן: meshismc.co.il/sapakim
+גלעד, משי אס.אמ.סי`;
+}
+function waLink(phone, text) {
+  let p = (phone || "").replace(/\D/g, ""); if (!p) return "";
+  if (p.startsWith("0")) p = "972" + p.slice(1);
+  return `https://wa.me/${p}?text=${encodeURIComponent(text)}`;
+}
+function copyText(el, btn) {
+  const done = () => { btn.textContent = "הועתק ✓"; setTimeout(() => btn.textContent = "העתק הודעה", 1500); };
+  const fallback = () => { el.select(); try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "סמן והעתק ידנית"; } };
+  if (navigator.clipboard) navigator.clipboard.writeText(el.value).then(done, fallback); else fallback();
+}
+function catOppsHtml(c) {
+  const opps = bestOpps(c);
+  const msg = catMessage(c, opps);
+  const wa = waLink(c.phone, msg);
+  return `<div class="card"><h4>🎯 הזדמנויות שמתאימות ל${esc(c.name)}</h4>` +
+    (opps.length ? `<table><thead><tr><th>הזדמנות</th><th>התאמה</th><th>מועד</th></tr></thead><tbody>` +
+      opps.map(x => `<tr><td>${esc(x.o.name)}${x.o._mine ? "" : ' <span class="pill">מהסוכנים</span>'}</td><td>${x.s}%</td><td>${x.o.deadline ? fmtDate(x.o.deadline) : ""}</td></tr>`).join("") + `</tbody></table>`
+      : `<p class="muted">עוד אין הזדמנות שמתאימה לו. כדאי למלא לו "מגזרים" ו"אזור".</p>`) +
+    `<h4 style="margin-top:12px">✉️ הודעה מוכנה</h4>
+     <textarea id="catMsg" aria-label="הודעה מוכנה" style="min-height:190px;width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(msg)}</textarea>
+     <p class="muted">לקוחות פרטיים מופיעים בהודעה בלי שם, עד שיש הסכם עמלה חתום. <a href="https://claude.ai/artifact/NZQNj5fXANxmsxZHMFQqKb" target="_blank">פתח את טיוטת ההסכם</a></p>
+     <button type="button" class="btn" id="copyMsg">העתק הודעה</button>
+     ${wa ? ` <a class="btn ghost" id="waMsg" href="${esc(wa)}" target="_blank">פתח בוואטסאפ</a>` : ""}
+     ${sentBtn()}</div>`;
+}
+function bindCatOpps() {
+  const b = $("copyMsg"); if (!b) return;
+  const t = $("catMsg");
+  b.onclick = () => copyText(t, b);
+  const w = $("waMsg");
+  if (w) t.oninput = () => { const c = (db[formCtx.t] || db.caterers).find(x => x.id === formCtx.id); w.href = waLink(c ? c.phone : "", t.value); };
+}
+// ----- 🏭 ספקי ציוד: כמו הקייטרינגים, רק לציוד (22/12/2026) -----
+// פרטי: מי הספקים של משי לא נכתב בשום ממצא, ידע או דוח, והסוכנים לא קוראים את האוסף הזה
+let PREFILL = null; // טופס חדש עם ערכים מוכנים (למשל מחיר חדש מהספק)
+const EQ_CATS = {
+  "בישול ואפייה": ["בישול","אפייה","אפיה","תנור","קומבי","כיריים","פלנצ","גריל","מחבת","סיר","טיגון","מטגנ","צ'יפסר","קונבקט"],
+  "קירור והקפאה": ["קירור","הקפאה","מקרר","מקפיא","ויטרינ","בלאסט","חדר קר"],
+  "שטיפה": ["שטיפה","מדיח"],
+  "קפה ומשקאות": ["קפה","אספרסו","מטחנת קפה","משקאות","מסחטה"],
+  "נירוסטה וריהוט": ["נירוסטה","שולחן עבודה","משטח","מדפים","עגלות","כיור","ריהוט"],
+  "אוורור ומנדפים": ["אוורור","מנדף","מנדפים","יניקה"],
+  "הכנה": ["הכנה","מיקסר","מעבד מזון","פורס","מטחנת בשר","בלנדר","קאטר","מכונת בצק"],
+};
+const EQ_ALL = ["מטבח מלא","כל הציוד","מטבח מוסדי","מטבח מקצועי","ציוד מטבח","ציוד למטבח","מטבח תעשייתי","הקמת מטבח","הצטיידות"];
+const supKey = n => String(n || "").trim().toLowerCase();
+const supCats = s => { const t = [s.cats, s.notes].join(" "); return EQ_ALL.some(w => t.includes(w)) ? Object.keys(EQ_CATS) : tagsIn(t, EQ_CATS); };
+const supDeals = s => db.deals.filter(d => supKey(d.partner) && supKey(d.partner) === supKey(s.name));
+function eqOpps() { // הזדמנויות ציוד פתוחות: עסקאות ציוד שעוד אין להן ספק, וממצאי ציוד של הסוכנים
+  const mine = openDeals().filter(d => ["ציוד למטבח", "תכנון מטבח"].includes(d.kind || "ציוד למטבח") && !String(d.partner || "").trim())
+    .map(d => ({ ...d, _deal: true, _mine: true }));
+  const found = FOUND.filter(f => /^eq-/.test(f.id || "") && !handled(f.id) && !mine.some(d => d.foundId === f.id));
+  return [...mine, ...found].filter(o => { const d = daysTo(o.deadline || o.due); return d === null || d >= 0; });
+}
+function supScore(s, o) {
+  if (s.status === "לא מעוניין") return 0;
+  const t = [o.item, o.name, o.why, o.notes, o.summary].join(" ");
+  const oc = EQ_ALL.some(w => t.includes(w)) ? [] : tagsIn(t, EQ_CATS), sc = supCats(s);
+  const common = oc.filter(c => sc.includes(c));
+  let score = 0;
+  if (common.length) score += 50 + 10 * Math.min(common.length - 1, 2);
+  else if (!oc.length) score += sc.length ? 35 : 20; // צורך כללי (מטבח שלם): מתאים לכל ספק שמוכר משהו
+  const orr = tagsIn((o.area || "") + " " + (o.name || ""), REGIONS), cr = tagsIn(s.area, REGIONS);
+  if (!orr.length || /ארצי|כל הארץ/.test(s.area || "")) score += 15;
+  if (orr.some(r => cr.includes(r))) score += 25;
+  if (s.agreement === "נחתם") score += 15; else if (s.agreement === "בשיחות") score += 7;
+  if (["מעוניין", "עובדים איתו"].includes(s.status)) score += 5;
+  return Math.min(score, 100);
+}
+const supOpps = (s, n = 5) => eqOpps().map(o => ({ o, s: supScore(s, o) })).filter(x => x.s >= 50).sort((a, b) => b.s - a.s || byDeadline(a.o, b.o)).slice(0, n);
+function eqOppLine(o) { // בלי השם של הלקוח: הספק מקבל רק מה צריך ואיפה
+  if (!o._deal && /מכרז|בקשה להצעת/.test(o.type || "")) return `${o.name}${o.body ? " (" + o.body + ")" : ""}${o.deadline ? ", הגשה עד " + fmtDate(o.deadline) : ""}`;
+  const what = String(o.item || "").trim() || "ציוד למטבח מקצועי";
+  return `${o._deal ? "לקוח" : "עסק הסעדה שנפתח"}${o.area ? " באזור " + o.area : ""}: ${what}`;
+}
+function supMessage(s, opps) {
+  const hi = s.contact ? `שלום ${s.contact},` : "שלום,";
+  const list = opps.length ? [...new Set(opps.map(x => "• " + eqOppLine(x.o)))].slice(0, 3).join("\n") : "• עסקי הסעדה שפותחים או מחדשים מטבח";
+  return `${hi}
+אני גלעד ממשי אס.אמ.סי. אנחנו עובדים עם מסעדות, קייטרינגים ומטבחים מוסדיים שקונים ציוד, ומפנים אותם לספקים שאנחנו סומכים עליהם. אתם משלמים עמלה רק על עסקה שנסגרה. אין עלות מראש.
+יש לנו כרגע לקוחות שמחפשים ציוד שנראה לי מתאים ל${s.name}:
+${list}
+אפשר 10 דקות לשיחה השבוע?
+ככה אנחנו מציגים את זה ללקוחות: meshismc.co.il/tziyud
+גלעד, משי אס.אמ.סי`;
+}
+function supOppsHtml(s) {
+  const opps = supOpps(s), msg = supMessage(s, opps), wa = waLink(s.phone, msg);
+  return `<div class="card"><h4>🎯 הזדמנויות ציוד שמתאימות ל${esc(s.name)}</h4>` +
+    (opps.length ? `<table><thead><tr><th>הזדמנות</th><th>התאמה</th><th>עד מתי</th></tr></thead><tbody>` +
+      opps.map(x => `<tr><td>${esc(x.o._deal ? (x.o.item || x.o.name) : x.o.name)}${x.o._deal ? ' <span class="pill">עסקה שלנו</span>' : ' <span class="pill">מהסוכנים</span>'}</td><td>${x.s}%</td><td>${x.o.deadline || x.o.due ? fmtDate(x.o.deadline || x.o.due) : ""}</td></tr>`).join("") + `</tbody></table>`
+      : `<p class="muted">עוד אין הזדמנות שמתאימה לו. כדאי למלא לו "מה הם מוכרים" ו"אזור".</p>`) +
+    `<h4 style="margin-top:12px">✉️ הודעה מוכנה</h4>
+     <textarea id="catMsg" aria-label="הודעה מוכנה" style="min-height:190px;width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(msg)}</textarea>
+     <p class="muted">בלי השמות של הלקוחות, כדי שהספק לא יפנה אליהם ישירות. את הפרטים נותנים כשסוגרים איתו את העמלה בכתב.</p>
+     <button type="button" class="btn" id="copyMsg">העתק הודעה</button>
+     ${wa ? ` <a class="btn ghost" id="waMsg" href="${esc(wa)}" target="_blank">פתח בוואטסאפ</a>` : ""}
+     ${sentBtn()}</div>`;
+}
+function supDealsHtml(s) {
+  const list = supDeals(s), won = list.filter(d => DEAL_WON.includes(d.status));
+  const fees = won.reduce((a, d) => a + dealFee(d), 0), open = list.filter(d => !DEAL_CLOSED.includes(d.status)).reduce((a, d) => a + dealFee(d), 0);
+  return `<div class="card"><h4>🔧 העסקאות שמשי הביאה ל${esc(s.name)}</h4>` + (list.length
+    ? `<table><thead><tr><th>לקוח</th><th>מה</th><th>המחיר דרכנו</th><th>עמלה</th><th>סטטוס</th></tr></thead><tbody>` +
+      list.map(d => `<tr><td><button type="button" class="linkbtn2" data-godeal="${esc(d.id)}">${esc(d.name || "")}</button></td><td>${esc(d.item || d.kind || "")}</td><td>${num(d.price) ? money(d.price) : ""}</td><td>${dealFee(d) ? money(dealFee(d)) : ""}</td><td>${esc(d.status || "")}</td></tr>`).join("") +
+      `</tbody></table><p class="muted">עמלות מעסקאות שנסגרו: <b>${money(fees)}</b> · בחשבונית, כולל מע"מ: <b>${money(fees * (1 + VAT))}</b>${open ? ` · עמלה צפויה מעסקאות פתוחות: <b>${money(open)}</b>` : ""}</p>`
+    : `<p class="muted">עוד אין. בעסקה במסך "🔧 ציוד ושירותים" בוחרים את הספק הזה בשדה "הספק / השותף", והיא תופיע כאן.</p>`) + `</div>`;
+}
+function supPricesHtml(s) {
+  const list = db.myprices.filter(p => supKey(p.partner) && supKey(p.partner) === supKey(s.name));
+  return `<div class="card"><h4>🔒 המחירים שלו במחירון שלנו</h4>` + (list.length
+    ? `<ul class="rows">${list.map(p => `<li><button type="button" class="linkbtn2" data-gomy="${esc(p.id)}">${esc(p.name || "")}</button>${p.model ? ` <span class="muted">· <bdi>${esc(p.model)}</bdi></span>` : ""} · <b>${num(p.price) ? money(p.price) : ""}</b>${p.vatMode ? ` <span class="muted">(${esc(p.vatMode)})</span>` : ""}${p.date ? ` <span class="muted">· ${esc(fmtDate(p.date))}</span>` : ""}${priceOld(p) ? ' <span class="pill">ישן</span>' : ""}</li>`).join("")}</ul>`
+    : `<p class="muted">עוד אין מחירים מהספק הזה. כל מחיר שנכנס, מופיע לבד בכרטיס של עסקה שמחפשת את אותו פריט.</p>`) +
+    (canEdit() ? `<p><button type="button" class="btn ghost" data-newprice="${esc(s.name)}">+ מחיר חדש מהספק הזה</button></p>` : "") + `</div>`;
+}
+function suppliersTopHtml() {
+  const signed = db.suppliers.filter(x => x.agreement === "נחתם").length, opps = eqOpps().length;
+  const fees = wonDeals().filter(d => db.suppliers.some(x => supKey(x.name) === supKey(d.partner))).reduce((a, d) => a + dealFee(d), 0);
+  return `<div class="stats">
+    <div class="stat"><div class="n">${db.suppliers.length}</div><div class="l">ספקים · ${signed} עם הסכם חתום</div></div>
+    <div class="stat"><div class="n">${opps}</div><div class="l">הזדמנויות ציוד פתוחות (עסקאות בלי ספק וממצאים)</div></div>
+    <div class="stat"><div class="n">${money(fees)}</div><div class="l">עמלות מעסקאות שנסגרו עם הספקים</div></div>
+  </div>`;
+}
+function addSupplierFromKnow(id) {
+  const x = kArr("suppliers").find(k => k.id === id); if (!x) return;
+  const have = db.suppliers.find(r => supKey(r.name) === supKey(x.name));
+  if (have) { go("suppliers:" + have.id); return; }
+  const r = { id: uid(), created: Date.now(), name: x.name || "", site: x.site || "", cats: x.what || "", area: x.area || "", agreement: "אין", status: "עוד לא פנינו", notes: [x.why, "נמצא על ידי סוכן הציוד" + (x.found ? " ב-" + x.found : "") + "."].filter(Boolean).join(" "), knowId: x.id, log: [] };
+  db.suppliers.push(r); saveRow("suppliers", r); go("suppliers:" + r.id);
+}
+
+function matchPills(o) {
+  const best = bestCaterers(o);
+  return best.length ? `<div class="meta">מתאים ל: ${best.map(x => `<span class="pill">${esc(x.c.name)} ${x.s}%</span>`).join(" ")}</div>`
+    : `<div class="meta muted">עוד אין קייטרינג שמתאים לזה במערכת</div>`;
+}
+
+// ----- לקוחות פוטנציאליים: הודעה מוכנה ללקוח -----
+// הנוסחים מ-docs/leads.md (21/12/2026), עם הקישור לדף הנחיתה המתאים
+const JLM = ["ירושלים","מעלה אדומים","מישור אדומים","גבעון","בנימין","מכמש","עטרות"];
+function leadMessage(l) {
+  const hi = l.contact && !/מנהל|אחראי|רכז|משאבי|רכש|הנהלה/.test(l.contact) ? `שלום ${l.contact},` : "שלום,";
+  const local = JLM.some(w => (l.area || "").includes(w)) ? ", ממעלה אדומים" : "";
+  const k = l.kind || kindOf(l);
+  let body, link = "meshismc.co.il/lakochot";
+  if (k === "מפעל / חברה") body = `אני גלעד ממשי אס.אמ.סי${local}. אנחנו דואגים לארוחות צהריים לעובדים: ארוחה חמה, כשרה וטעימה, שמגיעה כל יום בשעה קבועה, במחיר לפי כמות.
+איך זה עובד אצלכם היום? יש ספק, או שכל עובד מסתדר לבד? אשמח להציע הצעה בלי התחייבות.`;
+  else if (k === "ישיבה / פנימייה") body = `אני גלעד ממשי אס.אמ.סי. אנחנו מחברים ישיבות ומוסדות לקייטרינגים מוסדיים מובילים, בכשרות מהודרת, עם אוכל ביתי ושירות אמין.
+אשמח לדעת מי מספק לכם היום, ומתי מסתיימת ההתקשרות. אם יש מקום לשיפור באוכל או במחיר, נשמח להביא הצעה.`;
+  else if (k === "אירוע / כנס") body = `אני גלעד ממשי אס.אמ.סי. מתכננים אירוע? נמצא לכם קייטרינג שמתאים לאירוע, לאורחים, לכשרות ולתקציב, ונלווה אתכם עד שהאירוע עובר בהצלחה. אתם לא משלמים לנו שקל, והמחיר שלכם לא עולה. ספרו לי מתי, כמה אורחים ואיפה.`;
+  else if (k === "עסק הסעדה שנפתח") { body = `אני גלעד ממשי אס.אמ.סי. פותחים או מרחיבים עסק הסעדה? אצלנו יש כתובת אחת לכל הדרך: תוכנית עסקית, מימון, תכנון מטבח וציוד, רישוי, וגם לקוחות כשהעסק מוכן. שיחת ההיכרות ומפת הדרכים הראשונה בלי עלות. אשמח לשמוע מה אתם מתכננים.`; link = "meshismc.co.il/sherutim"; }
+  else body = `אני גלעד ממשי אס.אמ.סי. אנחנו מוצאים לעסקים ולמוסדות קייטרינג או ספק הסעדה שנבחר בקפידה, ומביאים הצעת מחיר. אתם לא משלמים לנו שקל, והמחיר שלכם לא עולה. אשמח לשמוע מה אתם צריכים.`;
+  return `${hi}
+${body}
+כל הפרטים כאן: ${link}
+גלעד, משי אס.אמ.סי`;
+}
+const KIND_BY_SECTOR = { "מפעלים":"מפעל / חברה", "משרדים והייטק":"משרד / הייטק", "ישיבות":"ישיבה / פנימייה", "פנימיות":"ישיבה / פנימייה", "בתי ספר":"בית ספר / גן / צהרון", "גנים וצהרונים":"בית ספר / גן / צהרון", "בתי אבות וקשישים":"בית אבות / בית חולים", "בתי חולים":"בית אבות / בית חולים", "אירועים וכנסים":"אירוע / כנס" };
+function kindOf(o) {
+  if (o.kind && KINDS.includes(o.kind)) return o.kind;
+  if (/עירי|מועצה|רשות/.test((o.name || "") + (o.body || ""))) return "עירייה / רשות";
+  const tg = tagsIn([o.name, o.body, o.why].join(" "), SECTORS);
+  for (const s of ["ישיבות","פנימיות","מפעלים","בתי ספר","גנים וצהרונים","בתי אבות וקשישים","בתי חולים","משרדים והייטק","אירועים וכנסים"]) if (tg.includes(s)) return KIND_BY_SECTOR[s];
+  return "אחר";
+}
+function leadMsgHtml(l) {
+  const msg = leadMessage(l);
+  const wa = waLink(l.phone, msg);
+  return `<div class="card"><h4>✉️ הודעה מוכנה ל${esc(l.name)}</h4>
+     <textarea id="catMsg" aria-label="הודעה מוכנה" style="min-height:170px;width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(msg)}</textarea>
+     <p class="muted">לא מזכירים איזה קייטרינג לפני שיש הסכם עמלה חתום איתו.${l.email ? ` מייל: <b>${esc(l.email)}</b>` : ""}${l.phone ? ` · טלפון: <b>${esc(l.phone)}</b>` : ""}</p>
+     <button type="button" class="btn" id="copyMsg">העתק הודעה</button>
+     ${wa ? ` <a class="btn ghost" id="waMsg" href="${esc(wa)}" target="_blank">פתח בוואטסאפ</a>` : ""}
+     ${sentBtn()}</div>`;
+}
+function sentBtn() { return `<button type="button" class="btn ghost" id="sentBtn" title="רושם ביומן הפניות וקובע מעקב בעוד 3 ימים">✓ שלחתי. לרשום ולחזור בעוד 3 ימים</button>`; }
+
+// ----- ציוד ושירותים: החשבון והודעות מוכנות -----
+function dealSupplierMsg(d) { // בלי שם הלקוח, כדי שהספק לא יפנה אליו ישירות
+  const eq = (d.kind || "ציוד למטבח") === "ציוד למטבח";
+  const need = d.item || d.kind || "ציוד למטבח";
+  return `היי${d.partner ? " " + d.partner : ""},
+יש לי לקוח${d.area ? " באזור " + d.area : ""} שצריך: ${need}.
+${[num(d.quote) ? `הוא קיבל הצעה של ${money(d.quote)}.` : "", d.due ? `צריך עד ${fmtDate(d.due)}.` : ""].filter(Boolean).join(" ")}
+${eq ? "אפשר הצעה ממך? אותו דגם או שווה ערך, ולכתוב מה כלול: אחריות, הובלה והתקנה." : "אפשר לתאם איתו שיחה, ולקבל ממך הצעת מחיר?"}
+גלעד, משי אס.אמ.סי`.replace(/\n\n/g, "\n");
+}
+function dealClientMsg(d) {
+  const hi = d.contact ? `שלום ${d.contact},` : "שלום,";
+  const what = d.item || d.kind || "הציוד";
+  const save = dealSave(d);
+  if (num(d.quote) && num(d.price) && save <= 0) return `${hi}
+בדקנו את ההצעה שקיבלתם על ${what}. היא הוגנת, וההמלצה שלנו היא לחתום עליה. בהצלחה!
+אם תצטרכו עוד משהו, אנחנו כאן.
+גלעד, משי אס.אמ.סי`;
+  return `${hi}
+בדקנו בשבילכם: ${what}.
+דרכנו המחיר הוא ${money(d.price)}${save > 0 ? `, במקום ${money(d.quote)}. חיסכון של ${money(save)}` : ""}.
+רוצים שנתקדם? אשמח לעבור איתכם על הפרטים: מה כלול, אספקה והתקנה.
+גלעד, משי אס.אמ.סי`;
+}
+const msgBox = (id, title, text, phone, note) => {
+  const wa = waLink(phone, text);
+  return `<h4 style="margin-top:10px">${title}</h4>
+    <textarea id="${id}" aria-label="${esc(title)}" style="min-height:130px;width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(text)}</textarea>
+    ${note ? `<p class="muted">${note}</p>` : ""}
+    <button type="button" class="btn" data-copy="${id}">העתק הודעה</button>${wa ? ` <a class="btn ghost" href="${esc(wa)}" target="_blank">פתח בוואטסאפ</a>` : ""}`;
+};
+function dealCards(d) {
+  const fee = dealFee(d), save = dealSave(d);
+  const calc = `<div class="card"><h4>🧮 החשבון</h4>` +
+    (num(d.quote) || num(d.price) || fee
+      ? `<p class="meta">${num(d.quote) ? `ההצעה שהייתה ללקוח: <b>${money(d.quote)}</b> · ` : ""}${num(d.price) ? `דרך משי: <b>${money(d.price)}</b>` : "המחיר דרך משי: עוד לא ידוע"}${save > 0 ? ` · הלקוח חוסך: <b>${money(save)}</b>` : save < 0 ? ` · <span class="soon">המחיר דרכנו גבוה ב-${money(-save)}. כדאי להגיד ללקוח שההצעה שלו טובה</span>` : ""}</p>` +
+        `<p class="meta">העמלה למשי: <b>${fee ? money(fee) : "עוד לא נקבעה"}</b>${!num(d.fee) && num(d.feePct) ? ` (${esc(d.feePct)}% מהמחיר)` : ""}${fee ? ` · בחשבונית לספק, כולל מע"מ: <b>${money(fee * (1 + VAT))}</b>` : ""}</p>`
+      : `<p class="muted">ממלאים למטה את ההצעה שהייתה ללקוח, את המחיר דרך משי ואת העמלה, וכאן יופיע כמה הלקוח חוסך וכמה משי מרוויחה.</p>`) +
+    (DEAL_WON.includes(d.status) && fee ? (d.invoiceId && db.invoices.some(i => i.id === d.invoiceId) ? `<p class="muted">🧾 כבר נוצרה חשבונית לעסקה הזאת.</p>` : `<button type="button" class="btn" id="toInvoiceBtn">🧾 צור חשבונית לספק</button>`) : "") + `</div>`;
+  const msgs = `<div class="card"><h4>✉️ הודעות מוכנות</h4>` +
+    msgBox("dealMsgS", "לספק: לבקש הצעה", dealSupplierMsg(d), d.partnerPhone, "בלי שם הלקוח, כדי שהספק לא יפנה אליו ישירות. את הפרטים נותנים כשסוגרים איתו את העמלה בכתב.") +
+    (num(d.price) ? msgBox("dealMsgC", "ללקוח: מה מצאנו", dealClientMsg(d), d.phone, "") : "") +
+    ` ${sentBtn()}</div>`;
+  return calc + knowCard(d) + msgs + logCard(d);
+}
+function dealToInvoice() {
+  const d = db.deals.find(r => r.id === formCtx.id); if (!d) return;
+  const inv = { id: uid(), created: Date.now(), name: d.partner || "הספק", date: isoDay(0), net: Math.round(dealFee(d)), paid: d.status === "שולם ✓" ? "כן" : "לא",
+    notes: `עמלה על ${d.kind || "עסקה"}${d.item ? ": " + d.item : ""}. הלקוח: ${d.name}` };
+  db.invoices.push(inv); saveRow("invoices", inv);
+  d.invoiceId = inv.id; saveRow("deals", d);
+  $("dlg").close(); go("invoices:" + inv.id);
+}
+function leadToDeal() {
+  const l = db.leads.find(r => r.id === formCtx.id); if (!l) return;
+  const d = { id: uid(), created: Date.now(), name: l.name, kind: "ציוד למטבח", area: l.area || "", contact: l.contact || "", phone: l.phone || "", email: l.email || "", status: "פנייה חדשה", source: "פנייה שלנו", notes: "נפתח מהלקוחות הפוטנציאליים.", leadId: l.id, log: [] };
+  db.deals.push(d); saveRow("deals", d);
+  $("dlg").close(); go("deals:" + d.id);
+}
+
+// ----- יומן פניות -----
+const CH = ["וואטסאפ","טלפון","מייל","פגישה","אחר"];
+const logOf = r => Array.isArray(r && r.log) ? r.log : [];
+const byLog = (a, b) => String(b.d || "").localeCompare(String(a.d || "")) || num(b.ts) - num(a.ts);
+const lastLog = r => logOf(r).slice().sort(byLog)[0];
+function logCard(row) {
+  const items = logOf(row).slice().sort(byLog);
+  return `<div class="card" id="logCard"><h4>📞 יומן פניות</h4>
+    ${items.length ? `<ul class="loglist">${items.map(x => `<li><span class="ld">${fmtDate(x.d)}</span><span class="pill">${esc(x.ch)}</span> ${esc(x.t || "")}</li>`).join("")}</ul>` : `<p class="muted">עוד לא נרשמה פנייה.</p>`}
+    <div class="logadd">
+      <label class="fl"><span>איך</span><select id="logCh">${CH.map(c => `<option>${c}</option>`).join("")}</select></label>
+      <input id="logText" placeholder="מה היה? למשל: דיברתי עם המנהלת, ביקשה הצעה" aria-label="מה היה">
+      <label class="fl"><span>לחזור אליהם</span><select id="logNext"><option value="3">בעוד 3 ימים</option><option value="1">מחר</option><option value="7">בעוד שבוע</option><option value="14">בעוד שבועיים</option><option value="30">בעוד חודש</option><option value="">בלי מעקב</option></select></label>
+      <button type="button" class="btn" id="logAdd">רשום פנייה</button>
+    </div>
+    ${row.nextDate ? `<p class="muted" style="margin:8px 0 0">מעקב הבא: ${dueHtml(row.nextDate)}</p>` : ""}</div>`;
+}
+async function addLog(t, id, ch, text, next) {
+  const row = db[t].find(r => r.id === id); if (!row) return;
+  const f = formCtx && formCtx.t === t && formCtx.id === id ? $("dlgForm") : null;
+  row.log = [...logOf(row), { d: isoDay(0), ch, t: text, ts: Date.now() }];
+  row.nextDate = next === "" ? "" : isoDay(num(next));
+  const first = t === "caterers" || t === "suppliers" ? ["עוד לא פנינו", "נשלחה הודעה"] : t === "leads" ? ["חדש", "נשלחה פנייה"] : null; // בעסקה, הסטטוס לא משתנה מעצמו
+  const cur = f && f.elements.status ? f.elements.status.value : row.status;
+  if (first) row.status = !cur || cur === first[0] ? first[1] : cur;
+  await saveRow(t, row);
+  if (f) {
+    if (f.elements.status) f.elements.status.value = row.status;
+    if (f.elements.nextDate) f.elements.nextDate.value = row.nextDate;
+    const c = $("logCard"); if (c) c.outerHTML = logCard(db[t].find(r => r.id === id) || row);
+    hotSnap();
+  }
+  render();
+}
+
+// ----- מסך מעקב הפניות -----
+function followRow(x) {
+  const r = x.r, last = lastLog(r);
+  const who = { caterers: "🍽️ קייטרינג", suppliers: "🏭 ספק ציוד", leads: "👥 לקוח", deals: "🔧 " + (r.kind || "ציוד ושירותים") }[x.t];
+  return li(x.t + ":" + r.id, `${esc(r.name)} <span class="who">${who} · ${esc(r.status || "")}</span>${last ? `<br><span class="muted" style="font-size:13px">${fmtDate(last.d)} · ${esc(last.ch)}${last.t ? ": " + esc(last.t) : ""}</span>` : ""}`, r.nextDate ? dueHtml(r.nextDate) : "");
+}
+function renderFollowups() {
+  const q = $("search").value.trim();
+  const all = followItems().filter(x => matchQ(x.r, q));
+  const withDate = all.filter(x => x.r.nextDate && daysTo(x.r.nextDate) !== null).sort((a,b) => a.r.nextDate.localeCompare(b.r.nextDate));
+  const late = withDate.filter(x => daysTo(x.r.nextDate) < 0);
+  const today = withDate.filter(x => daysTo(x.r.nextDate) === 0);
+  const week = withDate.filter(x => inDays(x.r.nextDate, 1, 7));
+  const later = withDate.filter(x => daysTo(x.r.nextDate) > 7);
+  const noDate = all.filter(x => !x.r.nextDate && (x.t === "deals" || (x.t === "caterers" ? CAT_ACTIVE : x.t === "suppliers" ? SUP_ACTIVE : LEAD_ACTIVE).includes(x.r.status)));
+  const recent = [...db.caterers.map(r => ["caterers", r]), ...db.suppliers.map(r => ["suppliers", r]), ...db.leads.map(r => ["leads", r]), ...db.deals.map(r => ["deals", r])]
+    .flatMap(([t, r]) => logOf(r).map(e => ({ t, r, e }))).sort((a, b) => byLog(a.e, b.e)).slice(0, 12);
+  const grp = (title, items, cls) => items.length ? `<div class="grp ${cls || ""}">${title} (${items.length})</div><div class="card"><ul class="rows">${items.map(followRow).join("")}</ul></div>` : "";
+  const body = grp("⚠️ באיחור", late, "late") + grp("היום", today) + grp("השבוע", week) + grp("בהמשך", later) +
+    grp("בתהליך, בלי תאריך מעקב. כדאי לקבוע", noDate);
+  $("view").innerHTML = `<p class="muted">כל מי שפנית אליו ומתי לחזור אליו. רושמים פנייה בכרטיס של הקייטרינג או של הלקוח, והמערכת מזכירה לחזור.</p>` +
+    (body || `<div class="empty">אין פניות במעקב. פותחים קייטרינג או לקוח פוטנציאלי, שולחים את ההודעה המוכנה ולוחצים "✓ שלחתי".</div>`) +
+    (recent.length ? `<div class="grp">פעילות אחרונה</div><div class="card"><ul class="rows">${recent.map(x => li(x.t + ":" + x.r.id, `${esc(x.r.name)} <span class="muted" style="font-size:13px">· ${esc(x.e.ch)}${x.e.t ? ": " + esc(x.e.t) : ""}</span>`, fmtDate(x.e.d))).join("")}</ul></div>` : "");
+}
+
+// ----- מסמכי המכרז -----
+// מסמך יכול להיות שמור במערכת (אונליין), שמור במחשב (המוריד, בגרסה המקומית), או רק קישור לאתר.
+const OPEN_DOCS = new Set(); // אילו "מסמכי המכרז" פתוחים, כדי שלא ייסגרו כשהמסך מתרענן
+document.addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.docs; if (k) { if (e.target.open) OPEN_DOCS.add(k); else OPEN_DOCS.delete(k); } }, true);
+function docInfo(o) { // ממצא של הסוכנים, או מכרז שהועבר ממנו. המסמכים העדכניים נמצאים בממצא
+  const f = FOUND.find(x => x.id === (o.foundId || o.id)) || (o.name ? FOUND.find(x => x.name === o.name) : null) || {};
+  const docs = ((f.docs && f.docs.length ? f.docs : o.docs) || []).filter(d => d && (safeUrl(d.url) || d.asset));
+  const files = (Array.isArray(o.files) ? o.files : []).filter(d => d && d.asset);
+  return { fid: f.id || o.foundId || "", docs, files, count: docs.length + files.length, summary: f.summary || o.summary || "",
+    fee: String(f.docFee || o.docFee || "").trim(), why: String(f.problems || o.problems || "").trim() };
+}
+// "עלות המסמכים" שאינה "בחינם" = מסמכים בתשלום
+const feePaid = fee => !!fee && !/^(בחינם|חינם|ללא תשלום|בלי תשלום|לא כתוב|לא ידוע)/.test(fee);
+function docNotes(info) {
+  return (info.fee ? `<div class="dnote${feePaid(info.fee) ? " warn" : ""}">💳 <b>עלות המסמכים:</b> ${esc(info.fee)}</div>` : "") +
+    (info.why ? `<div class="dnote warn">⚠️ <b>${info.count ? "למה לא כל המסמכים במערכת" : "למה המסמכים לא במערכת"}:</b> ${esc(info.why)}</div>` : "");
+}
+const isPdf = d => /pdf/i.test(d.type || "") || /\.pdf($|[?#])/i.test(d.url || d.title || "");
+function docItem(d, fid, i, manual) {
+  const title = esc(d.title || "מסמך");
+  const url = safeUrl(d.url);
+  const sfile = WEB && d.asset && String(d.asset).startsWith("sb:") ? d.asset : "";
+  const blob = !LOCAL && !WEB && d.asset ? "/_blob/" + encodeURIComponent(d.asset) : "";
+  const file = LOCAL && url ? ((DL.files || {})[fid] || {})[url] : "";
+  const local = file ? "../tenders/" + file.split("/").map(encodeURIComponent).join("/") : "";
+  const src = blob || local;
+  let main;
+  if (sfile) main = `<a href="#" data-sfile="${esc(sfile)}" data-pdf="${isPdf(d) ? 1 : 0}" data-vt="${title}">📄 ${title}</a>`;
+  else if (src && isPdf(d)) main = `<a href="${esc(src)}" target="_blank" data-view="${esc(src)}" data-vt="${title}">📄 ${title}</a>`;
+  else if (src) main = `<a href="${esc(src)}" target="_blank">📄 ${title}</a>`;
+  else main = `<a href="${esc(url)}" target="_blank" rel="noopener">📄 ${title}</a>`;
+  const tag = blob || sfile ? `<span class="pill ok">שמור במערכת ✓</span>` : local ? `<span class="pill ok">במחשב ✓</span>` : `<span class="src">נפתח מהאתר</span>`;
+  const orig = src && url ? ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener">מקור</a>` : "";
+  const rm = manual ? ` <button type="button" class="linkbtn" data-rmfile="${i}">הסר</button>` : "";
+  return `<li>${main} ${tag}${orig}${rm}</li>`;
+}
+function docsBody(o, withAttach) {
+  const info = docInfo(o);
+  return (info.summary ? `<div class="sum"><b>תקציר:</b> ${esc(info.summary)}</div>` : "") + docNotes(info) +
+    (info.docs.length ? `<ul class="doclist">${info.docs.map((d, i) => docItem(d, info.fid, i, false)).join("")}</ul>` : "") +
+    (info.files.length ? `<div class="sub2">צורפו ידנית:</div><ul class="doclist">${info.files.map((d, i) => docItem(d, "", i, true)).join("")}</ul>` : "") +
+    (!info.count && !info.why ? `<div class="muted">${info.summary ? "אין קישור ישיר למסמכים. פותחים אותם מהמקור." : "אין עדיין מסמכים."}</div>` : "") +
+    (withAttach && assets ? `<div class="attach"><button type="button" class="btn ghost" id="attachBtn">📎 צרף מסמך</button><span class="muted" id="attachMsg">PDF, Word, Excel או תמונה, עד 32MB. נשמר במערכת ונפתח מכל מכשיר.</span></div>` : "");
+}
+function docsHtml(o) { // מקופל, בכרטיס של ממצא
+  const info = docInfo(o);
+  if (!info.count && !info.summary && !info.fee && !info.why) return "";
+  const key = info.fid || o.id;
+  const tags = (feePaid(info.fee) ? `<span class="dtag">💳 בתשלום</span>` : "") + (info.why ? `<span class="dtag">⚠️ ${info.count ? "לא הכול במערכת" : "לא במערכת"}</span>` : "");
+  return `<details class="docs" data-docs="${esc(key)}"${OPEN_DOCS.has(key) ? " open" : ""}><summary>📄 מסמכי המכרז${info.count ? ` (${info.count})` : ""}${info.summary ? " ותקציר" : ""}${tags}</summary>${docsBody(o, false)}</details>`;
+}
+function docsCard(row) { // פתוח, בראש הטופס של מכרז
+  const info = docInfo(row);
+  if (!info.count && !info.summary && !info.fee && !info.why && !assets) return "";
+  return `<div class="card" id="docsCard"><h4>📄 מסמכי המכרז</h4><div class="docs">${docsBody(row, true)}</div></div>`;
+}
+function refreshDocsCard() {
+  const row = formCtx && formCtx.id ? db.tenders.find(r => r.id === formCtx.id) : null;
+  if (!row) return;
+  const card = $("docsCard");
+  if (card) card.outerHTML = docsCard(row) || "";
+  else { const h = document.querySelector("#dlgForm h3"); if (h) h.insertAdjacentHTML("afterend", docsCard(row)); }
+}
+function dlNote() { return LOCAL && DL.updated ? " · 📥 המסמכים הורדו למחשב: " + esc(DL.updated) : ""; }
+
+// ----- צירוף מסמך ידני (אונליין) -----
+$("attachFile").onchange = async e => {
+  const list = [...e.target.files]; e.target.value = "";
+  const row = formCtx && formCtx.id ? db.tenders.find(r => r.id === formCtx.id) : null;
+  if (!row || !assets || !list.length) return;
+  const msg = t => { const m = $("attachMsg"); if (m) m.textContent = t; };
+  const files = Array.isArray(row.files) ? [...row.files] : [];
+  let ok = 0, err = "";
+  for (const f of list) {
+    msg(`מעלה את ${f.name}...`);
+    try {
+      const r = await assets.upload(f);
+      files.push({ title: f.name, asset: r.id, type: r.contentType || f.type || "", size: r.sizeBytes || f.size || 0, added: Date.now() });
+      ok++;
+    } catch (x) { err = `${f.name}: ההעלאה נכשלה${x && x.message ? " (" + x.message + ")" : ""}`; }
+  }
+  if (ok) { row.files = files; await saveRow("tenders", row); refreshDocsCard(); }
+  msg(err ? (ok ? `צורפו ${ok}. ` : "") + err : `צורפו ${ok} מסמכים ✓`);
+};
+let rmArmed = null;
+async function removeFile(i) {
+  const row = formCtx && formCtx.id ? db.tenders.find(r => r.id === formCtx.id) : null;
+  if (!row || !Array.isArray(row.files) || !row.files[i]) return;
+  const f = row.files[i];
+  row.files = row.files.filter((_, j) => j !== i);
+  if (assets && f.asset) { try { await assets.delete(f.asset); } catch (e) {} }
+  await saveRow("tenders", row); refreshDocsCard();
+}
+
+// ----- צפייה במסמך בתוך המערכת -----
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+let pdfReady = null, vDoc = null, vZoom = 1, vObs = null, vSrc = "";
+function loadPdfJs() {
+  // ה-worker נטען בתוך הדף עצמו, כך ש-pdf.js עובד בלי Worker נפרד
+  if (!pdfReady) pdfReady = (async () => {
+    if (!globalThis.pdfjsWorker) globalThis.pdfjsWorker = await import(PDFJS + "pdf.worker.min.mjs");
+    const lib = await import(PDFJS + "pdf.min.mjs");
+    lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+    return lib;
+  })().catch(e => { pdfReady = null; throw e; });
+  return pdfReady;
+}
+function viewerFail() {
+  $("vBody").innerHTML = `<div class="empty">לא הצלחתי להציג את המסמך כאן. <a href="${esc(vSrc)}" target="_blank">פתח אותו בחלון נפרד</a></div>`;
+}
+async function openViewer(src, title) {
+  vSrc = src;
+  $("vTitle").textContent = title || "מסמך";
+  $("vOpen").href = src;
+  $("vInfo").textContent = "";
+  $("vBody").innerHTML = `<div class="empty">טוען את המסמך...</div>`;
+  if (!$("viewer").open) $("viewer").showModal();
+  $("vIn").hidden = $("vOut").hidden = LOCAL;
+  if (LOCAL) { $("vBody").innerHTML = `<iframe src="${esc(src)}" title="${esc(title)}"></iframe>`; return; }
+  try {
+    const lib = await loadPdfJs();
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(String(res.status));
+    const buf = await res.arrayBuffer();
+    if (vSrc !== src) return;
+    const doc = await lib.getDocument({ data: buf, isEvalSupported: false }).promise;
+    if (vSrc !== src) { doc.destroy(); return; }
+    vDoc = doc; vZoom = 1;
+    await layoutPages(0);
+  } catch (e) { if (vSrc === src) viewerFail(); }
+}
+async function layoutPages(keep) {
+  const body = $("vBody");
+  if (vObs) vObs.disconnect();
+  body.innerHTML = "";
+  const first = await vDoc.getPage(1);
+  const vp1 = first.getViewport({ scale: 1 });
+  const width = Math.max(200, Math.min(body.clientWidth - 24, 1000) * vZoom);
+  $("vInfo").textContent = `${vDoc.numPages} עמודים`;
+  vObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) renderPage(en.target); }), { root: body, rootMargin: "900px 0px" });
+  for (let i = 1; i <= vDoc.numPages; i++) {
+    const d = document.createElement("div");
+    d.className = "vpage"; d.dataset.n = i;
+    d.style.width = width + "px"; d.style.height = Math.round(width * vp1.height / vp1.width) + "px";
+    body.appendChild(d); vObs.observe(d);
+  }
+  if (keep) body.scrollTop = keep * body.scrollHeight;
+}
+async function renderPage(div) {
+  if (div.dataset.done || !vDoc) return;
+  div.dataset.done = "1";
+  try {
+    const page = await vDoc.getPage(+div.dataset.n);
+    const w = parseFloat(div.style.width);
+    const vp0 = page.getViewport({ scale: 1 });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({ scale: w / vp0.width * dpr });
+    const c = document.createElement("canvas");
+    c.dir = "ltr"; // אחרת הדפדפן מצייר את האותיות מימין לשמאל פעמיים, והטקסט מתבלגן
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    div.style.height = Math.round(vp.height / dpr) + "px";
+    div.appendChild(c);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+  } catch (e) { div.textContent = "העמוד לא נטען"; }
+}
+function zoomBy(f) {
+  if (!vDoc) return;
+  const b = $("vBody"); const keep = b.scrollHeight ? b.scrollTop / b.scrollHeight : 0;
+  vZoom = Math.min(3, Math.max(0.5, vZoom * f));
+  layoutPages(keep);
+}
+$("vIn").onclick = () => zoomBy(1.25);
+$("vOut").onclick = () => zoomBy(0.8);
+$("vClose").onclick = () => $("viewer").close();
+$("viewer").addEventListener("close", () => { if (vObs) vObs.disconnect(); if (vDoc) { vDoc.destroy(); vDoc = null; } vSrc = ""; $("vBody").innerHTML = ""; });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-view]");
+  if (!a) return;
+  e.preventDefault();
+  openViewer(a.dataset.view, a.dataset.vt);
+});
+
+// ----- סינון וחיפוש -----
+const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { show:"open", status:"", kind:"", sort:"next" } };
+let FIL = clean(FDEF);
+try { const s = JSON.parse(localStorage.getItem("meshi-filters")); if (s) for (const k in FDEF) FIL[k] = { ...FDEF[k], ...(s[k] || {}) }; } catch (e) {}
+function saveFil() { try { localStorage.setItem("meshi-filters", JSON.stringify(FIL)); } catch (e) {} }
+const opt = (v, t, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? " selected" : ""}>${esc(t)}</option>`;
+const sel = (k, label, opts, cur) => `<label class="fl"><span>${label}</span><select id="f-${k}" data-f="${k}">${opts.map(([v, t]) => opt(v, t, cur)).join("")}</select></label>`;
+const chk = (k, label, cur) => `<label class="fl chk"><input type="checkbox" id="f-${k}" data-f="${k}"${cur ? " checked" : ""}><span>${label}</span></label>`;
+const isDefault = t => JSON.stringify(FIL[t]) === JSON.stringify(FDEF[t]);
+function renderFilters() {
+  const box = $("filters");
+  const reset = t => isDefault(t) ? "" : `<button type="button" class="btn ghost" id="fReset">נקה סינון</button>`;
+  if (tab === "tenders") {
+    const f = FIL.tenders, s = SCHEMA.tenders.fields;
+    box.innerHTML =
+      sel("show", "להציג", [["open","פתוחים"],["all","הכל"],["closed","סגורים"]], f.show) +
+      sel("status", "סטטוס", [["","כל הסטטוסים"], ...s.find(x => x.k === "status").o.map(x => [x, x])], f.status) +
+      sel("type", "סוג", [["","כל הסוגים"], ...s.find(x => x.k === "type").o.map(x => [x, x])], f.type) +
+      sel("when", "מועד הגשה", [["","כל המועדים"],["week","נסגר השבוע"],["month","נסגר החודש"],["past","המועד עבר"],["none","בלי מועד"]], f.when) +
+      sel("caterer", "קייטרינג", [["","כל הקייטרינגים"], ...db.caterers.map(c => [c.name, c.name])], f.caterer) +
+      sel("sort", "מיון", [["deadline","לפי מועד הגשה"],["new","החדשים קודם"],["old","הישנים קודם"],["name","לפי שם"]], f.sort) + reset("tenders");
+  } else if (tab === "leads") {
+    const f = FIL.leads;
+    box.innerHTML =
+      sel("show", "להציג", [["open","פתוחים"],["all","הכל"],["closed","נסגרו / לא רלוונטי"]], f.show) +
+      sel("status", "סטטוס", [["","כל הסטטוסים"], ...LEAD_STATUS.map(x => [x, x])], f.status) +
+      sel("kind", "סוג", [["","כל הסוגים"], ...KINDS.map(x => [x, x])], f.kind) +
+      sel("follow", "מעקב", [["","הכל"],["due","לחזור היום / באיחור"],["none","בלי תאריך מעקב"]], f.follow) +
+      sel("sort", "מיון", [["next","לפי מעקב הבא"],["new","החדשים קודם"],["name","לפי שם"]], f.sort) + reset("leads");
+  } else if (tab === "deals") {
+    const f = FIL.deals;
+    box.innerHTML =
+      sel("show", "להציג", [["open","בתהליך"],["all","הכל"],["closed","נסגרו / לא נסגרו"]], f.show) +
+      sel("status", "סטטוס", [["","כל הסטטוסים"], ...DEAL_STATUS.map(x => [x, x])], f.status) +
+      sel("kind", "מה", [["","הכל"], ...DEAL_KINDS.map(x => [x, x])], f.kind) +
+      sel("sort", "מיון", [["next","לפי מעקב הבא"],["new","החדשים קודם"],["fee","העמלה הכי גבוהה"]], f.sort) + reset("deals");
+  } else if (tab === "found") {
+    const f = FIL.found;
+    box.innerHTML =
+      sel("type", "סוג", [["","הכל"],["מכרז פומבי","מכרז פומבי"],["בקשה להצעת מחיר","בקשה להצעת מחיר"],["לקוח פרטי","לקוח פרטי"],["ציוד","ציוד ורישוי"]], f.type) +
+      sel("score", "התאמה", [["","כל הציונים"],["5","5 ומעלה"],["7","7 ומעלה"]], f.score) +
+      sel("sort", "מיון", [["deadline","לפי מועד הגשה"],["score","ההתאמה הכי גבוהה"],["new","החדשים קודם"]], f.sort) +
+      chk("docs", "רק עם מסמכים", f.docs) + chk("done", "גם מה שטופל", f.done) + chk("past", "גם מה שהמועד עבר", f.past) + reset("found");
+  } else box.innerHTML = "";
+}
+$("filters").addEventListener("change", e => {
+  const k = e.target.dataset.f; if (!k || !FIL[tab]) return;
+  FIL[tab][k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  saveFil(); renderFilters(); renderView();
+  const back = $("f-" + k); if (back) back.focus();
+});
+$("view").addEventListener("click", e => {
+  const b = e.target.closest("[data-funnel]"); if (!b) return;
+  const st = b.dataset.funnel, t = tab === "deals" ? "deals" : "leads";
+  FIL[t].status = FIL[t].status === st ? "" : st;
+  if ((t === "deals" ? DEAL_CLOSED : LEAD_CLOSED).includes(st) && FIL[t].status) FIL[t].show = "all";
+  saveFil(); renderFilters(); renderView();
+});
+$("filters").addEventListener("click", e => {
+  if (e.target.id !== "fReset") return;
+  FIL[tab] = clean(FDEF[tab]); saveFil(); renderFilters(); renderView();
+});
+const matchQ = (r, q) => !q || JSON.stringify(r).toLowerCase().includes(q.toLowerCase());
+function filterTenders(rows) {
+  const f = FIL.tenders;
+  rows = rows.filter(r => {
+    const closed = CLOSED.includes(r.status);
+    if (f.show === "open" && closed) return false;
+    if (f.show === "closed" && !closed) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.type && r.type !== f.type) return false;
+    if (f.caterer && r.caterer !== f.caterer) return false;
+    const d = daysTo(r.deadline);
+    if (f.when === "week" && !inDays(r.deadline, 0, 7)) return false;
+    if (f.when === "month" && !inDays(r.deadline, 0, 31)) return false;
+    if (f.when === "past" && !(d !== null && d < 0)) return false;
+    if (f.when === "none" && d !== null) return false;
+    return true;
+  });
+  const by = { deadline: byDeadline, new: (a,b) => added(b) - added(a), old: (a,b) => added(a) - added(b), name: (a,b) => String(a.name || "").localeCompare(String(b.name || ""), "he") };
+  return rows.sort(by[f.sort] || byDeadline);
+}
+function filterLeads(rows) {
+  const f = FIL.leads;
+  rows = rows.filter(r => {
+    const closed = LEAD_CLOSED.includes(r.status);
+    if (f.show === "open" && closed) return false;
+    if (f.show === "closed" && !closed) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.kind && r.kind !== f.kind) return false;
+    const d = daysTo(r.nextDate);
+    if (f.follow === "due" && !(d !== null && d <= 0)) return false;
+    if (f.follow === "none" && d !== null) return false;
+    return true;
+  });
+  const by = { next: (a,b) => (a.nextDate || "9999").localeCompare(b.nextDate || "9999") || added(b) - added(a), new: (a,b) => added(b) - added(a), name: (a,b) => String(a.name || "").localeCompare(String(b.name || ""), "he") };
+  return rows.sort(by[f.sort] || by.next);
+}
+function filterDeals(rows) {
+  const f = FIL.deals;
+  rows = rows.filter(r => {
+    const closed = DEAL_CLOSED.includes(r.status);
+    if (f.show === "open" && closed) return false;
+    if (f.show === "closed" && !closed) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.kind && r.kind !== f.kind) return false;
+    return true;
+  });
+  const by = { next: (a,b) => (a.nextDate || a.due || "9999").localeCompare(b.nextDate || b.due || "9999") || added(b) - added(a), new: (a,b) => added(b) - added(a), fee: (a,b) => dealFee(b) - dealFee(a) };
+  return rows.sort(by[f.sort] || by.next);
+}
+function dealsTopHtml() { // סיכום ומשפך, בראש המסך "ציוד ושירותים"
+  return dealsTopInner() + `<p class="kintro" style="margin:-4px 0 10px">📚 לפני שבודקים הצעה: <a href="#know">המחירון ומדריכי הרישוי</a>, שסוכני הציוד והרישוי מעדכנים כל בוקר.</p>`;
+}
+function dealsTopInner() {
+  const open = openDeals(), won = wonDeals();
+  const save = won.reduce((s, d) => s + Math.max(0, dealSave(d)), 0);
+  const cur = FIL.deals.status;
+  return `<div class="stats">
+    <div class="stat"><div class="n">${open.length}</div><div class="l">בתהליך · עמלה צפויה ${money(open.reduce((s, d) => s + dealFee(d), 0))}</div></div>
+    <div class="stat"><div class="n">${money(dealsMonth())}</div><div class="l">עמלות מעסקאות שנסגרו החודש</div></div>
+    <div class="stat"><div class="n">${money(won.reduce((s, d) => s + dealFee(d), 0))}</div><div class="l">כל העמלות מציוד ושירותים · ${won.length} עסקאות</div></div>
+    <div class="stat"><div class="n">${money(save)}</div><div class="l">הלקוחות חסכו דרכנו (מול ההצעה שהייתה להם)</div></div>
+  </div>` +
+  `<div class="funnel">${DEAL_STATUS.map(st => `<button type="button" data-funnel="${esc(st)}" class="${cur === st ? "on" : ""}"><b>${db.deals.filter(d => d.status === st).length}</b><span>${esc(st)}</span></button>`).join("")}</div>`;
+}
+function funnelHtml() {
+  const cur = FIL.leads.status;
+  return `<div class="funnel">${LEAD_STATUS.map(st => `<button type="button" data-funnel="${esc(st)}" class="${cur === st ? "on" : ""}"><b>${db.leads.filter(l => l.status === st).length}</b><span>${esc(st)}</span></button>`).join("")}</div>`;
+}
+function filterFound(items) {
+  const f = FIL.found;
+  items = items.filter(x => {
+    if (!f.done && handled(x.id)) return false;
+    if (f.type && (f.type === "ציוד" ? !isEqFound(x) : x.type !== f.type)) return false;
+    if (f.score && num(x.score) < num(f.score)) return false;
+    if (f.docs && !docInfo(x).count) return false;
+    const d = daysTo(x.deadline);
+    if (!f.past && d !== null && d < 0) return false;
+    return true;
+  });
+  const by = { deadline: byDeadline, score: (a,b) => num(b.score) - num(a.score), new: (a,b) => foundKey(b).localeCompare(foundKey(a)) };
+  return items.sort(by[f.sort] || byDeadline);
+}
+
+// ----- מסך "היום" -----
+function nextStep() {
+  const tour = openTenders().filter(t => !["הוגש","ויתרנו"].includes(t.status) && /חובה|^כן$/.test(t.tourMust || "") && inDays(t.tour, 0, 3)).sort((a,b) => a.tour.localeCompare(b.tour))[0];
+  if (tour) { const d = daysTo(tour.tour); return { text: `מפגש המציעים במכרז "${tour.name}" ${d === 0 ? "היום" : d === 1 ? "מחר" : `בעוד ${d} ימים`}, והוא חובה: מי שלא מגיע לא יכול להגיש. לדאוג שמישהו מהקייטרינג יגיע.`, go: "tenders:" + tour.id, btn: "פתח את המכרז" }; }
+  const urgent = openTenders().filter(t => t.status !== "הוגש" && inDays(t.deadline, 0, 7)).sort(byDeadline)[0];
+  if (urgent) { const d = daysTo(urgent.deadline); return { text: `המכרז "${urgent.name}" נסגר ${d === 0 ? "היום" : d === 1 ? "מחר" : `בעוד ${d} ימים`}. צריך להחליט: מגישים עם קייטרינג, או מוותרים.`, go: "tenders:" + urgent.id, btn: "פתח את המכרז" }; }
+  const fu = dueFollow()[0];
+  if (fu) { const d = daysTo(fu.r.nextDate); return { text: `לחזור ל${fu.r.name} (${WHO[fu.t]}). ${d === 0 ? "קבעת לחזור אליהם היום." : `היית אמור לחזור אליהם לפני ${-d} ימים.`}${lastLog(fu.r) ? " בפעם האחרונה: " + (lastLog(fu.r).t || lastLog(fu.r).ch) : ""}`, go: fu.t + ":" + fu.r.id, btn: "פתח ורשום מה היה" }; }
+  const nd = db.deals.filter(d => d.status === "פנייה חדשה").sort((a,b) => added(b) - added(a))[0];
+  if (nd) return { text: `פנייה חדשה ב${nd.kind || "ציוד ושירותים"}: ${nd.name}${nd.item ? " (" + nd.item + ")" : ""}. לשלוח לספק ולבקש הצעה. ההודעה לספק כבר מוכנה.`, go: "deals:" + nd.id, btn: "להודעה לספק" };
+  const late = db.tasks.filter(t => t.who === "גלעד" && t.status !== "בוצע" && daysTo(t.due) !== null && daysTo(t.due) < 0).sort(byDue)[0];
+  if (late) return { text: `משימה באיחור: ${late.name}`, go: "tasks:" + late.id, btn: "פתח את המשימה" };
+  const hot = freshFound().filter(f => num(f.score) >= 7).sort((a,b) => num(b.score) - num(a.score))[0];
+  if (hot) return { text: `ממצא חזק מחכה להחלטה: ${hot.name} (התאמה ${hot.score}/10). להעביר למכרזים שלך, או לסמן "לא רלוונטי".`, go: "found", btn: "לממצאים" };
+  const cat = db.caterers.filter(c => c.status === "עוד לא פנינו").map(c => ({ c, n: bestOpps(c, 99).length })).filter(x => x.n).sort((a,b) => b.n - a.n)[0];
+  if (cat) return { text: `לשלוח הודעה ל${cat.c.name}. יש לו ${cat.n} הזדמנויות מתאימות, וההודעה כבר מוכנה.`, go: "caterers:" + cat.c.id, btn: "להודעה המוכנה" };
+  const lead = db.leads.filter(l => l.status === "חדש").sort((a,b) => added(b) - added(a))[0];
+  if (lead) return { text: `לפנות ל${lead.name}. ההודעה כבר מוכנה בכרטיס שלהם.`, go: "leads:" + lead.id, btn: "להודעה המוכנה" };
+  const task = db.tasks.filter(t => t.who === "גלעד" && t.status !== "בוצע").sort(byDue)[0];
+  if (task) return { text: `המשימה הבאה: ${task.name}`, go: "tasks:" + task.id, btn: "פתח את המשימה" };
+  return { text: "הכול מעודכן. זה זמן טוב לפנות לקייטרינג חדש או ללקוח חדש.", go: "caterers", btn: "לקייטרינגים" };
+}
+const li = (go, text, meta) => `<li data-go="${esc(go)}" tabindex="0"><span class="rt">${text}</span><span class="rm">${meta || ""}</span></li>`;
+function todayCard(title, items, empty) {
+  return `<div class="card"><h4>${title}</h4>${items.length ? `<ul class="rows">${items.join("")}</ul>` : `<p class="muted">${empty}</p>`}</div>`;
+}
+function renderToday() {
+  const ns = nextStep();
+  const dates = [];
+  openTenders().filter(t => t.status !== "הוגש").forEach(t => {
+    if (t.deadline && daysTo(t.deadline) !== null && daysTo(t.deadline) <= 14) dates.push({ t, d: t.deadline, label: esc(t.name) });
+    if (inDays(t.tour, 0, 14)) dates.push({ t, d: t.tour, label: `🚩 מפגש מציעים${/חובה|^כן$/.test(t.tourMust || "") ? " (חובה)" : ""}: ${esc(t.name)}` });
+    if (inDays(t.questions, 0, 14)) dates.push({ t, d: t.questions, label: `❓ שאלות הבהרה: ${esc(t.name)}` });
+  });
+  const tenders = dates.sort((a,b) => a.d.localeCompare(b.d)).slice(0, 6);
+  const fresh = freshFound().sort((a,b) => num(b.score) - num(a.score) || byDeadline(a,b)).slice(0, 5);
+  const tasks = db.tasks.filter(t => t.who === "גלעד" && t.status !== "בוצע").sort(byDue).slice(0, 6);
+  const toContact = db.caterers.filter(c => c.status === "עוד לא פנינו").map(c => ({ c, n: bestOpps(c, 99).length })).sort((a,b) => b.n - a.n).slice(0, 3);
+  const due = dueFollow().slice(0, 5);
+  const newLeads = db.leads.filter(l => l.status === "חדש").sort((a,b) => added(b) - added(a)).slice(0, 3);
+  const newDeals = db.deals.filter(d => d.status === "פנייה חדשה").sort((a,b) => added(b) - added(a)).slice(0, 3);
+  $("view").innerHTML = statsHtml() +
+    `<div class="next"><div class="t"><span class="k">👉 הצעד הבא שלך</span>${esc(ns.text)}</div><button type="button" class="btn" data-go="${esc(ns.go)}">${esc(ns.btn)}</button></div>` +
+    briefCard() +
+    `<div class="grid">` + advTodayCard() +
+    todayCard("⏰ מועדים קרובים", tenders.map(x => li("tenders:" + x.t.id, x.label, dueHtml(x.d))), "אין מכרזים שלך שנסגרים בשבועיים הקרובים.") +
+    todayCard("🔎 חדש מהסוכנים", fresh.map(f => li("found", `${f.score ? `<span class="badge">${esc(f.score)}/10</span>` : ""}${esc(f.name)}`, f.deadline ? dueHtml(f.deadline) : "")), "אין ממצאים חדשים. הסוכנים סורקים פעמיים ביום.") +
+    todayCard("✅ המשימות שלך", tasks.map(t => li("tasks:" + t.id, esc(t.name), t.due ? dueHtml(t.due) : "")), "אין משימות פתוחות. כל הכבוד!") +
+    todayCard("📞 פניות ומעקב", [
+        ...due.map(x => li(x.t + ":" + x.r.id, `לחזור ל${esc(x.r.name)} <span class="who">${WHO[x.t]}</span>`, dueHtml(x.r.nextDate))),
+        ...newDeals.map(d => li("deals:" + d.id, `פנייה חדשה: ${esc(d.name)} <span class="who">🔧 ${esc(d.kind || "ציוד ושירותים")}</span>`, esc(d.item || ""))),
+        ...newLeads.map(l => li("leads:" + l.id, `לפנות ל${esc(l.name)} <span class="who">לקוח חדש</span>`, esc(l.area || ""))),
+        ...toContact.map(x => li("caterers:" + x.c.id, `לפנות ל${esc(x.c.name)} <span class="who">קייטרינג</span>`, x.n ? `🎯 ${x.n} הזדמנויות` : "")),
+      ], "אין למי לחזור היום. כל הכבוד!") +
+    `</div>` + notifyHtml();
+  bindNotify();
+}
+// ----- דוח המנהל (docs/manager.md) -----
+const bItems = a => (Array.isArray(a) ? a : []).map(x => typeof x === "string" ? { text: x } : (x && typeof x === "object" ? x : null)).filter(x => x && x.text);
+const briefFresh = () => !!(BRIEF && BRIEF.date === isoDay(0));
+function briefGo(g) { const v = String(g || ""); return okView(v.split(":")[0]) ? v : ""; }
+function briefRow(x) {
+  const g = briefGo(x.go), meta = x.meta ? esc(x.meta) : "";
+  return g ? li(g, esc(x.text), meta) : `<li class="nogo"><span class="rt">${esc(x.text)}</span><span class="rm">${meta}</span></li>`;
+}
+function briefWhen() { return BRIEF ? esc(fmtDate(BRIEF.date)) + (BRIEF.at ? " · " + esc(BRIEF.at) : "") : ""; }
+function briefCard() {
+  if (!BRIEF) return `<div class="brief-none">🧭 <b>דוח הבוקר של המנהל</b> יופיע כאן כל בוקר, אחרי הסריקה: מה חשוב היום, מה מצב הסוכנים ומה מחכה להחלטה שלך.</div>`;
+  const items = bItems(BRIEF.today).slice(0, 3);
+  return `<div class="card brief"><h4>🧭 דוח הבוקר של המנהל<span class="when">${briefFresh() ? "מהבוקר" + (BRIEF.at ? ", " + esc(BRIEF.at) : "") : "מ-" + briefWhen() + " · הדוח של היום עוד לא הגיע"}</span></h4>` +
+    (BRIEF.headline ? `<p class="head">${esc(BRIEF.headline)}</p>` : "") +
+    (items.length ? `<ul class="rows">${items.map(briefRow).join("")}</ul>` : "") +
+    `<button type="button" class="btn ghost" data-go="brief">לדוח המלא</button></div>`;
+}
+function renderBrief() {
+  if (!BRIEF) { $("view").innerHTML = `<div class="empty">עוד אין דוח. המנהל כותב אותו כל בוקר, אחרי שהסוכנים מסיימים לסרוק (בערך ב-7:00), ושולח לך סיכום לטלפון.</div>`; return; }
+  const sec = (title, arr, empty) => { const it = bItems(arr); return `<div class="card"><h4>${title}</h4>${it.length ? `<ul class="rows">${it.map(briefRow).join("")}</ul>` : `<p class="muted">${empty}</p>`}</div>`; };
+  const ST = { ok: ["✓", "ok", "תקין"], warn: ["!", "warn", "לבדוק"], fail: ["✗", "bad", "תקלה"] };
+  const agents = (Array.isArray(BRIEF.agents) ? BRIEF.agents : []).filter(a => a && a.name);
+  const nums = (Array.isArray(BRIEF.numbers) ? BRIEF.numbers : []).filter(n => n && n.label).slice(0, 6);
+  $("view").innerHTML =
+    `<p class="muted">הדוח מ-${briefWhen()}${briefFresh() ? "" : " · הדוח של היום עוד לא הגיע"}. כל בוקר המנהל בודק את הסוכנים ואת המערכת, ומסדר לך את היום.</p>` +
+    (BRIEF.headline ? `<div class="next"><div class="t"><span class="k">🎯 המצב</span>${esc(BRIEF.headline)}</div></div>` : "") +
+    (nums.length ? `<div class="stats">${nums.map(n => `<div class="stat"><div class="n">${esc(n.value)}</div><div class="l">${esc(n.label)}</div></div>`).join("")}</div>` : "") +
+    `<div class="grid">` +
+    sec("🔥 מה חשוב היום", BRIEF.today, "אין משהו דחוף היום.") +
+    `<div class="card"><h4>🤖 מצב הסוכנים</h4>${agents.length ? `<ul class="rows">${agents.map(a => { const st = ST[a.status] || ["•", "", ""]; return `<li class="nogo"><span class="st ${st[1]}" title="${st[2]}" aria-label="${st[2]}">${st[0]}</span><span class="rt"><b>${esc(a.name)}</b>${a.note ? " · " + esc(a.note) : ""}</span><span class="rm">${esc(a.last || "")}</span></li>`; }).join("")}</ul>` : `<p class="muted">אין מידע.</p>`}</div>` +
+    sec("🔍 בדיקת האיכות", BRIEF.quality, "לא נמצאו בעיות בממצאים.") +
+    sec("📚 מה הסוכנים למדו", BRIEF.lessons, "אין לקחים חדשים היום.") +
+    sec("🧠 מחכים להחלטה שלך", BRIEF.decisions, "אין רעיונות שמחכים להחלטה.") +
+    `</div>`;
+}
+// ----- היועצים -----
+function advSeen() { try { return localStorage.getItem("meshi-adv-seen") || ""; } catch (e) { return ""; } }
+function markAdvSeen() { if (ADV[0] && ADV[0].id > advSeen()) try { localStorage.setItem("meshi-adv-seen", ADV[0].id); } catch (e) {} }
+const newAdv = () => { const s = advSeen(); return ADV.filter(r => r.id > s).length; };
+const advIdeas = r => Array.isArray(r.ideas) ? r.ideas.filter(i => i && (i.id || i.title)) : [];
+const advDate = r => r.date || fmtDate(r.id);
+function advTodayCard() {
+  const r = ADV[0];
+  const items = r ? [
+    ...(r.action ? [li("advisors", "👉 " + esc(r.action), esc(advDate(r)))] : []),
+    ...advIdeas(r).slice(0, 3).map(i => li("advisors", `<span class="badge">${esc(i.id || "")}</span>${esc(i.title || "")}`, esc(i.advisor || ""))),
+  ] : [];
+  return todayCard("🧠 מהיועצים", items, "הדוח הבא יגיע הערב, בסביבות 20:30.");
+}
+function mdInline(t) { // t כבר עבר esc
+  return t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/https:\/\/[^\s<)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+}
+function mdHtml(md) { // markdown פשוט: כותרות, רשימות, טבלאות, ציטוטים, קו מפריד ו**הדגשה**
+  const out = []; let list = null, table = null, pre = null, para = [];
+  const flushP = () => { if (para.length) { out.push(`<p>${mdInline(para.join(" "))}</p>`); para = []; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.join("")}</${list.t}>`); list = null; } };
+  const flushT = () => { if (table) { out.push(`<table>${table.map((r, i) => `<tr>${r.map(c => i ? `<td>${mdInline(c)}</td>` : `<th>${mdInline(c)}</th>`).join("")}</tr>`).join("")}</table>`); table = null; } };
+  const flush = () => { flushP(); flushL(); flushT(); };
+  for (const raw of String(md || "").split(/\r?\n/)) {
+    if (pre) { if (/^\s*```/.test(raw)) { out.push(`<pre>${esc(pre.join("\n"))}</pre>`); pre = null; } else pre.push(raw); continue; }
+    if (/^\s*```/.test(raw)) { flush(); pre = []; continue; }
+    const line = esc(raw); let m;
+    if (!line.trim()) { flush(); continue; }
+    if ((m = line.match(/^(#{1,4})\s+(.*)$/))) { flush(); const h = Math.min(m[1].length + 2, 5); out.push(`<h${h}>${mdInline(m[2])}</h${h}>`); continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { flush(); out.push("<hr>"); continue; }
+    if ((m = line.match(/^&gt;\s?(.*)$/))) { flush(); out.push(`<blockquote>${mdInline(m[1])}</blockquote>`); continue; }
+    if (/^\s*\|/.test(line)) {
+      flushP(); flushL();
+      if (/^\s*\|[\s:|-]+\|?\s*$/.test(line)) continue;
+      (table = table || []).push(line.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim())); continue;
+    }
+    if ((m = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/))) {
+      flushP(); flushT();
+      const t = /\d/.test(m[2]) ? "ol" : "ul", sub = m[1].length >= 2;
+      if (!list || (!sub && list.t !== t)) { flushL(); list = { t, items: [] }; }
+      list.items.push(`<li${sub ? ' class="sub"' : ""}>${mdInline(m[3])}</li>`); continue;
+    }
+    flushL(); flushT(); para.push(line.trim());
+  }
+  if (pre) out.push(`<pre>${esc(pre.join("\n"))}</pre>`);
+  flush();
+  return out.join("");
+}
+function renderAdvisors() {
+  const head = `<p class="muted">דוח אחד בכל ערב, ראשון עד חמישי, אחרי שחמשת היועצים בדקו את משי: 🤝 מכירות, 📣 שיווק, 💰 כספים, ⚙️ תפעול ו-🚀 צמיחה. רוצה אחד הרעיונות? כתוב בשיחה "יועצי משי", למשל: "I-019 כן" או "I-020 לא, כי..."</p>`;
+  if (!ADV.length) { $("view").innerHTML = head + `<div class="empty">עוד אין כאן דוחות. הדוח הבא יגיע הערב, בסביבות 20:30.</div>`; return; }
+  const [r, ...older] = ADV;
+  const ideas = advIdeas(r);
+  $("view").innerHTML = head +
+    (r.action ? `<div class="next"><div class="t"><span class="k">👉 הצעד האחד ליום הבא · מהדוח של ${esc(advDate(r))}</span>${esc(r.action)}</div></div>` : "") +
+    `<div class="card">` + (r.md ? `<div class="md">${mdHtml(r.md)}</div>` :
+      `<h4>🧠 דוח היועצים, ${esc(advDate(r))}</h4>${r.status ? `<p>${esc(r.status)}</p>` : ""}` +
+      (ideas.length ? `<ul class="rows">${ideas.map(i => `<li><span class="rt"><span class="badge">${esc(i.id || "")}</span>${esc(i.title || "")}</span><span class="rm">${esc(i.advisor || "")}</span></li>`).join("")}</ul>` : "")) +
+    `</div>` +
+    (older.length ? `<div class="grp">דוחות קודמים (${older.length})</div>` + older.map(o => {
+      const n = advIdeas(o).length;
+      return `<details class="rep"><summary>${esc(advDate(o))}${n ? ` · ${n} רעיונות` : ""}</summary>` +
+        (o.md ? `<div class="md">${mdHtml(o.md)}</div>` : `<p>${esc(o.action || o.status || "")}</p>`) + `</details>`;
+    }).join("") : "");
+}
+function go(spec) {
+  const [t, id] = String(spec).split(":");
+  if (!okView(t)) return;
+  if (t !== tab) { tab = t; $("search").value = ""; window.scrollTo(0, 0); }
+  if (location.hash.slice(1) !== t) location.hash = t;
+  render(); hotSnap();
+  if (id && SCHEMA[t] && db[t].some(r => r.id === id)) openForm(id);
+  if (id && t === "know") { KOPEN.add(id); setTimeout(() => knowOpen(id), 60); } // אחרי הרינדור של hashchange
+}
+
+// ----- 🔒 המחירון שלנו: המחירים שהספקים שלנו נותנים (פרטי) -----
+const priceOld = p => { const d = daysTo(p.date); return d !== null && d < -183; };
+function mypricesTopHtml() {
+  const old = db.myprices.filter(priceOld).length;
+  return `<div class="card"><h4>🔒 המחירים שהספקים שלנו נותנים</h4><p class="meta">כאן שומרים את המחירים האמיתיים שלנו: ממחירון של ספק, מהצעת מחיר, או מעסקה שכבר עשינו. כשמגיעה עסקה, המחיר שמתאים מופיע לבד בכרטיס שלה, ליד ההצעה שהלקוח קיבל, וככה רואים מיד אם אפשר לחסוך לו.</p>` +
+    `<p class="meta">פרטי: רואה אותו רק מי שיש לו גישה למערכת. הסוכנים לא נוגעים בו, ושום דבר מכאן לא נשלח ללקוח או לספק. מחירי השוק שהסוכנים אוספים נמצאים ב<a href="#know">📚 מחירון ורישוי</a>.${old ? ` <span class="soon">${old === 1 ? "מחיר אחד בן" : old + " מחירים בני"} יותר מחצי שנה: כדאי לבקש מהספק מחיר מעודכן.</span>` : ""}</p></div>`;
+}
+// איזה פריט מהמחירון שלנו מתאים לטקסט (למשל "מה בדיוק צריך" בעסקה). מספרים (גודל, כמות מגשים) צריכים להתאים בדיוק
+const MSTOP = new Set(["של","עם","או","גם","את","על","עד","כולל","חדש","ציוד","למטבח"]);
+const mWords = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w && (w.length > 1 || /\d/.test(w)) && !MSTOP.has(w));
+const hasW = (text, w) => /^\d+$/.test(w) ? new RegExp(`(^|\\D)${w}(\\D|$)`).test(text) : text.includes(w);
+function myMatches(text, max = 3) {
+  text = String(text || "").toLowerCase();
+  if (!text.trim() || !db.myprices.length) return [];
+  const textNums = /\d/.test(text);
+  return db.myprices.map(p => {
+    const ws = mWords(p.name); if (!ws.length || !num(p.price)) return null;
+    const hit = ws.filter(w => hasW(text, w));
+    if (!hit.some(w => !/^\d+$/.test(w))) return null;
+    if (textNums && ws.some(w => /^\d+$/.test(w) && !hasW(text, w))) return null; // גודל אחר: פריט אחר
+    const sc = hit.length / ws.length + mWords(p.model).filter(w => hasW(text, w)).length * 0.2;
+    return sc >= 0.5 ? [p, sc] : null;
+  }).filter(Boolean).sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]);
+}
+const VAT_BEFORE = 'לפני מע"מ', VAT_INCL = 'כולל מע"מ';
+function myPriceRow(p, q) {
+  const pr = num(p.price), withVat = p.vatMode === VAT_INCL ? pr : pr * (1 + VAT), noVat = p.vatMode === VAT_BEFORE ? pr : pr / (1 + VAT);
+  const vatTxt = p.vatMode === VAT_BEFORE ? ` <span class="muted">(לפני מע"מ, ${money(withVat)} כולל)</span>` : p.vatMode ? ` <span class="muted">(${esc(p.vatMode)})</span>` : ` <span class="muted">(לא כתוב אם כולל מע"מ)</span>`;
+  let hint = "";
+  if (q) hint = q > withVat ? `<div class="khint">ההצעה שהלקוח קיבל (${money(q)}) גבוהה ממה שאנחנו משיגים, גם אם היא כוללת מע"מ. אפשר לחסוך לו לפחות ${money(q - withVat)}.</div>`
+    : q > noVat ? `<div class="khint">ההצעה שהלקוח קיבל (${money(q)}) גבוהה מהמחיר שלנו אם היא לפני מע"מ. לבדוק אם היא כוללת מע"מ.</div>`
+    : `<div class="khint">המחיר שלנו לא נמוך מההצעה שהלקוח קיבל (${money(q)}). כנראה ההצעה שלו הוגנת.</div>`;
+  return `<p class="meta"><b>${esc(p.name || "")}</b>${p.model ? ` · <bdi>${esc(p.model)}</bdi>` : ""}: <span class="krange">${money(pr)}</span>${vatTxt}${p.partner ? ` · ${esc(p.partner)}` : ""}${p.date ? ` · מחיר מ-${esc(fmtDate(p.date))}` : ""}${priceOld(p) ? ' · <span class="soon">ישן, לבקש מחיר מעודכן</span>' : ""}</p>${hint}` +
+    (canEdit() ? `<p><button type="button" class="btn ghost" data-useprice="${esc(p.id)}">להכניס את המחיר הזה לעסקה</button></p>` : "");
+}
+function addMyPriceFromDeal(b) {
+  const d = db.deals.find(r => r.id === formCtx.id); if (!d) return;
+  const v = k => String(($("f_" + k) ? $("f_" + k).value : d[k]) || "").trim();
+  if (!num(v("price")) || !v("item")) { b.textContent = 'צריך למלא "מה בדיוק צריך" ו"המחיר דרך משי"'; return; }
+  const p = { id: uid(), created: Date.now(), name: v("item"), price: v("price"), market: v("quote"), partner: v("partner"), date: d.closeDate || isoDay(0), source: "עסקה שעשינו", dealId: d.id, notes: v("name") ? "מהעסקה עם " + v("name") : "" };
+  db.myprices.push(p); saveRow("myprices", p);
+  b.parentElement.innerHTML = `✓ נשמר במחירון שלנו. כדאי להוסיף שם את הדגם, ואם המחיר כולל מע"מ: <button type="button" class="linkbtn2" data-gomy="${esc(p.id)}">לפתוח אותו</button>`;
+}
+
+// ----- 📚 מחירון ורישוי: הידע של סוכני הציוד והרישוי (docs/agents-equipment.md) -----
+const kArr = k => (KNOW && Array.isArray(KNOW[k]) ? KNOW[k] : []).filter(x => x && typeof x === "object");
+const kList = v => Array.isArray(v) ? v.filter(Boolean) : v ? [v] : [];
+const hasPrice = p => num(p.low) > 0 || num(p.high) > 0;
+function kRange(p) {
+  if (!hasPrice(p)) return p.checked ? "לא נמצא מחיר פומבי" : "עוד לא נבדק";
+  const lo = num(p.low) || num(p.high), hi = num(p.high) || num(p.low);
+  return (lo === hi ? money(lo) : `${money(Math.min(lo, hi))} עד ${money(Math.max(lo, hi))}`) + (p.vat ? ` <span class="muted" style="font-weight:400">(${esc(p.vat)})</span>` : "");
+}
+const kSources = a => kList(a).map(x => typeof x === "string" ? { u: x, t: x } : x).filter(x => safeUrl(x.u))
+  .map(x => `<a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t || "מקור")}</a>`).join(" · ");
+// כמה מהמילים של הפריט נמצאו בטקסט. המילה הראשונה חובה, ו-| מפריד בין אפשרויות (docs/agents-equipment.md)
+function kScore(keys, text) {
+  const ks = kList(keys).map(k => String(k).toLowerCase().split("|").map(x => x.trim()).filter(Boolean)).filter(a => a.length);
+  if (!ks.length || !ks[0].some(w => text.includes(w))) return 0;
+  return ks.filter(a => a.some(w => text.includes(w))).length;
+}
+function priceMatches(text) {
+  const sc = kArr("prices").map(p => [p, kScore(p.keys, text)]).filter(x => x[1] > 0);
+  const best = Math.max(0, ...sc.map(x => x[1]));
+  return sc.filter(x => x[1] === best).map(x => x[0]).slice(0, 3);
+}
+const licMatches = text => kArr("licensing").filter(l => kList(l.keys).some(k => String(k).split("|").some(w => w.trim() && text.includes(w.trim().toLowerCase())))).slice(0, 2);
+function knowCard(d) { // בכרטיס של עסקה: המחיר מהמחירון שלנו, הטווח בשוק ומדריך הרישוי שמתאימים לה
+  const text = [d.item, d.name, d.kind, d.notes].filter(Boolean).join(" ").toLowerCase();
+  const eq = ["ציוד למטבח", "תכנון מטבח"].includes(d.kind || "ציוד למטבח");
+  const mine = eq ? myMatches(d.item) : [];
+  const ps = KNOW && eq ? priceMatches(String(d.item || "").toLowerCase() || text) : [];
+  const ls = KNOW ? licMatches(text).filter(l => l.checked && (l.summary || kList(l.steps).length)) : [];
+  const saved = db.myprices.some(p => p.dealId === d.id);
+  const canAdd = eq && canEdit() && canPriv() && !saved && num(d.price) && String(d.item || "").trim();
+  if (!mine.length && !ps.length && !ls.length && !canAdd && !saved) return "";
+  const q = num(d.quote);
+  const pr = ps.map(p => {
+    let hint = "";
+    if (q && hasPrice(p)) {
+      const hi = Math.max(num(p.low), num(p.high)), lo = Math.min(num(p.low) || hi, num(p.high) || hi);
+      hint = q > hi * 1.18 ? `<div class="khint">ההצעה שהייתה ללקוח (${money(q)}) גבוהה מהמחיר הכי גבוה שמצאנו בשוק, גם עם מע"מ. שווה לבדוק מול הספק.</div>`
+        : q < lo ? `<div class="khint">ההצעה שהייתה ללקוח (${money(q)}) נמוכה מהטווח שמצאנו. אולי זה דגם אחר, או הצעה טובה באמת.</div>` : "";
+    }
+    return `<p class="meta"><b>${esc(p.item || "")}</b>: <span class="krange">${kRange(p)}</span>${p.checked ? ` · נבדק ${esc(p.checked)}` : ""}${p.brands ? ` · ${esc(p.brands)}` : ""}</p>${hint}`;
+  }).join("");
+  const lc = ls.map(l => `<button type="button" class="btn ghost" data-know="${esc(l.id)}">📚 מה צריך לרישוי של ${esc(l.type || "")}</button>`).join(" ");
+  const my = mine.map(p => myPriceRow(p, q)).join("");
+  return `<div class="card"><h4>📚 מהמחירון ומדריכי הרישוי</h4>` +
+    (mine.length ? `<div class="grp" style="margin-top:4px">🔒 המחירון שלנו</div>${my}` : "") +
+    (ps.length ? `${mine.length ? `<div class="grp">💰 מחיר בשוק (מה שהסוכנים מצאו)</div>` : ""}${pr}<p class="muted" style="font-size:12px">טווח של ציוד חדש בשוק, ממקורות פומביים. מחיר אמיתי תלוי בדגם, במה שכלול ובהתקנה.</p>` : "") + lc +
+    (canAdd ? `<p class="muted" style="margin-top:8px">שומרים את המחיר של העסקה הזאת, כדי שבפעם הבאה הוא יופיע לבד: <button type="button" class="btn ghost" id="addMyPrice">📌 לשמור במחירון שלנו</button></p>`
+      : saved ? `<p class="muted" style="margin-top:8px">✓ המחיר של העסקה הזאת שמור ב<button type="button" class="linkbtn2" data-gomy="${esc(db.myprices.find(p => p.dealId === d.id).id)}">🔒 מחירון שלנו</button>.</p>` : "") + `</div>`;
+}
+const SUPPLIER_MSG = `היי, אני גלעד ממשי אס.אמ.סי. אנחנו עובדים עם מסעדות, קייטרינגים ומטבחים מוסדיים שקונים ציוד, ומפנים אותם לספקים שאנחנו סומכים עליהם. אשמח לדבר על שיתוף פעולה: אנחנו מביאים לקוח עם צורך מוגדר, ואתם משלמים עמלה רק על עסקה שנסגרה.`;
+const KOPEN = new Set(); // המדריכים שפתוחים, כדי שעדכון מהענן לא יסגור אותם
+function knowOpen(id) {
+  const el = document.getElementById("k-" + id); if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  el.scrollIntoView({ block: "start" });
+  const s = el.querySelector("summary"); if (s) s.focus();
+}
+function renderKnow() {
+  const q = $("search").value.trim().toLowerCase();
+  const hit = o => !q || JSON.stringify(o).toLowerCase().includes(q);
+  const P = kArr("prices"), L = kArr("licensing"), N = kArr("news"), S = kArr("suppliers");
+  const p = P.filter(hit), l = L.filter(hit), n = N.filter(hit), s = S.filter(hit);
+  const done = { p: P.filter(x => x.checked).length, l: L.filter(x => x.checked && (x.summary || kList(x.steps).length)).length };
+  const head = `<p class="kintro">מה שסוכני הציוד והרישוי אוספים ובודקים כל בוקר, ממקורות פומביים: מחירי ציוד בשוק, מה צריך כדי לקבל רישיון עסק, שינויים בתקנות שיוצרים לקוחות, וספקי ציוד שאפשר לצרף.${KNOW && KNOW.updated ? " עודכן " + esc(KNOW.updated) + "." : ""} ${canPriv() ? `את המחירים שהספקים שלנו נותנים שומרים ב<a href="#myprices">🔒 המחירון שלנו</a>.` : ""}</p>`;
+  if (!KNOW) { $("view").innerHTML = head + `<div class="empty">עוד אין כאן ידע. סוכני הציוד והרישוי מתחילים למלא את זה בריצת הבוקר הבאה.</div>`; return; }
+  const jump = `<nav class="kjump" aria-label="נושאים">` +
+    [["k-prices", `💰 מחירון (${done.p}/${P.length})`], ["k-lic", `📋 רישוי (${done.l}/${L.length})`], ["k-news", `📰 שינויים בתקנות (${N.length})`], ["k-sup", `🤝 ספקים לגיוס (${S.length})`]]
+      .map(([h, t]) => `<a href="#know" data-kjump="${h}">${t}</a>`).join("") + `</nav>`;
+  const none = (all, txt) => all.length ? `<div class="empty">אין כאן תוצאות לחיפוש.</div>` : `<div class="empty">${txt}</div>`;
+  // מחירון
+  const withMine = db.myprices.length > 0; // עמודה "המחיר שלנו" רק כשיש משהו במחירון שלנו
+  const ph = ["הפריט", "טווח מחירים בשוק"].concat(withMine ? ["🔒 המחיר שלנו"] : [], ["מותגים ודגמים", "נבדק", "מקורות"]);
+  const ourCell = x => { const m = myMatches(x.item, 1)[0]; return m ? `<button type="button" class="linkbtn2" data-gomy="${esc(m.id)}">${money(m.price)}</button>${m.vatMode ? ` <span class="muted">(${esc(m.vatMode)})</span>` : ""}` : ""; };
+  const prices = p.length ? `<table class="stack"><thead><tr>${ph.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` + p.map(x => { let i = 0; const td = h => `<td data-l="${ph[i++]}">${h}</td>`;
+    return `<tr id="k-${esc(x.id)}">` + td(`<b>${esc(x.item || "")}</b>${x.note ? `<div class="muted" style="font-size:13px">${esc(x.note)}</div>` : ""}`) + td(`<span class="krange">${kRange(x)}</span>`) + (withMine ? td(ourCell(x)) : "") + td(esc(x.brands || "")) + td(esc(x.checked || "")) + td(kSources(x.sources)) + `</tr>`; }).join("") + `</tbody></table>` +
+    `<p class="note">טווח של ציוד חדש, ממחירונים ומכרזים פומביים. מחיר אמיתי תלוי בדגם, בגודל, במה שכלול (הובלה, התקנה, אחריות) ובספק. במסך של עסקה הטווח מופיע לבד ליד ההצעה.</p>`
+    : none(P, "המחירון עוד ריק. סוכן הציוד בודק עד 3 פריטים בכל בוקר.");
+  // רישוי
+  const ul = (a, tag) => kList(a).length ? `<${tag || "ul"}>${kList(a).map(x => `<li>${esc(x)}</li>`).join("")}</${tag || "ul"}>` : "";
+  const part = (t, h) => h ? `<h5>${t}</h5>${h}` : "";
+  const lic = l.length ? l.map(x => {
+    const ready = x.checked && (x.summary || kList(x.steps).length);
+    if (!ready) return `<div class="card" id="k-${esc(x.id)}"><b>${esc(x.type || "")}</b> <span class="muted">· עוד לא נכתב. סוכן הרישוי כותב מדריך אחד בכל בוקר.</span></div>`;
+    return `<details class="card kd" id="k-${esc(x.id)}"${KOPEN.has(x.id) ? " open" : ""}><summary>${esc(x.type || "")} <span class="muted" style="font-weight:400;font-size:13px">· נבדק ${esc(x.checked)}</span></summary>
+      ${x.summary ? `<p class="why">${esc(x.summary)}</p>` : ""}
+      ${part("הפריט בצו רישוי עסקים", x.item ? `<p class="meta">${esc(x.item)}</p>` : "")}
+      ${part("מי נותן אישור", ul(x.who))}${part("השלבים", ul(x.steps, "ol"))}${part("מסמכים", ul(x.docs))}
+      ${part("כמה זמן", x.time ? `<p class="meta">${esc(x.time)}</p>` : "")}${part("עלות", x.cost ? `<p class="meta">${esc(x.cost)}</p>` : "")}
+      ${part("מה מעכב בדרך כלל", ul(x.pitfalls))}${part("איפה השותפה שלנו עוזרת", x.partner ? `<p class="meta">${esc(x.partner)}</p>` : "")}
+      ${kSources(x.sources) ? `<p class="src">מקורות: ${kSources(x.sources)}</p>` : ""}
+      <p class="kwarn">מהמקורות הרשמיים, לא ייעוץ משפטי. את מה שנכון לכל עסק בודקים עם השותפה.</p></details>`;
+  }).join("") : none(L, "עוד אין מדריכים.");
+  // שינויים בתקנות
+  const news = n.length ? n.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(x => {
+    const dd = daysTo(x.deadline);
+    return `<div class="card" id="k-${esc(x.id)}"><h4>${esc(x.title || "")}</h4>
+      <div class="meta">${x.date ? "פורסם " + esc(fmtDate(x.date)) : ""}${x.who ? " · חל על: " + esc(x.who) : ""}${x.deadline ? ` · <span class="${dd !== null && dd >= 0 && dd <= 60 ? "soon" : ""}">עד ${esc(fmtDate(x.deadline))}</span>` : ""}</div>
+      ${x.what ? `<div class="why">${esc(x.what)}</div>` : ""}${x.chance ? `<div class="khint">💡 ${esc(x.chance)}</div>` : ""}
+      ${safeUrl(x.link) ? `<div class="meta"><a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">למקור</a></div>` : ""}</div>`;
+  }).join("") : none(N, "עוד לא נמצאו שינויים בתקנות. סוכן הרישוי בודק כל בוקר.");
+  // ספקים לגיוס
+  const sup = (s.length ? `<div class="card">${msgBox("kSupMsg", "✉️ הודעה מוכנה לספק", SUPPLIER_MSG, "", "לא כותבים בה מי הלקוחות או מי הספק שאנחנו כבר עובדים איתו.")}</div>` + s.map(x =>
+    `<div class="card" id="k-${esc(x.id)}"><h4>${esc(x.name || "")}</h4><div class="meta">${[x.what, x.area, x.found ? "נמצא ב-" + x.found : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      ${x.why ? `<div class="why">${esc(x.why)}</div>` : ""}${safeUrl(x.site) ? `<div class="meta"><a href="${esc(safeUrl(x.site))}" target="_blank" rel="noopener">לאתר שלהם</a></div>` : ""}` +
+      (db.suppliers.some(r => supKey(r.name) === supKey(x.name)) ? `<p class="meta">✓ ברשימת <button type="button" class="linkbtn2" data-addsup="${esc(x.id)}">🏭 ספקי הציוד</button></p>`
+        : canEdit() && canPriv() ? `<p><button type="button" class="btn ghost" data-addsup="${esc(x.id)}">➕ להוסיף לספקי הציוד</button></p>` : "") + `</div>`).join("")
+    : none(S, "עוד אין ספקים ברשימה. סוכן הציוד מוסיף עד 2 בכל בוקר."));
+  $("view").innerHTML = head + jump +
+    `<h3 class="ksec" id="k-prices">💰 מחירון ציוד</h3>${prices}` +
+    `<h3 class="ksec" id="k-lic">📋 רישוי ואישורים לפי סוג עסק</h3>${lic}` +
+    `<h3 class="ksec" id="k-news">📰 שינויים בתקנות</h3>${news}` +
+    `<h3 class="ksec" id="k-sup">🤝 ספקי ציוד לגיוס</h3>${sup}`;
+}
+
+// ----- מסכי הרשימות -----
+function keyFacts(o) { // הנתונים שקובעים אם שווה להגיש: איכות, מפגש מציעים, שאלות, ערבות, תנאי סף, ומה התעדכן
+  const x = [];
+  if (o.qweight) x.push(`⚖️ ${esc(o.qweight)}`); else if (o.quality === "כן") x.push("⚖️ יש משקל לאיכות");
+  if (o.tour) { const d = daysTo(o.tour); x.push(`<span class="${d !== null && d >= 0 && d <= 7 ? "soon" : ""}">🚩 מפגש מציעים${/חובה|^כן$/.test(o.tourMust || "") ? " (חובה)" : ""}: ${fmtDate(o.tour)}${d !== null && d < 0 ? " (עבר)" : ""}</span>`); }
+  if (o.questions) { const d = daysTo(o.questions); x.push(`❓ שאלות הבהרה עד ${fmtDate(o.questions)}${d !== null && d < 0 ? " (עבר)" : ""}`); }
+  if (o.bond) x.push(`💰 ${esc(o.bond)}`);
+  const req = Array.isArray(o.req) ? o.req.filter(Boolean).join(" · ") : o.req;
+  return (x.length ? `<div class="facts">${x.map(v => `<span>${v}</span>`).join("")}</div>` : "") +
+    (req ? `<div class="req"><b>תנאי סף:</b> ${esc(req)}</div>` : "") +
+    (o.news ? `<div class="news">🔄 ${esc(o.news)}</div>` : "");
+}
+const SKIP_R = ["רחוק מדי","קטן מדי","גדול מדי עלינו","לא בתחום שלנו","תנאי סף שלא נעמוד בהם","אין מספיק זמן","כבר ידוע לנו","בלי סיבה"];
+let skipAsk = null; // הממצא שמחכה לסיבה של "לא רלוונטי"
+function skipHtml(f) {
+  return `<div class="skipq" role="group" aria-label="למה לא רלוונטי?"><span>למה לא רלוונטי? <span class="muted">(הסוכנים לומדים מזה)</span></span>${SKIP_R.map(r => `<button type="button" class="chip" data-skipr="${esc(r)}" data-id="${esc(f.id)}">${esc(r)}</button>`).join("")}<button type="button" class="linkbtn" data-skipcancel="1">ביטול</button></div>`;
+}
+function renderFound() {
+  const q = $("search").value.trim();
+  const items = filterFound(FOUND.filter(f => matchQ(f, q)));
+  const head = `<p class="muted">מכרזים ולקוחות שהסוכנים מצאו לבד${FOUND_UPDATED ? " · עודכן " + esc(FOUND_UPDATED) : ""}${dlNote()}. מכרז עובר ל"מכרזים", לקוח עובר ל"לקוחות פוטנציאליים", וציוד ורישוי עוברים ל"ציוד ושירותים".</p>`;
+  if (!items.length) { $("view").innerHTML = head + `<div class="empty">${FOUND.length ? "אין ממצאים שמתאימים לחיפוש או לסינון." : "אין כרגע ממצאים. הסוכנים מעדכנים כאן פעמיים ביום."}</div>`; return; }
+  $("view").innerHTML = head + `<p class="count">מוצגים ${items.length} מתוך ${FOUND.length}</p>` + items.map(f => {
+    const d = daysTo(f.deadline);
+    const dl = f.deadline ? `<span class="${d !== null && d >= 0 && d <= 7 ? "soon" : ""}">מועד אחרון: ${fmtDate(f.deadline)}${d !== null ? (d < 0 ? " (עבר)" : ` (עוד ${d} ימים)`) : ""}</span>` : "מועד אחרון: לבדוק";
+    const link = safeUrl(f.link);
+    return `<div class="card">
+      <h4>${f.score ? `<span class="badge">התאמה ${esc(f.score)}/10</span>` : ""}${esc(f.name)}</h4>
+      <div class="meta">${esc(f.body || "")} · ${esc(f.type || "")} · ${dl}${f.area ? " · " + esc(f.area) : ""}</div>
+      ${f.why ? `<div class="why">${esc(f.why)}</div>` : ""}
+      ${keyFacts(f)}
+      ${isEqFound(f) ? "" : matchPills(f)}
+      ${docsHtml(f)}
+      <div class="meta">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">פתח את המקור</a>` : ""}${f.found ? (link ? " · " : "") + "נמצא ב-" + esc(f.found) : ""}</div>
+      ${handled(f.id) ? `<span class="pill">טופל${db.skips && db.skips[f.id] ? ": לא רלוונטי (" + esc(db.skips[f.id].r || "") + ")" : ""}</span>` : skipAsk === f.id ? skipHtml(f) : `<button type="button" class="btn" data-take="${esc(f.id)}">${isEqFound(f) ? "הוסף לציוד ושירותים" : isLeadFound(f) ? "הוסף ללקוחות הפוטנציאליים" : "הוסף למכרזים שלי"}</button> <button type="button" class="btn ghost" data-skip="${esc(f.id)}">לא רלוונטי</button>`}
+    </div>`;
+  }).join("");
+}
+function periodOf(d) { // תקופת דיווח דו-חודשית: ינו-פבר, מרץ-אפר וכו'
+  const [y, m] = d.split("-").map(Number); const start = m % 2 ? m : m - 1;
+  return { key: `${y}-${String(start).padStart(2,"0")}`, label: `${String(start).padStart(2,"0")}-${String(start+1).padStart(2,"0")}/${y}`,
+           due: `15/${String(start+2 > 12 ? start+2-12 : start+2).padStart(2,"0")}/${start+2 > 12 ? y+1 : y}` };
+}
+function renderTaxes() {
+  const per = {};
+  const add = (d, f, v) => { if (!d) return; const p = periodOf(d); per[p.key] = per[p.key] || { ...p, net:0, out:0, in:0, exp:0 }; per[p.key][f] += v; };
+  db.invoices.forEach(i => { add(i.date, "net", num(i.net)); add(i.date, "out", num(i.net) * VAT); });
+  db.expenses.forEach(e => { add(e.date, "in", vatIn(e)); add(e.date, "exp", num(e.gross) - vatIn(e)); });
+  const rows = Object.values(per).sort((a,b) => b.key.localeCompare(a.key));
+  const taxPct = num(db.settings.taxPct);
+  const H = ["תקופה","הכנסות לפני מע\"מ","מע\"מ שגבית","מע\"מ על הוצאות (קיזוז)","מע\"מ לתשלום","מועד משוער","רווח לפני מס"].concat(taxPct ? [`הפרשה למס (${taxPct}%)`] : []);
+  const table = rows.length ? `<table class="stack"><thead><tr>${H.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => { const pay = r.out - r.in; const profit = r.net - r.exp;
+      const c = [r.label, money(r.net), money(r.out), money(r.in), `<b>${money(pay)}</b>${pay < 0 ? " (החזר)" : ""}`, r.due, money(profit)].concat(taxPct ? [money(Math.max(0, profit) * taxPct / 100)] : []);
+      return `<tr>${c.map((v, i) => `<td data-l="${esc(H[i])}">${v}</td>`).join("")}</tr>`; }).join("") + `</tbody></table>`
+    : `<div class="empty">עוד אין חשבוניות או הוצאות. ברגע שתוסיף חשבונית במסך "חשבוניות", יופיע כאן כמה מע"מ צריך לשלם ומתי.</div>`;
+  const active = db.clients.filter(c => c.status === "פעיל"); const m = active.reduce((s,c) => s + monthly(c), 0);
+  $("view").innerHTML = `
+    <div class="card"><h4>צפי לחודש הבא, לפי הלקוחות הפעילים</h4>
+      <div class="meta">עמלות נטו: <b>${money(m)}</b> · מע"מ שתגבה ותעביר למדינה: <b>${money(m*VAT)}</b> · חשבוניות כולל מע"מ: <b>${money(m*(1+VAT))}</b></div></div>
+    ${table}
+    <div class="card" style="margin-top:12px"><h4>הפרשה למס הכנסה / חברות</h4>
+      <div class="meta">משי מוגדרת כחברת ארנק, אז שיעור המס תלוי במצב האישי שלך. תשאל את רואה החשבון כמה אחוז להפריש, ותכניס אותו כאן:
+      <input id="taxPct" type="number" step="any" value="${taxPct || ""}" placeholder="למשל 25" style="width:90px;padding:4px;font-size:16px" aria-label="אחוז הפרשה למס"${canEdit() ? "" : " disabled"}> %</div></div>
+    <p class="note">המע"מ מחושב לפי 18%. "מע"מ לתשלום" = מה שגבית בחשבוניות פחות המע"מ על הוצאות עם חשבונית מס. תקופות הדיווח מחושבות כדו-חודשיות, והמועד הוא בדרך כלל ה-15 בחודש שאחרי התקופה. לוודא את התדירות ואת המועדים מול רואה החשבון. זה כלי עזר, לא תחליף לרואה חשבון.</p>`;
+  $("taxPct").onchange = e => { db.settings.taxPct = num(e.target.value); saveMeta(); renderTaxes(); };
+}
+function renderView() {
+  if (!loaded) { $("view").innerHTML = `<div class="empty">${loadErr ? esc(loadErr) : "טוען את הנתונים מהענן..."}</div>`; return; }
+  if (tab === "today") return renderToday();
+  if (tab === "brief") return renderBrief();
+  if (tab === "advisors") return renderAdvisors();
+  if (tab === "found") return renderFound();
+  if (tab === "taxes") return renderTaxes();
+  if (tab === "followups") return renderFollowups();
+  if (tab === "know") return renderKnow();
+  const s = SCHEMA[tab];
+  const q = $("search").value.trim();
+  const total = db[tab].length;
+  let rows = db[tab].filter(r => matchQ(r, q));
+  if (tab === "tenders") rows = filterTenders(rows);
+  if (tab === "leads") rows = filterLeads(rows);
+  if (tab === "deals") rows = filterDeals(rows);
+  if (tab === "tasks") rows.sort((a,b) => (a.status === "בוצע") - (b.status === "בוצע") || byDue(a,b));
+  if (tab === "myprices") rows.sort((a,b) => String(a.cat || "").localeCompare(String(b.cat || ""), "he") || String(a.name || "").localeCompare(String(b.name || ""), "he"));
+  const top = tab === "myprices" ? mypricesTopHtml() : tab === "suppliers" ? suppliersTopHtml() : !total ? "" : tab === "leads" ? funnelHtml() : tab === "deals" ? dealsTopHtml() : "";
+  if (!rows.length) {
+    $("view").innerHTML = top + (total ? `<div class="empty">אין תוצאות שמתאימות לחיפוש או לסינון.</div>` : `<div class="empty">${tab === "suppliers" ? 'עוד אין ספקים. מתחילים מהספק של עסקת התנור: לוחצים "+ ספק חדש", ומכניסים מה הוא מוכר, באיזה אזור, וכמה עמלה סיכמתם. את הספקים שסוכן הציוד מצא אפשר להוסיף בלחיצה מ"📚 מחירון ורישוי", בחלק "ספקי ציוד לגיוס".' : tab === "myprices" ? 'עוד אין פריטים. לוחצים "+ פריט חדש" ומכניסים מחיר שקיבלתם מהספק. אפשר להתחיל מעסקת התנור: הלקוח קיבל הצעה של 95,000 ₪, ודרכנו זה עלה 82,000 ₪. כדאי לכתוב גם את הדגם, ואם המחיר כולל מע"מ. ובכל עסקה שיש בה מחיר, יש בכרטיס שלה כפתור ששומר את המחיר כאן.' : tab === "deals" ? 'עוד אין עסקאות. כשמישהו פונה על ציוד, רישוי או תוכנית עסקית, לוחצים "+ עסקה חדשה", ממלאים מה צריך ומה הציעו לו, ושולחים לספק את ההודעה המוכנה.' : `אין עדיין ${s.title}. לחץ "+ ${s.one} חדש"${tab === "leads" ? ', או הוסף לקוח מהמסך "הסוכנים מצאו"' : ""}.`}</div>`);
+    return;
+  }
+  const head = s.cols.map(k => `<th>${colLabel(s, k)}</th>`).join("");
+  const body = rows.map(r => `<tr data-id="${esc(r.id)}" tabindex="0">${s.cols.map(k => `<td data-l="${esc(colLabel(s, k))}">${cell(r, k)}</td>`).join("")}</tr>`).join("");
+  $("view").innerHTML = top + (rows.length < total ? `<p class="count">מוצגים ${rows.length} מתוך ${total}</p>` : "") +
+    `<table class="stack"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function render() {
+  if (!okView(tab) && (!WEB || me)) tab = "today"; // לפני הכניסה עוד לא יודעים מי זה, אז שומרים את המסך שביקשו
+  if (tab === "advisors" && loaded) markAdvSeen();
+  renderMenu();
+  $("pageTitle").textContent = TITLES[tab] || (SCHEMA[tab] ? SCHEMA[tab].title : "");
+  const list = !!SCHEMA[tab];
+  $("addBtn").hidden = !list || !loaded || !canEdit();
+  if (list) $("addBtn").textContent = "+ " + SCHEMA[tab].one + (tab === "deals" ? " חדשה" : " חדש");
+  $("toolbar").hidden = !(list || tab === "found" || tab === "followups" || tab === "know");
+  renderFilters();
+  renderView();
+  $("note").textContent = LOCAL ? "הנתונים נשמרים בדפדפן במחשב הזה בלבד. מומלץ לעשות \"גיבוי לקובץ\" (בתפריט) פעם בשבוע."
+    : WEB ? (me && me.role === "viewer" ? "יש לך הרשאת צפייה בלבד. " : "") + "הנתונים נשמרים במסד הנתונים של משי ומסתנכרנים בין כל המכשירים. רק מי שגלעד פתח לו משתמש יכול להיכנס."
+    : "הנתונים נשמרים בענן ומסתנכרנים בין כל המכשירים ובין כל מי שיש לו גישה. רק מי שהוזמן בשמו כעורך יכול לראות ולשנות.";
+}
+
+// ----- טופס עריכה -----
+let formCtx = null; // איזה טופס פתוח: { t: המסך, id }
+function openForm(id) {
+  const s = SCHEMA[tab]; if (!s) return;
+  const row = id ? db[tab].find(r => r.id === id) : { ...(PREFILL && PREFILL.t === tab ? PREFILL.data : {}) };
+  PREFILL = null;
+  if (!row) return;
+  formCtx = { t: tab, id: id || "" };
+  rmArmed = null;
+  const html = s.fields.map(f => {
+    const v = esc(row[f.k]);
+    let input;
+    if (f.t === "select") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${f.o.map(o => `<option ${row[f.k] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+    else if (f.t === "caterer") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${db.caterers.map(c => `<option ${row[f.k] === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`;
+    else if (f.t === "textarea") input = `<textarea name="${f.k}" id="f_${f.k}">${v}</textarea>`;
+    else input = `<input name="${f.k}" id="f_${f.k}" type="${f.t}" value="${v}" ${f.t === "number" ? 'step="any"' : ""}${f.dl ? ` list="dl_${f.k}" autocomplete="off"` : ""}>` +
+      (f.dl ? `<datalist id="dl_${f.k}">${db.suppliers.map(x => `<option value="${esc(x.name)}"></option>`).join("")}</datalist>` : "");
+    return `<div class="field"><label for="f_${f.k}">${f.l}</label>${input}</div>`;
+  }).join("");
+  let extra = "";
+  if (tab === "caterers" && id) {
+    const list = clientsOf(row.name);
+    extra = catOppsHtml(row) + logCard(row) + `<div class="card"><h4>הלקוחות שמשי הביאה ל${esc(row.name)}</h4>` + (list.length
+      ? `<table><thead><tr><th>לקוח</th><th>מנות בחודש</th><th>עמלה נטו</th><th>סטטוס</th></tr></thead><tbody>` +
+        list.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.meals || "")}</td><td>${money(monthly(c))}</td><td>${esc(c.status || "")}</td></tr>`).join("") +
+        `</tbody></table><p class="muted">סה"כ עמלה נטו בחודש מהקייטרינג הזה: <b>${money(catMonthly(row.name))}</b> · בחשבונית, כולל מע"מ: <b>${money(catMonthly(row.name) * (1 + VAT))}</b></p>`
+      : `<p class="muted">עוד אין לקוחות. מוסיפים לקוח במסך "לקוחות ועמלות", ובוחרים שם את הקייטרינג הזה.</p>`) + `</div>`;
+  }
+  if (tab === "suppliers" && id) extra = supOppsHtml(row) + logCard(row) + supDealsHtml(row) + supPricesHtml(row);
+  if (tab === "tenders" && id) extra = `<div class="card"><h4>🎯 הקייטרינגים שהכי מתאימים</h4>${matchPills(row)}</div>` +
+    (row.type === "לקוח פרטי" ? `<div class="card"><h4>👥 זה לקוח, לא מכרז?</h4><p class="muted">אפשר להעביר אותו ל"לקוחות פוטנציאליים", ושם יש הודעה מוכנה ויומן פניות.</p><button type="button" class="btn ghost" id="toLeadBtn">↪ העבר ללקוחות פוטנציאליים</button></div>` : "");
+  if (tab === "leads" && id) extra = `<div class="card"><h4>🎯 קייטרינגים שמתאימים</h4>${matchPills({ ...row, _lead: true })}</div>` +
+    (row.status === "נסגר ✓" ? `<div class="card"><h4>🎉 נסגר!</h4><p class="muted">עכשיו פותחים אותו ב"לקוחות ועמלות", כדי לחשב את העמלה ולהוציא חשבונית.</p><button type="button" class="btn" id="toClientBtn">צור לקוח בעמלות</button></div>` : "");
+  if (tab === "leads" && id && (row.kind || kindOf(row)) === "עסק הסעדה שנפתח") extra += `<div class="card"><h4>🔧 צריכים גם ציוד, רישוי או תוכנית עסקית?</h4><p class="muted">פותחים עסקה ב"ציוד ושירותים", ושם יש הודעה מוכנה לספק וחישוב של העמלה.</p><button type="button" class="btn ghost" id="toDealBtn">פתח עסקה בציוד ושירותים</button></div>`;
+  if (tab === "clients" && id) extra = `<p class="muted">עמלה נטו בחודש: <b>${money(monthly(row))}</b> · בחשבונית, כולל מע"מ: <b>${money(monthly(row) * (1 + VAT))}</b></p>`;
+  $("dlgForm").innerHTML = `
+    <h3>${id ? "עריכת " : "הוספת "}${s.one}</h3>${tab === "tenders" && id ? docsCard(row) : ""}${tab === "leads" && id ? leadMsgHtml(row) + logCard(row) : ""}${tab === "deals" && id ? dealCards(row) : ""}${html}${extra}
+    <div class="actions">
+      <span>${id ? `<button type="button" class="btn danger" id="delBtn">מחיקה</button>` : ""}</span>
+      <span><button type="button" class="btn ghost" id="cancelBtn">ביטול</button> <button type="submit" class="btn">שמירה</button></span>
+    </div>`;
+  const dlg = $("dlg");
+  if (!dlg.open) dlg.showModal();
+  if (!canEdit()) $("dlgForm").querySelectorAll("input, select, textarea").forEach(el => { if (el.tagName === "SELECT") el.disabled = true; else el.readOnly = true; });
+  bindCatOpps();
+  if ($("sentBtn")) $("sentBtn").onclick = () => addLog(formCtx.t, formCtx.id, $("waMsg") ? "וואטסאפ" : "אחר", "נשלחה ההודעה המוכנה", 3);
+  $("cancelBtn").onclick = () => dlg.close();
+  if (id) $("delBtn").onclick = () => {
+    const b = $("delBtn");
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "בטוח? לחץ שוב למחיקה"; return; }
+    const t = formCtx.t;
+    db[t] = db[t].filter(r => r.id !== id); deleteRow(t, id); dlg.close(); render();
+  };
+  $("dlgForm").onsubmit = e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    if (!data.name) { const n = e.target.querySelector("[name=name]"); n.focus(); n.placeholder = "צריך למלא שם"; return; }
+    const t = formCtx.t;
+    const cur = id ? db[t].find(r => r.id === id) : null; // השורה העדכנית, אם היא השתנתה בענן בזמן העריכה
+    let saved;
+    if (cur) { Object.assign(cur, data); saved = cur; } else { data.id = id || uid(); data.created = Date.now(); db[t].push(data); saved = data; }
+    if (t === "deals") { // עסקה חדשה מתחילה כ"פנייה חדשה", ותאריך הסגירה נרשם לבד
+      if (!saved.status) saved.status = "פנייה חדשה";
+      if (DEAL_WON.includes(saved.status) && !saved.closeDate) saved.closeDate = isoDay(0);
+    }
+    saveRow(t, saved); dlg.close(); render();
+  };
+  hotSnap();
+}
+$("dlg").addEventListener("close", () => { if ($("dlg").open) return; formCtx = null; rmArmed = null; hotSnap(); }); // נפתח שוב בינתיים (מעבר מחלון לחלון): לא מוחקים את הטופס החדש
+$("dlgForm").addEventListener("input", () => hotSnap());
+$("dlgForm").addEventListener("keydown", e => { // Enter בשדה של היומן רושם פנייה, ולא שומר וסוגר את הטופס
+  if (e.key === "Enter" && e.target.id === "logText") { e.preventDefault(); $("logAdd").click(); }
+});
+$("dlgForm").addEventListener("click", e => {
+  if (e.target.closest("#attachBtn")) { $("attachFile").click(); return; }
+  const gm = e.target.closest("[data-gomy]");
+  if (gm) { $("dlg").close(); go("myprices:" + gm.dataset.gomy); return; }
+  const gd = e.target.closest("[data-godeal]");
+  if (gd) { $("dlg").close(); FIL.deals.show = "all"; go("deals:" + gd.dataset.godeal); return; }
+  const np = e.target.closest("[data-newprice]");
+  if (np) { $("dlg").close(); PREFILL = { t: "myprices", data: { partner: np.dataset.newprice, date: isoDay(0), source: "מחירון של הספק" } }; go("myprices"); openForm(); return; }
+  if (e.target.closest("#addMyPrice")) { addMyPriceFromDeal(e.target.closest("#addMyPrice")); return; }
+  const up = e.target.closest("[data-useprice]");
+  if (up) {
+    const p = db.myprices.find(r => r.id === up.dataset.useprice);
+    if (p && $("f_price")) { $("f_price").value = p.price; if ($("f_partner") && !$("f_partner").value && p.partner) $("f_partner").value = p.partner; up.textContent = '✓ הוכנס ל"המחיר דרך משי". לא לשכוח לשמור'; }
+    return;
+  }
+  const kn = e.target.closest("[data-know]");
+  if (kn) { $("dlg").close(); go("know:" + kn.dataset.know); return; }
+  if (e.target.closest("#logAdd")) {
+    const text = $("logText").value.trim();
+    if (!text) { $("logText").focus(); $("logText").placeholder = "כתוב במילה או שתיים מה היה"; return; }
+    addLog(formCtx.t, formCtx.id, $("logCh").value, text, $("logNext").value); return;
+  }
+  if (e.target.closest("#toLeadBtn")) { tenderToLead(e.target.closest("#toLeadBtn")); return; }
+  if (e.target.closest("#toClientBtn")) { leadToClient(); return; }
+  if (e.target.closest("#toDealBtn")) { leadToDeal(); return; }
+  if (e.target.closest("#toInvoiceBtn")) { dealToInvoice(); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { copyText($(cp.dataset.copy), cp); return; }
+  const rm = e.target.closest("[data-rmfile]");
+  if (rm) {
+    const i = +rm.dataset.rmfile;
+    if (rmArmed !== i) { rmArmed = i; rm.textContent = "בטוח? לחץ שוב"; return; }
+    rmArmed = null; removeFile(i);
+  }
+});
+
+// ----- מעברים בין המסכים -----
+function tenderToLead(b) {
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "בטוח? לחץ שוב להעברה"; return; }
+  const row = db.tenders.find(r => r.id === formCtx.id); if (!row) return;
+  const st = { "זכינו": "נסגר ✓", "הפסדנו": "לא רלוונטי", "ויתרנו": "לא רלוונטי", "חדש": "חדש", "בבדיקה": "חדש" }[row.status] || "בשיחה";
+  const nl = { id: uid(), created: row.created || added(row) || Date.now(), name: row.name, kind: kindOf(row), area: row.area || "", status: st, caterer: row.caterer || "", meals: row.meals || "", link: row.link || "", notes: [row.body, row.notes].filter(Boolean).join("\n"), foundId: row.foundId || "", log: [] };
+  db.leads.push(nl); saveRow("leads", nl);
+  db.tenders = db.tenders.filter(r => r.id !== row.id); deleteRow("tenders", row.id);
+  $("dlg").close(); go("leads:" + nl.id);
+}
+function leadToClient() {
+  const l = db.leads.find(r => r.id === formCtx.id); if (!l) return;
+  const c = { id: uid(), created: Date.now(), name: l.name, source: "עסקה חדשה", caterer: l.caterer || "", start: isoDay(0), status: "בהקמה", notes: l.meals ? `מנות ביום (הערכה): ${l.meals}` : "" };
+  db.clients.push(c); saveRow("clients", c);
+  $("dlg").close(); go("clients:" + c.id);
+}
+
+// ----- התוכנה במחשב (desktop) -----
+function drawIcon() {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0d1b3e"; g.beginPath();
+  if (g.roundRect) g.roundRect(8, 8, 240, 240, 52); else g.rect(8, 8, 240, 240);
+  g.fill();
+  g.fillStyle = "#1f5eff"; g.fillRect(56, 196, 144, 14);
+  g.fillStyle = "#fff"; g.font = "bold 150px 'Segoe UI', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("מ", 128, 118);
+  return c.toDataURL("image/png");
+}
+function showInstall(state) {
+  if (state === "opened" || state === "cancelled") return; // הכפתור נשאר כמו שהוא
+  const b = $("installBtn");
+  const canOpen = state === "installed" && desktop && desktop.install && desktop.install.open;
+  if (state !== "available" && !canOpen) { b.hidden = true; return; }
+  b.hidden = false;
+  b.textContent = canOpen ? "💻 פתח את התוכנה" : "💻 התקן כתוכנה במחשב";
+  b.onclick = () => (canOpen ? desktop.install.open() : desktop.install.request()).then(showInstall, () => {});
+}
+let notifyState = "unavailable";
+async function initDesktop() {
+  try { desktop = await window.claude?.use?.("desktop"); } catch (e) { desktop = null; }
+  if (!desktop) return;
+  if (desktop.app && desktop.window) { // בתוך התוכנה המותקנת
+    desktop.app.dock.setIcon(drawIcon()).catch(() => {});
+    try { notifyState = await desktop.permissions.state("notifications"); } catch (e) { notifyState = "unavailable"; }
+    if (loaded) afterLoad();
+    if (tab === "today") renderView();
+    return;
+  }
+  try { showInstall(await desktop.install.state()); } catch (e) {}
+}
+function notifyHtml() {
+  if (!desktop || !desktop.notification) return "";
+  if (notifyState === "prompt") return `<p class="note"><button type="button" class="btn ghost" id="notifyBtn">🔔 להפעיל התראות במחשב</button> על ממצאים חדשים ומועדי הגשה קרובים.</p>`;
+  if (notifyState === "denied") return `<p class="note">ההתראות במחשב כבויות. <button type="button" class="btn ghost" id="notifyBtn">להגדרות ההתראות</button></p>`;
+  return "";
+}
+function bindNotify() {
+  const b = $("notifyBtn"); if (!b) return;
+  b.onclick = async () => {
+    try {
+      if (notifyState === "denied") await desktop.permissions.manage();
+      else await desktop.permissions.request(["notifications"]);
+      notifyState = await desktop.permissions.state("notifications");
+    } catch (e) {}
+    if (notifyState === "granted") afterLoad();
+    renderView();
+  };
+}
+let notified = false;
+async function afterLoad() { // התראה אחת כשהתוכנה נפתחת: ממצאים חדשים ומועדים קרובים
+  if (desktop && desktop.app && desktop.app.dock) desktop.app.dock.setBadge(String(freshFound().length || "")).catch(() => {});
+  if (notified || notifyState !== "granted" || !desktop || !desktop.notification) return;
+  notified = true;
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem("meshi-notified") || "[]"); } catch (e) {}
+  const fresh = freshFound().filter(f => !seen.includes(f.id));
+  const soon = openTenders().filter(t => t.status !== "הוגש" && inDays(t.deadline, 0, 2));
+  const parts = [];
+  if (fresh.length) parts.push(`${fresh.length} ממצאים חדשים מהסוכנים`);
+  if (soon.length) parts.push(`${soon.length} מכרזים נסגרים עד מחרתיים`);
+  const fu = dueFollow().length;
+  if (fu) parts.push(`${fu} פניות לחזור אליהן היום`);
+  if (newAdv()) parts.push("דוח חדש מהיועצים");
+  if (!parts.length) return;
+  try {
+    await desktop.notification.show({ body: "מערכת משי: " + parts.join(" · ") });
+    localStorage.setItem("meshi-notified", JSON.stringify([...seen, ...fresh.map(f => f.id)].slice(-500)));
+  } catch (e) {}
+}
+
+// ----- שמירת מצב כשהדף מתעדכן לגרסה חדשה (אונליין) -----
+let restore = null;
+function hotSnap() {
+  try {
+    window.claude?.hot?.snapshot?.(() => {
+      const st = { tab };
+      if ($("dlg").open && formCtx) st.form = { t: formCtx.t, id: formCtx.id, v: Object.fromEntries(new FormData($("dlgForm"))) };
+      return st;
+    });
+  } catch (e) {}
+}
+function tryRestore() {
+  if (!restore || !loaded) return;
+  const r = restore; restore = null;
+  if (r.form && SCHEMA[r.form.t] && (!r.form.id || db[r.form.t].some(x => x.id === r.form.id))) {
+    tab = r.form.t; if (location.hash.slice(1) !== tab) location.hash = tab;
+    render(); openForm(r.form.id || null);
+    for (const [k, v] of Object.entries(r.form.v || {})) { const el = document.querySelector(`#dlgForm [name="${CSS.escape(k)}"]`); if (el) el.value = v; }
+  }
+}
+function boot(d) {
+  if (d && (d.tab || d.form)) {
+    restore = d;
+    if (d.tab && okView(d.tab) && !location.hash) { tab = d.tab; render(); }
+    tryRestore();
+  }
+}
+
+// ----- אירועים -----
+function fromHash() { const h = location.hash.slice(1); tab = VIEWS.includes(h) ? h : "today"; } // מסך פרטי נבדק ב-render, אחרי הכניסה
+addEventListener("hashchange", () => { const before = tab; fromHash(); closeMenu(); if (before !== tab) { $("search").value = ""; window.scrollTo(0, 0); } render(); hotSnap(); });
+$("menuBtn").onclick = () => document.body.classList.contains("menu-open") ? closeMenu() : openMenu();
+$("scrim").onclick = closeMenu;
+addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+$("menu").addEventListener("click", e => {
+  if (e.target.closest("a")) { closeMenu(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "exportBtn") {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "meshi-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+  }
+  if (b.id === "importBtn") $("importFile").click();
+  if (b.id === "pwdBtn") { closeMenu(); openPwd(false); }
+  if (b.id === "logoutBtn") logout();
+});
+$("importFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d.tenders || !d.caterers || !d.clients || !d.tasks) throw 0;
+    if (confirm("לשחזר מהגיבוי? זה יחליף את הנתונים הנוכחיים.")) { db = d; for (const t of COLS) if (!Array.isArray(db[t])) db[t] = []; if (!Array.isArray(db.handled)) db.handled = []; if (!db.settings) db.settings = { taxPct: 0 }; saveLocal(); render(); }
+  } catch { alert("הקובץ לא נראה כמו גיבוי של מערכת משי."); }
+};
+$("view").addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) { go(g.dataset.go); return; }
+  const take = e.target.dataset.take, skip = e.target.dataset.skip;
+  if (take) {
+    const f = FOUND.find(x => x.id === take); if (!f) return;
+    if (isEqFound(f)) {
+      const nd = { id: uid(), created: Date.now(), name: f.name, kind: DEAL_KINDS.includes(f.kind) ? f.kind : isLicFound(f) ? "רישוי ואישורים" : "ציוד למטבח", item: f.item || "", area: f.area || "", contact: f.contact || "", phone: f.phone || "", email: f.email || "", due: f.deadline || "", status: "פנייה חדשה", source: "הסוכנים", link: f.link || "", notes: [f.body, f.type, f.why, f.pitch].filter(Boolean).join("\n"), foundId: f.id, log: [] };
+      db.deals.push(nd); saveRow("deals", nd);
+      markHandled(take); render(); return;
+    }
+    if (isLeadFound(f)) {
+      const nl = { id: uid(), created: Date.now(), name: f.name, kind: kindOf(f), area: f.area || "", contact: f.contact || "", phone: f.phone || "", email: f.email || "", meals: f.meals || "", status: "חדש", link: f.link || "", notes: [f.body, f.why, f.pitch].filter(Boolean).join("\n"), foundId: f.id, log: [] };
+      db.leads.push(nl); saveRow("leads", nl);
+      markHandled(take); render(); return;
+    }
+    const nt = { id: uid(), created: Date.now(), name: f.name, body: f.body || "", type: f.type || "", deadline: f.deadline || "", meals: f.meals || "", value: f.value || "", quality: f.quality || (/[1-9]\d*\s*%/.test(f.qweight || "") ? "כן" : "לא ידוע"), qweight: f.qweight || "", tour: f.tour || "", tourMust: f.tourMust === "כן" ? "כן, חובה" : f.tourMust === "לא" ? "לא חובה" : (f.tourMust || ""), questions: f.questions || "", bond: f.bond || "", req: Array.isArray(f.req) ? f.req.join("\n") : (f.req || ""), status: "חדש", link: f.link || "", notes: "נמצא ע\"י הסוכנים. " + (f.why || ""), foundId: f.id, docs: f.docs || [], summary: f.summary || "", docFee: f.docFee || "", problems: f.problems || "" };
+    db.tenders.push(nt); saveRow("tenders", nt);
+    markHandled(take); render(); return;
+  }
+  if (skip) { skipAsk = skip; render(); const c = document.querySelector(`.skipq [data-id="${CSS.escape(skip)}"]`); if (c) c.focus(); return; }
+  const sr = e.target.closest("[data-skipr]");
+  if (sr) { db.skips = { ...(db.skips || {}), [sr.dataset.id]: { r: sr.dataset.skipr, d: isoDay(0) } }; skipAsk = null; markHandled(sr.dataset.id); render(); return; }
+  if (e.target.closest("[data-skipcancel]")) { skipAsk = null; render(); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { copyText($(cp.dataset.copy), cp); return; }
+  const gm = e.target.closest("[data-gomy]");
+  if (gm) { go("myprices:" + gm.dataset.gomy); return; }
+  const as = e.target.closest("[data-addsup]");
+  if (as) { addSupplierFromKnow(as.dataset.addsup); return; }
+  const kj = e.target.closest("[data-kjump]");
+  if (kj) { e.preventDefault(); const t = $(kj.dataset.kjump); if (t) { t.scrollIntoView({ block: "start" }); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } return; }
+  if (e.target.closest("a, button, input, select, textarea, details")) return;
+  const tr = e.target.closest("tr[data-id]"); if (tr) openForm(tr.dataset.id);
+});
+$("view").addEventListener("toggle", e => { const d = e.target; if (d.classList && d.classList.contains("kd")) { const id = d.id.slice(2); if (d.open) KOPEN.add(id); else KOPEN.delete(id); } }, true);
+$("view").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const t = e.target.closest("[data-go], tr[data-id]"); if (!t || t !== e.target) return;
+  if (t.dataset.go) go(t.dataset.go); else openForm(t.dataset.id);
+});
+$("addBtn").onclick = () => openForm(null);
+$("search").oninput = renderView;
+
+// ----- התחלה -----
+fromHash();
+render();
+if (LOCAL) startLocal();
+else if (WEB) startWeb();
+else {
+  const h = window.claude?.hot;
+  try { h?.ready ? h.ready(boot) : boot(h?.data ?? {}); } catch (e) {}
+  connect();
+  initDesktop();
+}
+}
+</script>
+</body>
+</html>
