@@ -55,7 +55,7 @@
   input[type=search] { padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-width:220px; font:inherit; font-size:16px; min-height:38px; }
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
   th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
-  th { background:#eef1f7; font-weight:600; white-space:nowrap; }
+  th { background:#eef1f7; font-weight:600; }
   tbody tr:hover td { background:#fafbff; cursor:pointer; }
   .pill { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; background:#eef1f7; }
   .pill.ok { background:#e3f5ea; color:#146c3a; }
@@ -217,6 +217,11 @@
   .cats button[aria-pressed="true"] .n { background:rgba(255,255,255,.2); }
   .ctag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:20px; margin-left:6px; background:#eef1f7; color:#2b3350; }
   .ctag.food { background:#e3f5ea; color:#145c32; } .ctag.eq { background:#fff1d6; color:#6b4a00; } .ctag.lic { background:#efe7fb; color:#4b2a85; }
+  /* הזדמנויות בתוך מסך הקייטרינגים ומסך הציוד */
+  .ctag.ten { background:#e8f0ff; color:#1846c4; } .ctag.ld { background:#e3f3f3; color:#0d5656; }
+  button.cpill { font:inherit; font-size:13px; font-weight:600; padding:5px 12px; min-height:36px; margin:2px 0; border-radius:20px; border:1px solid #c3cfe8; background:#eef3ff; color:#1846c4; cursor:pointer; }
+  button.cpill:hover { background:#dfe8ff; }
+  .oppacts { margin-top:8px; }
   /* משימות: ✓ בוצע, מחיקה והוספה מהירה */
   .tquick { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
   .tquick input[type=text] { flex:1 1 220px; min-height:44px; }
@@ -893,19 +898,20 @@ const MENU = [
   { k:"today", i:"🏠", l:"היום" },
   { k:"brief", i:"🧭", l:"דוח המנהל", n: () => briefFresh() ? bItems(BRIEF.today).length : null },
   { k:"advisors", i:"🧠", l:"היועצים", n: () => newAdv() || null, hot: true },
-  { g:"עבודה" },
   { k:"found", i:"🔎", l:"הסוכנים מצאו", n: () => freshFound().length, hot: true },
+  { k:"followups", i:"📞", l:"מעקב פניות", n: () => dueFollow().length, hot: true },
+  { k:"tasks", i:"✅", l:"משימות", n: () => db.tasks.filter(t => t.status !== "בוצע").length },
+  { g:"🍽️ הסעדה" },
+  { k:"caterers", i:"🍽️", l:"קייטרינגים", n: () => db.caterers.length },
   { k:"tenders", i:"📋", l:"מכרזים והצעות מחיר", n: () => openTenders().length },
   { k:"leads", i:"👥", l:"לקוחות פוטנציאליים", n: () => openLeads().length },
+  { k:"clients", i:"🤝", l:"לקוחות ועמלות", n: () => db.clients.length },
+  { g:"🔧 ציוד ורישוי" },
   { k:"deals", i:"🔧", l:"ציוד ושירותים", n: () => openDeals().length, hot: true },
   { k:"suppliers", i:"🏭", l:"ספקי ציוד", n: () => db.suppliers.length, priv: true },
   { k:"know", i:"📚", l:"מחירון ורישוי" },
   { k:"myprices", i:"🔒", l:"המחירון שלנו", n: () => db.myprices.length, priv: true },
-  { k:"followups", i:"📞", l:"מעקב פניות", n: () => dueFollow().length, hot: true },
-  { k:"caterers", i:"🍽️", l:"קייטרינגים", n: () => db.caterers.length },
-  { k:"clients", i:"🤝", l:"לקוחות ועמלות", n: () => db.clients.length },
-  { k:"tasks", i:"✅", l:"משימות", n: () => db.tasks.filter(t => t.status !== "בוצע").length },
-  { g:"כסף" },
+  { g:"💰 כסף" },
   { k:"invoices", i:"🧾", l:"חשבוניות", n: () => db.invoices.length },
   { k:"expenses", i:"💸", l:"הוצאות", n: () => db.expenses.length },
   { k:"taxes", i:"💰", l:"מע\"מ ומיסים" },
@@ -1545,7 +1551,7 @@ document.addEventListener("click", e => {
 });
 
 // ----- סינון וחיפוש -----
-const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" } };
+const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { view:"list", show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" }, caterers: { view:"list" } };
 let FIL = clean(FDEF);
 try { const s = JSON.parse(localStorage.getItem("meshi-filters")); if (s) for (const k in FDEF) FIL[k] = { ...FDEF[k], ...(s[k] || {}) }; } catch (e) {}
 if (FIL.found.type === "ציוד") { FIL.found.type = ""; FIL.found.cat = "eq"; } // פעם "ציוד ורישוי" היה בתוך "סוג"
@@ -1574,9 +1580,13 @@ function renderFilters() {
       sel("kind", "סוג", [["","כל הסוגים"], ...KINDS.map(x => [x, x])], f.kind) +
       sel("follow", "מעקב", [["","הכל"],["due","לחזור היום / באיחור"],["none","בלי תאריך מעקב"]], f.follow) +
       sel("sort", "מיון", [["next","לפי מעקב הבא"],["new","החדשים קודם"],["name","לפי שם"]], f.sort) + reset("leads");
+  } else if (tab === "caterers") {
+    box.innerHTML = `<div class="cats" id="subt" role="group" aria-label="מה להציג"></div>`;
+  } else if (tab === "deals" && FIL.deals.view === "opps") {
+    box.innerHTML = `<div class="cats" id="subt" role="group" aria-label="מה להציג"></div>`;
   } else if (tab === "deals") {
     const f = FIL.deals;
-    box.innerHTML =
+    box.innerHTML = `<div class="cats" id="subt" role="group" aria-label="מה להציג"></div>` +
       sel("show", "להציג", [["open","בתהליך"],["all","הכל"],["closed","נסגרו / לא נסגרו"]], f.show) +
       sel("status", "סטטוס", [["","כל הסטטוסים"], ...DEAL_STATUS.map(x => [x, x])], f.status) +
       sel("kind", "מה", [["","הכל"], ...DEAL_KINDS.map(x => [x, x])], f.kind) +
@@ -1609,6 +1619,8 @@ $("view").addEventListener("click", e => {
   saveFil(); renderFilters(); renderView();
 });
 $("filters").addEventListener("click", e => {
+  const sb = e.target.closest("[data-sub]");
+  if (sb) { const [t, v] = sb.dataset.sub.split(":"); FIL[t].view = v; saveFil(); renderFilters(); renderView(); const b = document.querySelector(`[data-sub="${sb.dataset.sub}"]`); if (b) b.focus(); return; }
   const fc = e.target.closest("[data-fcat]");
   if (fc) { FIL.found.cat = fc.dataset.fcat; saveFil(); renderFilters(); renderView(); const b = document.querySelector(`[data-fcat="${fc.dataset.fcat}"]`); if (b) b.focus(); return; }
   if (e.target.id !== "fReset") return;
@@ -2052,21 +2064,73 @@ function renderFound() {
     if (had !== null) { const b = cb.querySelector(`[data-fcat="${had}"]`); if (b) b.focus(); } }
   const head = `<p class="muted">מכרזים ולקוחות שהסוכנים מצאו לבד${FOUND_UPDATED ? " · עודכן " + esc(FOUND_UPDATED) : ""}${dlNote()}. מכרז עובר ל"מכרזים", לקוח עובר ל"לקוחות פוטנציאליים", וציוד ורישוי עוברים ל"ציוד ושירותים".</p>`;
   if (!items.length) { $("view").innerHTML = head + `<div class="empty">${FOUND.length ? "אין ממצאים שמתאימים לחיפוש או לסינון." : "אין כרגע ממצאים. הסוכנים מעדכנים כאן פעמיים ביום."}</div>`; return; }
-  $("view").innerHTML = head + `<p class="count">מוצגים ${items.length} מתוך ${FOUND.length}</p>` + items.map(f => {
+  $("view").innerHTML = head + `<p class="count">מוצגים ${items.length} מתוך ${FOUND.length}</p>` + items.map(f => foundCardHtml(f)).join("");
+}
+const foundActs = f => handled(f.id) ? `<span class="pill">טופל${db.skips && db.skips[f.id] ? ": לא רלוונטי (" + esc(db.skips[f.id].r || "") + ")" : ""}</span>` : skipAsk === f.id ? skipHtml(f) : `<button type="button" class="btn" data-take="${esc(f.id)}">${isEqFound(f) ? "הוסף לציוד ושירותים" : isLeadFound(f) ? "הוסף ללקוחות הפוטנציאליים" : "הוסף למכרזים שלי"}</button> <button type="button" class="btn ghost" data-skip="${esc(f.id)}">לא רלוונטי</button>`;
+function foundCardHtml(f) {
     const d = daysTo(f.deadline);
     const dl = f.deadline ? `<span class="${d !== null && d >= 0 && d <= 7 ? "soon" : ""}">מועד אחרון: ${fmtDate(f.deadline)}${d !== null ? (d < 0 ? " (עבר)" : ` (עוד ${d} ימים)`) : ""}</span>` : "מועד אחרון: לבדוק";
     const link = safeUrl(f.link);
     return `<div class="card">
       <h4>${catTag(f)}${f.score ? `<span class="badge">התאמה ${esc(f.score)}/10</span>` : ""}${esc(f.name)}</h4>
-      <div class="meta">${esc(f.body || "")} · ${esc(f.type || "")} · ${dl}${f.area ? " · " + esc(f.area) : ""}</div>
+      <div class="meta">${[f.body && esc(f.body), f.type && esc(f.type), dl, f.area && esc(f.area)].filter(Boolean).join(" · ")}</div>
       ${f.why ? `<div class="why">${esc(f.why)}</div>` : ""}
       ${keyFacts(f)}
-      ${isEqFound(f) ? "" : matchPills(f)}
+      ${isEqFound(f) ? (tab === "deals" ? supPills(f) : "") : matchPills(f)}
       ${docsHtml(f)}
       <div class="meta">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">פתח את המקור</a>` : ""}${f.found ? (link ? " · " : "") + "נמצא ב-" + esc(f.found) : ""}</div>
-      ${handled(f.id) ? `<span class="pill">טופל${db.skips && db.skips[f.id] ? ": לא רלוונטי (" + esc(db.skips[f.id].r || "") + ")" : ""}</span>` : skipAsk === f.id ? skipHtml(f) : `<button type="button" class="btn" data-take="${esc(f.id)}">${isEqFound(f) ? "הוסף לציוד ושירותים" : isLeadFound(f) ? "הוסף ללקוחות הפוטנציאליים" : "הוסף למכרזים שלי"}</button> <button type="button" class="btn ghost" data-skip="${esc(f.id)}">לא רלוונטי</button>`}
+      ${foundActs(f)}
     </div>`;
-  }).join("");
+}
+// ----- הזדמנויות בתוך המסכים "קייטרינגים" ו"ציוד ושירותים" -----
+// אותו פריט, לא עותק: ממצא שמטפלים בו כאן יורד גם מ"הסוכנים מצאו", ולהפך
+const SUBT = { caterers: [["list", "🍽️ הקייטרינגים"], ["opps", "🎯 הזדמנויות פתוחות"]], deals: [["list", "🔧 העסקאות שלנו"], ["opps", "🎯 הזדמנויות מהסוכנים"]] };
+const subOf = t => (FIL[t] && FIL[t].view) || "list";
+const catOppList = q => opportunities().filter(o => matchQ(o, q)).sort(byDeadline);
+const eqFoundList = q => FOUND.filter(f => isEqFound(f) && !handled(f.id) && matchQ(f, q)).filter(f => { const d = daysTo(f.deadline); return d === null || d >= 0; })
+  .sort((a, b) => byDeadline(a, b) || num(b.score) - num(a.score));
+function fillSub(t) {
+  const box = $("subt"); if (!box) return;
+  const q = $("search").value.trim();
+  const n = t === "caterers" ? { list: db.caterers.filter(r => matchQ(r, q)).length, opps: catOppList(q).length }
+    : { list: filterDeals(db.deals.filter(r => matchQ(r, q))).length, opps: eqFoundList(q).length };
+  const had = box.contains(document.activeElement) ? document.activeElement.dataset.sub : null;
+  box.innerHTML = SUBT[t].map(([v, l]) => `<button type="button" data-sub="${t}:${v}" aria-pressed="${subOf(t) === v}">${l}<span class="n">${n[v]}</span></button>`).join("");
+  if (had) { const b = box.querySelector(`[data-sub="${had}"]`); if (b) b.focus(); }
+}
+function supPills(f) { // ספקי הציוד שהכי מתאימים לממצא ציוד (רק למי שרואה את ספקי הציוד)
+  if (!canPriv() || isLicFound(f)) return "";
+  const best = db.suppliers.map(x => ({ x, s: supScore(x, f) })).filter(y => y.s >= 50).sort((a, b) => b.s - a.s).slice(0, 3);
+  return best.length ? `<div class="meta">ספקים שמתאימים: ${best.map(y => `<button type="button" class="cpill" data-go="suppliers:${esc(y.x.id)}">${esc(y.x.name)} ${y.s}%</button>`).join(" ")}</div>`
+    : `<div class="meta muted">עוד אין ספק ציוד שמתאים לזה. אפשר להוסיף ב"🏭 ספקי ציוד".</div>`;
+}
+function oppCardHtml(o) { // הזדמנות בהסעדה, עם הקייטרינגים שהכי מתאימים לה
+  const kind = o._lead ? ["ld", "👥 לקוח פוטנציאלי"] : o._mine ? ["ten", "📋 מכרז שלך"] : ["", "🔎 מהסוכנים"];
+  const best = bestCaterers(o);
+  const d = daysTo(o.deadline);
+  const meta = [o.body, o._lead ? o.kind : o.type, o.deadline ? `<span class="${d !== null && d <= 7 ? "soon" : ""}">מועד אחרון: ${fmtDate(o.deadline)}${d !== null ? (d === 0 ? " (היום)" : ` (עוד ${d} ימים)`) : ""}</span>` : "", o.area, o._mine && !o._lead && o.status ? "סטטוס: " + o.status : o._lead && o.status ? "סטטוס: " + o.status : ""]
+    .filter(Boolean).map(x => /^<span/.test(x) ? x : esc(x)).join(" · ");
+  const go = o._lead ? "leads:" + o.id : o._mine ? "tenders:" + o.id : "";
+  return `<div class="card">
+    <h4><span class="ctag ${kind[0]}">${kind[1]}</span>${o.score ? `<span class="badge">התאמה ${esc(o.score)}/10</span>` : ""}${esc(o.name)}</h4>
+    ${meta ? `<div class="meta">${meta}</div>` : ""}
+    ${o.why && !o._mine ? `<div class="why">${esc(o.why)}</div>` : ""}
+    ${best.length ? `<div class="meta">הקייטרינגים שהכי מתאימים: ${best.map(x => `<button type="button" class="cpill" data-go="caterers:${esc(x.c.id)}">${esc(x.c.name)} ${x.s}%</button>`).join(" ")}</div>`
+      : `<div class="meta muted">עוד אין קייטרינג שמתאים לזה. כדאי למלא לקייטרינגים "מגזרים" ו"אזור".</div>`}
+    <div class="oppacts">${go ? `<button type="button" class="btn ghost" data-go="${esc(go)}">${o._lead ? "פתח את הלקוח" : "פתח את המכרז"}</button>` : foundActs(o)}</div>
+  </div>`;
+}
+function renderOpps() {
+  const q = $("search").value.trim();
+  if (tab === "caterers") {
+    const list = catOppList(q);
+    $("view").innerHTML = `<p class="muted">כל מה שפתוח עכשיו בהסעדה: המכרזים שלך, הלקוחות הפוטנציאליים והממצאים של הסוכנים, לפי המועד. לחיצה על שם של קייטרינג פותחת את הכרטיס שלו, עם הודעה מוכנה לוואטסאפ.</p>` +
+      (list.length ? list.map(oppCardHtml).join("") : `<div class="empty">${q ? "אין הזדמנויות שמתאימות לחיפוש." : "אין כרגע הזדמנויות פתוחות בהסעדה. הסוכנים מחפשים פעמיים ביום."}</div>`);
+  } else {
+    const list = eqFoundList(q);
+    $("view").innerHTML = `<p class="muted">ממצאי הציוד והרישוי שהסוכנים מצאו ועוד לא טיפלת בהם. "הוסף לציוד ושירותים" מעביר ממצא לרשימת העסקאות שלך.${canPriv() ? " לחיצה על שם של ספק פותחת את הכרטיס שלו." : ""}</p>` +
+      (list.length ? list.map(foundCardHtml).join("") : `<div class="empty">${q ? "אין הזדמנויות שמתאימות לחיפוש." : "אין כרגע הזדמנויות חדשות בציוד וברישוי. הסוכנים מחפשים כל בוקר."}</div>`);
+  }
 }
 function periodOf(d) { // תקופת דיווח דו-חודשית: ינו-פבר, מרץ-אפר וכו'
   const [y, m] = d.split("-").map(Number); const start = m % 2 ? m : m - 1;
@@ -2107,6 +2171,7 @@ function renderView() {
   if (tab === "followups") return renderFollowups();
   if (tab === "know") return renderKnow();
   if (tab === "tasks") return renderTasks();
+  if (tab === "caterers" || tab === "deals") { fillSub(tab); if (subOf(tab) === "opps") return renderOpps(); }
   const s = SCHEMA[tab];
   const q = $("search").value.trim();
   const total = db[tab].length;
