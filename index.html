@@ -289,7 +289,7 @@ html.a-fx :focus:not([tabindex="-1"]){outline:4px solid #1a5cff!important;outlin
 html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 1 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
 /* site v2: a scene per page, the equipment page and the home doors */
 .sc{display:none}
-:root:not([data-v]) .sc-home,:root:is([data-v=home],[data-v=faq],[data-v=access]) .sc-home,:root[data-v=clients] .sc-clients,:root[data-v=caterers] .sc-caterers,:root[data-v=equipment] .sc-equipment,:root[data-v=services] .sc-services,:root[data-v=about] .sc-about{display:inline}
+:root:not([data-v]) .sc-home,:root:is([data-v=home],[data-v=faq],[data-v=access],[data-v=privacy]) .sc-home,:root[data-v=clients] .sc-clients,:root[data-v=caterers] .sc-caterers,:root[data-v=equipment] .sc-equipment,:root[data-v=services] .sc-services,:root[data-v=about] .sc-about{display:inline}
 .lbl.hlt{fill:#b3202e}
 .steel{fill:#c3ccd4}.steeld{fill:#8e9aa5}.steell{fill:#e6ebee}.stdk{fill:#4b535d}.tile{fill:#d6dfe4}.ovn{fill:#ffb347}.gold{fill:#f0a52a}.goldd{fill:#c4840f}.inkf{fill:#1e1416}.rib{fill:#d22f3e}.wood{fill:#c98a4f}.woodd{fill:#a5652f}.camel{fill:#b9814c}.cameld{fill:#93602f}.cloth{fill:#fffaf2}
 .silk{fill:none;stroke:#f0a52a;stroke-width:7;stroke-linecap:round}
@@ -357,6 +357,32 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 .fnone{font-size:19px;margin:0}
 @media(min-width:900px) and (max-width:1059px){.top{column-gap:12px}.links{gap:2px}.links a{padding:0 10px;font-size:16px}}  /* the menu has one more page: still one row on small laptops */
 /* end faq page */
+
+/* site v3: phone fixes, privacy and the cookie question */
+.foot-n a,.terms a,.fmore a,.fpriv a,#info a{position:relative}
+.foot-n a::after,.terms a::after,.fmore a::after,.fpriv a::after,#info a::after{content:"";position:absolute;inset:-12px -6px}
+.foot a,.foot .flink{display:inline-block;padding-block:12px;margin-block:-12px}
+.fpriv a{color:inherit}
+.consent{position:fixed;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:30;max-width:600px;margin-inline:auto;color-scheme:dark;background:#1e1416;color:#fff;border:2px solid #f0a52a;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px #0007}
+.consent p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.consent a{color:#ffd58a}
+.consent .row{display:flex;flex-wrap:wrap;gap:10px}
+.consent .btn{margin-top:0;min-height:44px}
+.consent .sec{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:699px){
+.a11y-fab{width:44px;height:44px;inset-inline-start:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.a11y-fab svg{width:24px;height:24px}
+.foot{padding-bottom:calc(22px + 60px)}
+}
+/* end site v3 */
+/* site v3 home: the pledges slide sideways on phones */
+.swipe{display:none}
+@media(max-width:699px){
+#h-pledge .pledges{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));padding:34px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px);margin-top:4px}
+#h-pledge .pledge{flex:0 0 86%;scroll-snap-align:start}
+#h-pledge .swipe{display:block;margin:14px 0 0;font-weight:500;color:var(--mute);font-size:15px}
+}
+/* end site v3 home */
 </style>
 </head>
 <body>
@@ -387,9 +413,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <div data-view="home">
       <h1>דרך המשי<br> של עולם ההסעדה</h1>
       <p class="lead">פעם, דרך המשי חיברה בין סוחרים לקונים. היום, משי עושה את אותו הדבר בעולם ההסעדה: מחברת בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר לבין לקוחות שמחפשים אוכל טוב ושירות אמין, בכל&nbsp;הארץ. ומי שפותח או מרחיב עסק הסעדה מקבל אצלנו כתובת אחת: ציוד למטבח במחיר הוגן, רישיון עסק ואישורים, ועד הלקוחות&nbsp;הראשונים.</p>
+      <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a><a class="btn sec" href="#equipment">ציוד למטבח</a><a class="btn sec" href="#services">פותחים עסק</a></div>
       <a class="pbadge" href="#h-pledge" data-go="h-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>ללקוחות: לא משלמים לנו שקל. לספקים: לא הבאנו לקוח? לא שילמתם שקל. ולמי שקונה ציוד: הבדיקה בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
       <p class="lead">משי פועלת כבר <span class="nw">יותר מ-10 שנים</span>, ומאחוריה צוות וספקים עם <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מכירים את התחום מבפנים: את השוק, את הרישיונות, האישורים והדרישות, ואת האנשים. והכי חשוב, אנחנו דואגים שכולם יישארו עם <b class="hl nw">טעם של עוד</b>: הלקוח, הקייטרינג&nbsp;והסועדים.</p>
-      <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a><a class="btn sec" href="#equipment">ציוד למטבח</a><a class="btn sec" href="#services">פותחים עסק</a></div>
     </div>
     <div data-view="clients" hidden>
       <p class="kick">ארוחות טובות לעובדים, למוסדות ולאירועים</p>
@@ -408,7 +434,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     </div>
     <div data-view="equipment" hidden>
       <p class="kick">ציוד למטבחים מקצועיים, בכל הארץ</p>
-      <h1 class="ph1">קיבלתם הצעה על ציוד? <span class="mk">רגע לפני שחותמים.</span></h1>
+      <h1 class="ph1">קיבלתם הצעה <span class="nw">על ציוד?</span> <span class="mk">רגע לפני שחותמים.</span></h1>
       <p class="h1sub">שלחו לנו אותה. נבדוק אם אפשר <span class="nw">טוב יותר.</span></p>
       <p class="terms">*בכפוף ל<a href="#e-pledge" data-go="e-pledge">תנאי ההתחייבות</a></p>
       <p class="lead">תנור, קירור, מדיח, מטבח שלם ועוד: משווים את ההצעה שקיבלתם מול ספקים שאנחנו מכירים ובחרנו בקפידה. אותו דגם, עם אחריות, התקנה ושירות. והבדיקה בלי&nbsp;עלות.</p>
@@ -435,6 +461,10 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <div data-view="access" hidden>
       <h1>הצהרת נגישות</h1>
       <p class="lead">משי אס.אמ.סי בע"מ רואה חשיבות בשירות שוויוני לכל האנשים, ובכלל זה לאנשים עם מוגבלות. לכן אנחנו פועלים כדי שהאתר יהיה נוח וזמין לכולם.</p>
+    </div>
+    <div data-view="privacy" hidden>
+      <h1>מדיניות פרטיות</h1>
+      <p class="lead">מה אנחנו עושים עם הפרטים שאתם משאירים לנו, בשפה פשוטה. בקצרה: רק מה שצריך כדי לחזור אליכם ולעזור, ולא מוכרים מידע לאף&nbsp;אחד.</p>
     </div>
   </div>
 
@@ -761,6 +791,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <div class="wrap">
         <h2>ההתחייבות של משי</h2>
         <p class="lead">מה שאנחנו מבטיחים, כתוב כאן בפשטות. ככה אתם יודעים בדיוק למה לצפות.</p>
+        <p class="swipe" aria-hidden="true">ארבע התחייבויות: החליקו הצידה כדי לראות את&nbsp;כולן.</p>
         <div class="pledges">
           <div class="pledge"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
             <p class="who">ללקוחות</p>
@@ -1255,11 +1286,11 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <div class="wrap">
         <span class="tag">רישוי ואישורים</span>
         <h2>רישיון עסק ואישורים, בלי להיתקע בדרך</h2>
-        <p class="lead">עסק מזון צריך רישיון עסק, והאישורים מגיעים מכמה גורמים, למשל הרשות המקומית, משרד הבריאות וכבאות והצלה. לכל אחד יש דרישות משלו, ואחד מהם יכול לעכב את כל הפתיחה. מומחי הרישוי שאנחנו עובדים איתם מכירים את הדרך, ומלווים אתכם&nbsp;בה.</p>
+        <p class="lead">עסק מזון צריך רישיון עסק, והאישורים מגיעים מכמה גורמים, למשל הרשות המקומית, משרד הבריאות וכבאות והצלה. לכל אחד יש דרישות משלו, ואחד מהם יכול לעכב את כל הפתיחה. אדריכלית שעובדת איתנו מתכננת את המקום ואת המטבח לפי הדרישות, מכינה את תוכנית העסק ומלווה את הבקשה, ומשי מתאמת בינה לבין ספק הציוד ושאר אנשי&nbsp;המקצוע.</p>
         <div class="offer four">
           <div><h3>מה צריך בדיוק</h3><p>בודקים איזה רישיון ואילו אישורים העסק שלכם צריך, לפי סוג העסק והמקום.</p></div>
           <div><h3>תוכניות ומסמכים</h3><p>מכינים את התוכניות והמסמכים שהרשויות מבקשות, לפני שמגישים.</p></div>
-          <div><h3>מטבח שעומד בדרישות</h3><p>מתאמים בין מתכנן המטבח, ספק הציוד ומומחה הרישוי, כדי שלא תצטרכו לשנות אחר כך.</p></div>
+          <div><h3>מטבח שעומד בדרישות</h3><p>המקום והמטבח מתוכננים מההתחלה לפי דרישות הרישוי, בתיאום עם ספק הציוד, כדי שלא תצטרכו לשנות אחר כך.</p></div>
           <div><h3>ליווי עד האישור</h3><p>עוקבים אחרי הבקשה מול הגורמים, ועונים על מה שהם מבקשים.</p></div>
         </div>
         <p class="note"><b>מתי כדאי להתחיל?</b> הכי טוב לפני שחותמים על המקום ולפני שמזמינים ציוד. ככה יודעים מראש מה המקום צריך, ולא מגלים את זה אחרי&nbsp;ההשקעה.</p>
@@ -1448,6 +1479,58 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     </section>
   </div>
 
+  <div data-view="privacy" hidden>
+    <section class="band">
+      <div class="wrap">
+        <div class="stmt" id="priv-page">
+        <h2>כללי</h2>
+        <p>משי אס.אמ.סי בע"מ ("משי", "אנחנו") מכבדת את הפרטיות של מי שפונה אלינו. כאן כתוב איזה מידע נאסף באתר meshismc.co.il ובדפים שלו, למה הוא נאסף, עם מי הוא משותף ומה הזכויות שלכם. אנחנו פועלים לפי חוק הגנת הפרטיות, התשמ"א-1981, והתקנות&nbsp;שלו.</p>
+
+        <h2>איזה מידע אנחנו אוספים</h2>
+        <p>רק מה שאתם כותבים בטופס "דברו איתנו": שם, עסק או ארגון, טלפון, מייל, מה אתם מחפשים וההודעה עצמה. אם הגעתם מקישור או מפרסום מסוים, נרשם גם מאיפה הגעתם (למשל "פרסום בגוגל"), כדי שנדע מה עובד. אין חובה למסור את הפרטים, אבל בלי טלפון או מייל לא נוכל לחזור&nbsp;אליכם.</p>
+
+        <h2>למה אנחנו משתמשים בו</h2>
+        <ul class="checks">
+          <li>כדי לחזור אליכם, להבין מה אתם צריכים ולהציע ספק או שירות שמתאימים לכם</li>
+          <li>כדי לעקוב אחרי הפנייה ולשמור על הקשר לאורך העבודה המשותפת</li>
+          <li>כדי לשפר את האתר ואת השירות, למשל לדעת מאיזה פרסום מגיעות פניות</li>
+        </ul>
+        <p>לא נשתמש במידע למטרה אחרת בלי הסכמה שלכם, ולא נשלח לכם דיוור פרסומי בלי שביקשתם.</p>
+
+        <h2>עם מי המידע משותף</h2>
+        <ul class="checks">
+          <li><b>ספקים ואנשי מקצוע:</b> כדי להכין לכם הצעה, נעביר לספק המתאים רק את מה שצריך לשם כך (למשל כמה מנות, איזה ציוד ובאיזה אזור). את השם והטלפון שלכם נעביר רק אחרי שתסכימו.</li>
+          <li><b>שירותים טכניים שעובדים בשבילנו:</b> הטופס נשלח דרך שירות לשליחת טפסים (FormSubmit) אל תיבת המייל של משי (Gmail של Google), ואת הפניות אנחנו מנהלים במערכת פנימית, בשירות ענן מאובטח. אנחנו נעזרים גם בכלים ממוחשבים, כולל כלים של בינה מלאכותית, כדי לנהל ולעקוב אחרי הפניות. חלק מהשירותים האלה פועלים מחוץ לישראל, למשל באירופה ובארצות הברית.</li>
+          <li><b>כשהחוק מחייב:</b> אם רשות מוסמכת דורשת זאת לפי דין.</li>
+        </ul>
+        <p>אנחנו לא מוכרים, לא משכירים ולא מעבירים את המידע שלכם לאחרים כדי שיפנו אליכם בפרסום.</p>
+
+        <h2>עוגיות ומדידה</h2>
+        <p>האתר עצמו לא משתמש בעוגיות (cookies). הגדרות הנגישות שבחרתם נשמרות רק במכשיר שלכם, כדי שלא תצטרכו לבחור אותן שוב. הגופנים באתר נטענים מ-Google Fonts, ולכן הדפדפן שלכם פונה לשרתים של Google כשהאתר נטען, כמו בכל אתר שמשתמש&nbsp;בהם.</p>
+        <p>אם נפעיל מדידה של פרסום בגוגל (Google Ads), היא תופעל רק אחרי שתסכימו לכך, בשאלה קצרה שתופיע באתר. בלי הסכמה, לא נטען שום כלי מדידה. אפשר לשנות את הבחירה בכל עת, בקישור "הגדרות עוגיות" שיופיע אז בתחתית הדף.</p>
+
+        <h2>כמה זמן שומרים את המידע</h2>
+        <p>כל עוד הוא נחוץ לטיפול בפנייה ולקשר העסקי איתכם, ולפי מה שהחוק מחייב. כשהוא כבר לא נחוץ, אנחנו מוחקים&nbsp;אותו.</p>
+
+        <h2>איך אנחנו שומרים עליו</h2>
+        <p>המידע נשמר בשירותים מאובטחים, והגישה אליו מוגבלת למי שצריך אותו כדי לטפל בפנייה. אנחנו נוקטים אמצעים סבירים כדי להגן עליו, אבל שום מערכת לא מוגנת במאה&nbsp;אחוז.</p>
+
+        <h2>הזכויות שלכם</h2>
+        <ul class="checks">
+          <li>לבקש לראות את המידע ששמור עליכם</li>
+          <li>לבקש לתקן מידע לא נכון, או למחוק את המידע</li>
+          <li>לבקש שלא נפנה אליכם יותר</li>
+        </ul>
+        <p>כדי לבקש, כתבו לנו במייל <a href="mailto:meshismc12@gmail.com" dir="ltr">meshismc12@gmail.com</a>, ונענה תוך זמן סביר.</p>
+
+        <h2>שינויים במדיניות</h2>
+        <p>אם נשנה את המדיניות, הגרסה החדשה תופיע כאן, עם תאריך העדכון.</p>
+        </div>
+        <p style="color:var(--mute);margin-top:28px">המדיניות עודכנה ב-22/12/2026.</p>
+      </div>
+    </section>
+  </div>
+
   <!-- מי אנחנו -->
   <div data-view="about" hidden>
     <section class="band" id="a-story">
@@ -1499,7 +1582,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   </div>
 </main>
 
-<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-w3key="" data-phone="" data-email="meshismc12@gmail.com" data-person="">
+<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-w3key="" data-phone="" data-email="meshismc12@gmail.com" data-person="" data-gads="" data-gads-lead="" data-gads-wa="">
   <div class="wrap cgrid">
     <div>
       <h2 id="contact-t">דברו איתנו</h2>
@@ -1536,7 +1619,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       </div>
       <p id="st" aria-live="polite"></p>
       <textarea id="out" readonly hidden aria-label="ההודעה להעתקה"></textarea>
-      <p class="fpriv">הפרטים שתשאירו נשלחים אלינו במייל, ומשמשים רק כדי לחזור אליכם.</p>
+      <p class="fpriv">הפרטים שתשאירו נשלחים אלינו במייל, ומשמשים רק כדי לחזור אליכם. <a href="#privacy">מדיניות הפרטיות</a></p>
     </form>
     <div id="sent" class="sent" tabindex="-1" hidden>
       <span class="ok" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M10 19.5l6.2 6.2L28.5 13"/></svg></span>
@@ -1553,6 +1636,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   <span>מכירות, שיווק וייעוץ להסעדה</span>
   <span>פועלים בכל הארץ</span>
   <a href="#access">הצהרת נגישות</a>
+  <a href="#privacy">מדיניות פרטיות</a>
   <button type="button" class="flink" id="a11y-foot">הגדרות נגישות</button>
 </footer>
 <dialog id="a11y" class="a11y" aria-labelledby="a11y-t">
@@ -1597,13 +1681,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <script>
 {
-  const V = ['home', 'clients', 'caterers', 'equipment', 'services', 'about', 'faq', 'access'];
+  const V = ['home', 'clients', 'caterers', 'equipment', 'services', 'about', 'faq', 'access', 'privacy'];
   const $ = id => document.getElementById(id);
   const ct = $('contact');
   const C = { phone: ct.dataset.phone.replace(/\D/g, ''), email: ct.dataset.email.trim(), person: ct.dataset.person.trim() };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
-  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', equipment: 'ציוד למטבח', services: 'שירותים', about: 'מי אנחנו', faq: 'שאלות נפוצות', access: 'הצהרת נגישות' };
+  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', equipment: 'ציוד למטבח', services: 'שירותים', about: 'מי אנחנו', faq: 'שאלות נפוצות', access: 'הצהרת נגישות', privacy: 'מדיניות פרטיות' };
   const SCENES = {
     home: document.querySelector('.scene').getAttribute('aria-label'),
     clients: 'איור: שולחן ערוך עם מנות חמות מתחת לשרשרת אורות, בניין משרדים מואר ואוהל של אירוע. בצד אחד שמש ועננים, ובצד השני ירח וכוכבים',
@@ -1709,6 +1793,69 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     fab.hidden = false;
   }
 
+  // where the visitor came from: a link like meshismc.co.il/tziyud?src=gads&kw=... adds a line to the lead's mail
+  const SRC = (() => {
+    const SRCN = { gads: 'פרסום בגוגל', google: 'פרסום בגוגל', fb: 'פייסבוק', facebook: 'פייסבוק', ig: 'אינסטגרם', instagram: 'אינסטגרם',
+      wa: 'וואטסאפ', whatsapp: 'וואטסאפ', gbp: 'הפרופיל בגוגל', mail: 'מייל', email: 'מייל' };
+    const cut = t => (t || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80);
+    let v = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      const src = cut(q.get('src') || q.get('utm_source')).toLowerCase();
+      const kw = cut(q.get('kw') || q.get('utm_term')), camp = cut(q.get('utm_campaign'));
+      if (src || kw || camp || q.has('gclid')) {
+        v = [SRCN[src] || src || 'פרסום בגוגל', kw && 'חיפוש: ' + kw, camp && 'קמפיין: ' + camp].filter(Boolean).join(', ');
+        sessionStorage.setItem('meshi-src', v);
+      } else v = sessionStorage.getItem('meshi-src') || '';
+    } catch (err) { /* no storage: only this page knows */ }
+    return v;
+  })();
+
+  // Google Ads measurement: off until data-gads is set (AW-...), and then only after the visitor agrees
+  const GADS = (ct.dataset.gads || '').trim(), GL = (ct.dataset.gadsLead || '').trim(), GW = (ct.dataset.gadsWa || '').trim();
+  const PRIV = $('priv-page') ? '#privacy' : 'https://meshismc.co.il/#privacy';
+  const CK = 'meshi-consent';
+  let gOn = false;
+  const ckGet = () => { try { return localStorage.getItem(CK); } catch (err) { return null; } };
+  const ckSet = v => { try { localStorage.setItem(CK, v); } catch (err) { /* this visit only */ } };
+  function gStart() {
+    if (gOn || !GADS || GADS === 'demo') return;
+    gOn = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GADS);
+    const t = document.createElement('script');
+    t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GADS);
+    document.head.append(t);
+  }
+  function conv(label) { if (gOn && label) gtag('event', 'conversion', { send_to: GADS + '/' + label }); }
+  function askConsent() {
+    if ($('consent')) return;
+    const box = document.createElement('div');
+    box.id = 'consent'; box.className = 'consent'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'עוגיות ומדידה');
+    box.innerHTML = '<p>נשמח למדוד אילו פרסומים מביאים אלינו פניות, בעזרת עוגיות של Google. זה יקרה רק אם תסכימו. '
+      + '<a href="' + PRIV + '">מדיניות הפרטיות</a></p><div class="row"><button type="button" class="btn pri" id="ck-yes">מסכימים</button>'
+      + '<button type="button" class="btn sec" id="ck-no">לא, תודה</button></div>';
+    document.querySelector('.skip').after(box);
+    const close = yes => {
+      const was = ckGet();
+      ckSet(yes ? 'yes' : 'no'); box.remove();
+      if (yes) gStart(); else if (was === 'yes' && gOn) location.reload();
+    };
+    $('ck-yes').addEventListener('click', () => close(true));
+    $('ck-no').addEventListener('click', () => close(false));
+  }
+  if (GADS) {
+    const fb = document.createElement('button');
+    fb.type = 'button'; fb.className = 'flink'; fb.textContent = 'הגדרות עוגיות';
+    fb.addEventListener('click', () => { askConsent(); $('ck-yes').focus(); });
+    document.querySelector('.foot').append(fb);
+    if (ckGet() === 'yes') gStart(); else if (!ckGet()) askConsent();
+  }
+  $('wa').addEventListener('click', () => conv(GW));
+  if ($('fab')) $('fab').addEventListener('click', () => conv(GW));
+
   const roleTxt = {
     clients: 'אנחנו מחפשים הסעדה ונשמח לקבל הצעה.',
     caterers: 'אנחנו עסק בתחום ההסעדה ונשמח לשמוע על שיתוף פעולה.',
@@ -1804,6 +1951,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       'טלפון': g('f-tel') || '-',
       'הודעה': g('f-msg') || '(לא נכתבה הודעה)'
     };
+    if (SRC) body['מקור הפנייה'] = SRC;
     if (g('f-mail')) body.email = g('f-mail');
     if (W3KEY) { body.access_key = W3KEY; body.subject = body._subject; body.from_name = 'האתר של משי'; delete body._subject; delete body._template; delete body._captcha; }
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 180000);
@@ -1811,7 +1959,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); }
+      if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); conv(GL); }
       else if (/activat/i.test(j.message || '')) fail('הטופס ממתין להפעלה: נשלח מייל הפעלה לתיבה של משי. בינתיים אפשר לשלוח לנו את ההודעה במייל.');
       else fail();
     } catch (err) {

@@ -288,6 +288,24 @@ html.a-mono :is(.top,main,#contact,.foot){filter:grayscale(1)}
 html.a-fx :focus:not([tabindex="-1"]){outline:4px solid #1a5cff!important;outline-offset:3px!important;box-shadow:0 0 0 8px #fff!important}
 html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 1 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
 
+/* site v3: phone fixes, privacy and the cookie question */
+.foot-n a,.terms a,.fmore a,.fpriv a,#info a{position:relative}
+.foot-n a::after,.terms a::after,.fmore a::after,.fpriv a::after,#info a::after{content:"";position:absolute;inset:-12px -6px}
+.foot a,.foot .flink{display:inline-block;padding-block:12px;margin-block:-12px}
+.fpriv a{color:inherit}
+.consent{position:fixed;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:30;max-width:600px;margin-inline:auto;color-scheme:dark;background:#1e1416;color:#fff;border:2px solid #f0a52a;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px #0007}
+.consent p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.consent a{color:#ffd58a}
+.consent .row{display:flex;flex-wrap:wrap;gap:10px}
+.consent .btn{margin-top:0;min-height:44px}
+.consent .sec{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:699px){
+.a11y-fab{width:44px;height:44px;inset-inline-start:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.a11y-fab svg{width:24px;height:24px}
+.foot{padding-bottom:calc(22px + 60px)}
+}
+/* end site v3 */
+
 /* ===== landing page: its own, bolder look ===== */
 .lp-top{color-scheme:dark;background:#1e1416f5;color:#fff;border-bottom:1px solid #ffffff1a}
 .lp-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:16px;border-radius:999px;background:#f0a52a;color:#1e1416;text-decoration:none;font-weight:700;margin-inline-start:auto;flex:none}
@@ -571,7 +589,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 </section>
 </main>
 
-<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-w3key="" data-phone="" data-email="meshismc12@gmail.com" data-person="">
+<section id="contact" aria-labelledby="contact-t" class="band contact" data-endpoint="" data-w3key="" data-phone="" data-email="meshismc12@gmail.com" data-person="" data-gads="" data-gads-lead="" data-gads-wa="">
   <div class="wrap cgrid">
     <div>
       <h2 id="contact-t">פותחים או מרחיבים?</h2>
@@ -607,7 +625,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       </div>
       <p id="st" aria-live="polite"></p>
       <textarea id="out" readonly hidden aria-label="ההודעה להעתקה"></textarea>
-      <p class="fpriv">הפרטים שתשאירו נשלחים אלינו במייל, ומשמשים רק כדי לחזור אליכם.</p>
+      <p class="fpriv">הפרטים שתשאירו נשלחים אלינו במייל, ומשמשים רק כדי לחזור אליכם. <a href="https://meshismc.co.il/#privacy">מדיניות הפרטיות</a></p>
     </form>
     <div id="sent" class="sent" tabindex="-1" hidden>
       <span class="ok" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M10 19.5l6.2 6.2L28.5 13"/></svg></span>
@@ -625,6 +643,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   <span>פועלים בכל הארץ</span>
   <a href="https://meshismc.co.il/">לאתר של משי</a>
   <a href="https://meshismc.co.il/#access">הצהרת נגישות</a>
+  <a href="https://meshismc.co.il/#privacy">מדיניות פרטיות</a>
   <button type="button" class="flink" id="a11y-foot">הגדרות נגישות</button>
 </footer>
 <dialog id="a11y" class="a11y" aria-labelledby="a11y-t">
@@ -664,6 +683,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <p class="a11y-links"><a href="https://meshismc.co.il/#access">הצהרת הנגישות</a> · <a id="a11y-report">דיווח על בעיית נגישות</a></p>
   </div>
 </dialog>
+<div id="rguide" aria-hidden="true"></div>
+<a id="fab" class="wafab" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.4 3 15c0 2.4.8 4.7 2.1 6.6L3.6 28.5l6.8-1.7c1.7.9 3.6 1.3 5.6 1.3 7.2 0 13-5.4 13-12.1S23.2 3 16 3z"/><path fill="#25d366" d="M11.6 9.4c.4 0 .8.2 1 .6l1.3 2.8c.2.4.1.9-.2 1.2l-.9.9c.7 1.5 1.9 2.7 3.4 3.4l.9-.9c.3-.3.8-.4 1.2-.2l2.8 1.3c.4.2.6.6.6 1v1.6c0 .9-.7 1.6-1.6 1.6-6.2 0-11.7-5.5-11.7-11.7 0-.9.7-1.6 1.6-1.6z"/></svg></a>
+
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -708,6 +730,69 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     fab.href = 'https://wa.me/' + C.phone + '?text=' + encodeURIComponent('שלום, הגעתי מהאתר של משי.');
     fab.hidden = false;
   }
+
+  // where the visitor came from: a link like meshismc.co.il/tziyud?src=gads&kw=... adds a line to the lead's mail
+  const SRC = (() => {
+    const SRCN = { gads: 'פרסום בגוגל', google: 'פרסום בגוגל', fb: 'פייסבוק', facebook: 'פייסבוק', ig: 'אינסטגרם', instagram: 'אינסטגרם',
+      wa: 'וואטסאפ', whatsapp: 'וואטסאפ', gbp: 'הפרופיל בגוגל', mail: 'מייל', email: 'מייל' };
+    const cut = t => (t || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80);
+    let v = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      const src = cut(q.get('src') || q.get('utm_source')).toLowerCase();
+      const kw = cut(q.get('kw') || q.get('utm_term')), camp = cut(q.get('utm_campaign'));
+      if (src || kw || camp || q.has('gclid')) {
+        v = [SRCN[src] || src || 'פרסום בגוגל', kw && 'חיפוש: ' + kw, camp && 'קמפיין: ' + camp].filter(Boolean).join(', ');
+        sessionStorage.setItem('meshi-src', v);
+      } else v = sessionStorage.getItem('meshi-src') || '';
+    } catch (err) { /* no storage: only this page knows */ }
+    return v;
+  })();
+
+  // Google Ads measurement: off until data-gads is set (AW-...), and then only after the visitor agrees
+  const GADS = (ct.dataset.gads || '').trim(), GL = (ct.dataset.gadsLead || '').trim(), GW = (ct.dataset.gadsWa || '').trim();
+  const PRIV = $('priv-page') ? '#privacy' : 'https://meshismc.co.il/#privacy';
+  const CK = 'meshi-consent';
+  let gOn = false;
+  const ckGet = () => { try { return localStorage.getItem(CK); } catch (err) { return null; } };
+  const ckSet = v => { try { localStorage.setItem(CK, v); } catch (err) { /* this visit only */ } };
+  function gStart() {
+    if (gOn || !GADS || GADS === 'demo') return;
+    gOn = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GADS);
+    const t = document.createElement('script');
+    t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GADS);
+    document.head.append(t);
+  }
+  function conv(label) { if (gOn && label) gtag('event', 'conversion', { send_to: GADS + '/' + label }); }
+  function askConsent() {
+    if ($('consent')) return;
+    const box = document.createElement('div');
+    box.id = 'consent'; box.className = 'consent'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'עוגיות ומדידה');
+    box.innerHTML = '<p>נשמח למדוד אילו פרסומים מביאים אלינו פניות, בעזרת עוגיות של Google. זה יקרה רק אם תסכימו. '
+      + '<a href="' + PRIV + '">מדיניות הפרטיות</a></p><div class="row"><button type="button" class="btn pri" id="ck-yes">מסכימים</button>'
+      + '<button type="button" class="btn sec" id="ck-no">לא, תודה</button></div>';
+    document.querySelector('.skip').after(box);
+    const close = yes => {
+      const was = ckGet();
+      ckSet(yes ? 'yes' : 'no'); box.remove();
+      if (yes) gStart(); else if (was === 'yes' && gOn) location.reload();
+    };
+    $('ck-yes').addEventListener('click', () => close(true));
+    $('ck-no').addEventListener('click', () => close(false));
+  }
+  if (GADS) {
+    const fb = document.createElement('button');
+    fb.type = 'button'; fb.className = 'flink'; fb.textContent = 'הגדרות עוגיות';
+    fb.addEventListener('click', () => { askConsent(); $('ck-yes').focus(); });
+    document.querySelector('.foot').append(fb);
+    if (ckGet() === 'yes') gStart(); else if (!ckGet()) askConsent();
+  }
+  $('wa').addEventListener('click', () => conv(GW));
+  if ($('fab')) $('fab').addEventListener('click', () => conv(GW));
 
   const roleTxt = {
     clients: 'אנחנו מחפשים הסעדה ונשמח לקבל הצעה.',
@@ -803,6 +888,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       'טלפון': g('f-tel') || '-',
       'הודעה': g('f-msg') || '(לא נכתבה הודעה)'
     };
+    if (SRC) body['מקור הפנייה'] = SRC;
     if (g('f-mail')) body.email = g('f-mail');
     if (W3KEY) { body.access_key = W3KEY; body.subject = body._subject; body.from_name = 'האתר של משי'; delete body._subject; delete body._template; delete body._captcha; }
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 180000);
@@ -810,7 +896,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); }
+      if (r.ok && String(j.success) === 'true') { st.textContent = ''; done(); conv(GL); }
       else if (/activat/i.test(j.message || '')) fail('הטופס ממתין להפעלה: נשלח מייל הפעלה לתיבה של משי. בינתיים אפשר לשלוח לנו את ההודעה במייל.');
       else fail();
     } catch (err) {
