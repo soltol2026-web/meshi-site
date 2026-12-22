@@ -209,6 +209,8 @@
   details.kd li { margin-bottom:3px; }
   .kwarn { font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
   .khint { font-size:14px; background:#fff6dc; color:#6b4a00; border-radius:8px; padding:6px 10px; margin:6px 0; }
+  .oldver { background:#fff1d6; color:#5c3a00; border-bottom:2px solid #f0a52a; padding:10px 16px; font-size:15px; line-height:1.5; }
+  .oldver a { color:#8a2a00; font-weight:700; }
 </style>
 </head>
 <body>
@@ -220,6 +222,7 @@
   <button class="btn ghost hbtn" id="installBtn" type="button" hidden></button>
   <a class="btn ghost hbtn agr" href="https://claude.ai/artifact/NZQNj5fXANxmsxZHMFQqKb" target="_blank">📄 הסכם עמלה</a>
 </header>
+<div class="oldver" id="oldVer" role="note" hidden>📦 <b>זו הגרסה הישנה של מערכת משי, והיא נשארת רק כגיבוי.</b> מ-22/12 עובדים בכתובת <a href="https://meshismc.co.il/app" target="_blank" rel="noopener">meshismc.co.il/app</a>, עם מייל וסיסמה. מה שמכניסים כאן לא עובר לשם.</div>
 <div class="layout">
   <aside id="menu" aria-label="תפריט"></aside>
   <main>
@@ -284,6 +287,7 @@ const $ = id => document.getElementById(id);
 const LOCAL = location.protocol === "file:";
 // 3. באינטרנט, עם שם משתמש וסיסמה (meshismc.co.il/app): app/web/build.py מכניס את window.MESHI_WEB, והנתונים ב-Supabase
 const WEB = !LOCAL && !!(window.MESHI_WEB && window.MESHI_WEB.url);
+if (!LOCAL && !WEB) document.getElementById("oldVer").hidden = false; // ב-artifact: הגרסה הישנה, לגיבוי
 let sb = null, me = null; // החיבור ל-Supabase, ומי מחובר: { email, name, role }
 const canEdit = () => !WEB || !me || me.role !== "viewer";
 // המחירון שלנו וספקי הציוד פרטיים לגלעד: בגרסת האינטרנט רק מי שהוא "admin" רואה אותם (וגם מסד הנתונים חוסם את השאר)
