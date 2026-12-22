@@ -287,6 +287,58 @@ html.a-mono :is(.top,main,#contact,.foot){filter:grayscale(1)}
 @media (hover:hover) and (pointer:fine){html.a-rg #rguide{display:block;position:fixed;inset-inline:0;top:calc(50vh - 34px);height:68px;pointer-events:none;z-index:20;border-block:3px solid #f0a52a;box-shadow:0 0 0 100vmax #0008}}
 html.a-fx :focus:not([tabindex="-1"]){outline:4px solid #1a5cff!important;outline-offset:3px!important;box-shadow:0 0 0 8px #fff!important}
 html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 1 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
+/* site v2: a scene per page, the equipment page and the home doors */
+.sc{display:none}
+:root:not([data-v]) .sc-home,:root:is([data-v=home],[data-v=faq],[data-v=access]) .sc-home,:root[data-v=clients] .sc-clients,:root[data-v=caterers] .sc-caterers,:root[data-v=equipment] .sc-equipment,:root[data-v=services] .sc-services,:root[data-v=about] .sc-about{display:inline}
+.lbl.hlt{fill:#b3202e}
+.steel{fill:#c3ccd4}.steeld{fill:#8e9aa5}.steell{fill:#e6ebee}.stdk{fill:#4b535d}.tile{fill:#d6dfe4}.ovn{fill:#ffb347}.gold{fill:#f0a52a}.goldd{fill:#c4840f}.inkf{fill:#1e1416}.rib{fill:#d22f3e}.wood{fill:#c98a4f}.woodd{fill:#a5652f}.camel{fill:#b9814c}.cameld{fill:#93602f}.cloth{fill:#fffaf2}
+.silk{fill:none;stroke:#f0a52a;stroke-width:7;stroke-linecap:round}
+.silk2{fill:none;stroke:#fff3c4;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 24}
+.wire{fill:none;stroke:#4a3a35;stroke-width:2}
+.tagt{font:500 18px var(--fb);fill:#5c4a4e;text-anchor:middle;direction:ltr}
+.tagn{font:800 24px var(--fb);fill:#1e1416;text-anchor:middle;direction:ltr}
+.signt{font:500 22px var(--fb);fill:#fff;text-anchor:middle}
+.opent{font:500 19px var(--fb);fill:#1e1416;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){
+.silk2{animation:flow 2.4s linear infinite}
+.bob{animation:bob 2.8s ease-in-out infinite alternate}.bob.b2{animation-duration:3.4s;animation-delay:-1.3s}.bob.b3{animation-duration:3.9s;animation-delay:-2.1s}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate}
+.bulb{animation:bulb 3s ease-in-out infinite}.bulb:nth-child(2n){animation-delay:-1.4s}.bulb:nth-child(3n){animation-delay:-2.2s}
+.ovn{animation:ovn 2.6s ease-in-out infinite alternate}
+.trek{animation:trek 30s linear infinite}
+.walk{animation:bump .9s ease-in-out infinite}.walk.w2{animation-delay:-.3s}.walk.w3{animation-delay:-.6s}
+.drive2{animation:drive2 16s linear -3s infinite}
+}
+@keyframes flow{to{stroke-dashoffset:-54}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes bulb{50%{opacity:.55}}@keyframes ovn{from{opacity:.75}to{opacity:1}}
+@keyframes trek{0%{transform:translateX(70px);opacity:0}7%,90%{opacity:1}100%{transform:translateX(-110px);opacity:0}}
+@keyframes drive2{0%{transform:translateX(330px);opacity:0}8%,70%{opacity:1}78%,100%{transform:translateX(-150px);opacity:0}}
+/* home: four doors */
+.split.four .pane.g{background:#f0a52a;color:#1e1416}
+.split.four .pane.c{background:light-dark(#fff4e0,#1c1316);color:var(--ink)}
+.split.four .pane.g .ticks li::before{color:#8f1a25}
+.split.four .pane.c .ticks li::before{color:var(--hl)}
+.dk{background:#1e1416;color:#fff}
+/* the equipment page */
+.eqnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:26px;max-width:900px}
+.eqnums div{border-radius:20px;padding:20px 22px;background:var(--bg);border:2px solid var(--line)}
+.eqnums b{display:block;font:400 clamp(34px,4vw,46px)/1.1 var(--fh);margin-top:4px}
+.eqnums .was b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:var(--mute)}
+.eqnums .now{border-color:#f0a52a}.eqnums .now b{color:var(--hl)}
+.eqnums .save{background:#f0a52a;border-color:#f0a52a;color:#1e1416}
+.fine{color:var(--mute);margin:16px 0 0;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips li{border:1px solid light-dark(#f3d39a,#5a4122);background:light-dark(#fffaf1,#1c1316);border-radius:999px;padding:6px 14px;font-weight:500}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:26px}
+.vs>div{border-radius:22px;padding:24px clamp(18px,3vw,30px);border:2px solid var(--line)}
+.vs>div.us{border-color:#f0a52a;background:light-dark(#fffaf1,#1f161a)}
+.vs h3{margin:0 0 4px}.vs .sub{color:var(--mute);margin:0 0 10px}
+.vs .x li::before{content:"✕";color:var(--mute)}
+.offer.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.note{margin:22px 0 0;padding:14px 18px;border-inline-start:5px solid #f0a52a;background:light-dark(#fffaf1,#1c1316);border-radius:10px;max-width:70ch}
+/* the menu has one more tab: keep it one row on laptops */
+@media(min-width:900px) and (max-width:1059px){:root .top{column-gap:10px}:root .links{gap:0}:root .links a{padding:0 7px;font-size:15px}:root .logo svg{width:46px;height:38px}:root .logo b{font-size:26px}}
+@media(min-width:1060px) and (max-width:1239px){:root .top{column-gap:12px}:root .links{gap:2px}:root .links a{padding:0 10px;font-size:16px}}
+/* end site v2 */
 /* faq page */
 .fsearch{display:flex;align-items:center;gap:10px;max-width:560px;margin-top:22px;padding:0 16px;min-height:58px;border:2px solid #f0a52a;border-radius:18px;background:light-dark(#fff,#1c1418);box-shadow:0 8px 22px #1e14161f}
 .fsearch:focus-within{outline:3px solid var(--ink);outline-offset:3px}
@@ -321,6 +373,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <a href="#home">ראשי</a>
     <a href="#clients">ללקוחות</a>
     <a href="#caterers">לספקי הסעדה</a>
+    <a href="#equipment">ציוד למטבח</a>
     <a href="#services">שירותים</a>
     <a href="#about">מי אנחנו</a>
     <a href="#faq">שאלות נפוצות</a>
@@ -333,10 +386,10 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   <div class="band wrap" style="padding-bottom:0">
     <div data-view="home">
       <h1>דרך המשי<br> של עולם ההסעדה</h1>
-      <p class="lead">פעם, דרך המשי חיברה בין סוחרים לקונים. היום, משי עושה את אותו הדבר בעולם ההסעדה: מחברת בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר לבין לקוחות שמחפשים אוכל טוב ושירות אמין, בכל&nbsp;הארץ.</p>
-      <a class="pbadge" href="#h-pledge" data-go="h-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>ללקוחות: לא משלמים לנו שקל. לספקים: לא הבאנו לקוח? לא שילמתם שקל.</span><span class="pgo" aria-hidden="true">←</span></a>
+      <p class="lead">פעם, דרך המשי חיברה בין סוחרים לקונים. היום, משי עושה את אותו הדבר בעולם ההסעדה: מחברת בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר לבין לקוחות שמחפשים אוכל טוב ושירות אמין, בכל&nbsp;הארץ. ומי שפותח או מרחיב עסק הסעדה מקבל אצלנו כתובת אחת: ציוד למטבח במחיר הוגן, רישיון עסק ואישורים, ועד הלקוחות&nbsp;הראשונים.</p>
+      <a class="pbadge" href="#h-pledge" data-go="h-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>ללקוחות: לא משלמים לנו שקל. לספקים: לא הבאנו לקוח? לא שילמתם שקל. ולמי שקונה ציוד: הבדיקה בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
       <p class="lead">משי פועלת כבר <span class="nw">יותר מ-10 שנים</span>, ומאחוריה צוות וספקים עם <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מכירים את התחום מבפנים: את השוק, את הרישיונות, האישורים והדרישות, ואת האנשים. והכי חשוב, אנחנו דואגים שכולם יישארו עם <b class="hl nw">טעם של עוד</b>: הלקוח, הקייטרינג&nbsp;והסועדים.</p>
-      <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a></div>
+      <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a><a class="btn sec" href="#equipment">ציוד למטבח</a><a class="btn sec" href="#services">פותחים עסק</a></div>
     </div>
     <div data-view="clients" hidden>
       <p class="kick">ארוחות טובות לעובדים, למוסדות ולאירועים</p>
@@ -353,15 +406,23 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <p class="lead">קייטרינג, חברת הסעדה, מסעדה או ספק כיבוד? משי מאתרת מכרזים, בקשות להצעות מחיר ולקוחות פרטיים, ומביאה אותם לספק שמתאים להם. אין דמי הצטרפות. משלמים רק על לקוח שחתם אצלכם.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#k-what" data-go="k-what">למה צריך אותנו</a></div>
     </div>
+    <div data-view="equipment" hidden>
+      <p class="kick">ציוד למטבחים מקצועיים, בכל הארץ</p>
+      <h1 class="ph1">קיבלתם הצעה על ציוד? <span class="mk">רגע לפני שחותמים.</span></h1>
+      <p class="h1sub">שלחו לנו אותה. נבדוק אם אפשר <span class="nw">טוב יותר.</span></p>
+      <p class="terms">*בכפוף ל<a href="#e-pledge" data-go="e-pledge">תנאי ההתחייבות</a></p>
+      <p class="lead">תנור, קירור, מדיח, מטבח שלם ועוד: משווים את ההצעה שקיבלתם מול ספקים שאנחנו מכירים ובחרנו בקפידה. אותו דגם, עם אחריות, התקנה ושירות. והבדיקה בלי&nbsp;עלות.</p>
+      <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לבדיקת הצעה</a><a class="btn sec" href="#e-example" data-go="e-example">דוגמה אמיתית</a></div>
+    </div>
     <div data-view="services" hidden>
       <h1>פותחים או מרחיבים<br> עסק הסעדה?</h1>
-      <p class="lead">כתובת אחת לכל מה שעסק הסעדה צריך. מהתוכנית העסקית ועד הלקוחות הראשונים, משי מחברת אתכם לאנשי מקצוע שבחרנו בקפידה, ומלווה אתכם לאורך כל&nbsp;הדרך.</p>
+      <p class="lead">כתובת אחת לכל מה שעסק הסעדה צריך: רישיון עסק ואישורים, תכנון המטבח וציוד, תוכנית עסקית ומימון, ועד הלקוחות הראשונים. משי מחברת אתכם לאנשי מקצוע שבחרנו בקפידה, ומלווה אתכם לאורך כל&nbsp;הדרך.</p>
       <a class="pbadge" href="#s-pledge" data-go="s-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>מתחילים בשיחה אחת, בלי התחייבות. שיחת היכרות ומפת דרכים ראשונה, בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
-      <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#s-steps" data-go="s-steps">איך זה עובד</a></div>
+      <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#s-steps" data-go="s-steps">איך זה עובד</a><a class="btn sec" href="#s-lic" data-go="s-lic">רישוי ואישורים</a></div>
     </div>
     <div data-view="about" hidden>
       <h1>מי אנחנו</h1>
-      <p class="lead">משי אס.אמ.סי בע"מ היא חברת מכירות, שיווק וייעוץ לעולם ההסעדה, שפועלת כבר <span class="nw">יותר מ-10 שנים</span>. הצוות שלנו, אנשי השיווק והספקים שאנחנו עובדים איתם מביאים <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מחברים בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר ללקוחות שצריכים אותם, בכל הארץ. ואנחנו לא נעלמים אחרי החתימה: נשארים איתכם ומלווים אתכם יד ביד לכל אורך&nbsp;ההתקשרות.</p>
+      <p class="lead">משי אס.אמ.סי בע"מ היא חברת מכירות, שיווק וייעוץ לעולם ההסעדה, שפועלת כבר <span class="nw">יותר מ-10 שנים</span>. הצוות שלנו, אנשי השיווק והספקים שאנחנו עובדים איתם מביאים <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מחברים בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר ללקוחות שצריכים אותם, בכל הארץ. ואנחנו לא נעלמים אחרי החתימה: נשארים איתכם ומלווים אתכם יד ביד לכל אורך&nbsp;ההתקשרות. אנחנו מלווים גם עסקי הסעדה שנפתחים או מתרחבים: ברישוי, בציוד למטבח ובכל מה שבדרך.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">דברו איתנו</a><a class="btn sec" href="#a-story" data-go="a-story">הסיפור שלנו</a></div>
     </div>
     <div data-view="faq" hidden>
@@ -404,6 +465,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <ellipse cx="200" cy="360" rx="560" ry="160" fill="url(#ng)" opacity=".7"/>
     <rect x="-1100" y="236" width="1000" height="264" fill="url(#nl)" mask="url(#nlm)"/>
 
+    <g class="sc sc-home">
     <!-- factory -->
     <g class="dest">
       <path class="shade" d="M410 398 L430 392 L486 398 L460 406Z"/>
@@ -464,9 +526,197 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <rect class="door" x="920" y="352" width="24" height="46"/>
       <text class="lbl" x="862" y="270">קייטרינג</text>
     </g>
+    </g>
+    <g class="sc sc-clients">
+      <path class="shade" d="M318 398 L334 392 L380 398 L358 404Z"/>
+      <rect class="w1" x="244" y="190" width="74" height="208"/>
+      <path class="w2" d="M318 190 L334 182 L334 392 L318 398Z"/>
+      <rect class="roof" x="240" y="182" width="80" height="10"/>
+      <path class="roof" d="M320 182 L336 174 L336 184 L320 192Z"/>
+      <rect x="250" y="200" width="62" height="135" fill="url(#wp)"/>
+      <rect class="off" x="267" y="224" width="11" height="15" rx="1"/><rect class="off o3" x="250" y="296" width="11" height="15" rx="1"/><rect class="off o2" x="301" y="272" width="11" height="15" rx="1"/>
+      <rect class="door" x="268" y="364" width="26" height="34"/>
+      <text class="lbl n" x="284" y="160">משרד</text>
+      <g class="sway"><rect class="trunk" x="369" y="372" width="6" height="26"/><circle class="tree" cx="372" cy="362" r="19"/><circle class="treeh" cx="365" cy="355" r="9"/></g>
+      <rect class="door" x="438" y="270" width="5" height="128"/><rect class="door" x="777" y="270" width="5" height="128"/>
+      <path class="wire" d="M442 272 Q610 364 778 272"/>
+      <g><circle class="bulb winl" cx="475.6" cy="287.3" r="5.5"/><circle class="bulb winl" cx="509.2" cy="293.7" r="5.5"/><circle class="bulb winl" cx="542.8" cy="298.3" r="5.5"/><circle class="bulb winl" cx="576.4" cy="301.1" r="5.5"/><circle class="bulb winl" cx="610.0" cy="302.0" r="5.5"/><circle class="bulb winl" cx="643.6" cy="301.1" r="5.5"/><circle class="bulb winl" cx="677.2" cy="298.3" r="5.5"/><circle class="bulb winl" cx="710.8" cy="293.7" r="5.5"/><circle class="bulb winl" cx="744.4" cy="287.3" r="5.5"/></g>
+      <ellipse class="shade" cx="610" cy="398" rx="170" ry="6"/>
+      <g fill="var(--door)"><rect x="472" y="318" width="30" height="44" rx="7"/><rect x="532" y="318" width="30" height="44" rx="7"/><rect x="658" y="318" width="30" height="44" rx="7"/><rect x="718" y="318" width="30" height="44" rx="7"/></g>
+      <rect class="w2" x="450" y="350" width="320" height="6"/>
+      <rect class="cloth" x="446" y="355" width="328" height="34"/>
+      <rect class="roof" x="446" y="355" width="328" height="6"/>
+      <rect class="gold" x="446" y="386" width="328" height="4"/>
+      <rect class="door" x="458" y="390" width="6" height="8"/><rect class="door" x="756" y="390" width="6" height="8"/>
+      <ellipse cx="488" cy="350" rx="19" ry="4" fill="#fff"/><path d="M475 349 Q488 336 501 349Z" fill="#c07b44"/>
+      <ellipse cx="548" cy="350" rx="19" ry="4" fill="#fff"/><path d="M535 349 Q548 338 561 349Z" fill="#7d8b3a"/>
+      <ellipse cx="672" cy="350" rx="19" ry="4" fill="#fff"/><path d="M659 349 Q672 336 685 349Z" fill="#dc9d65"/>
+      <ellipse cx="732" cy="350" rx="19" ry="4" fill="#fff"/><path d="M719 349 Q732 338 745 349Z" fill="#c07b44"/>
+      <rect class="glass" x="512" y="336" width="8" height="14" rx="1"/><rect class="glass" x="700" y="336" width="8" height="14" rx="1"/>
+      <path class="steam" d="M598 318 C588 304 608 294 598 278"/>
+      <path class="steam s2" d="M620 316 C630 302 612 292 622 276"/>
+      <path class="steam s3" d="M488 334 C482 326 494 320 488 312"/>
+      <rect class="steeld" x="580" y="326" width="60" height="6" rx="2"/>
+      <rect class="steel" x="586" y="331" width="48" height="20" rx="4"/>
+      <rect class="steeld" x="574" y="334" width="8" height="4" rx="2"/><rect class="steeld" x="638" y="334" width="8" height="4" rx="2"/>
+      <text class="lbl hlt" x="610" y="244">השולחן שלכם</text>
+      <g class="sway t2"><rect class="trunk" x="803" y="372" width="6" height="26"/><circle class="tree" cx="806" cy="362" r="18"/><circle class="treeh" cx="799" cy="355" r="9"/></g>
+      <path class="shade" d="M980 398 L996 392 L1040 398 L1016 404Z"/>
+      <path class="w1" d="M832 398 L832 334 L906 290 L980 334 L980 398Z"/>
+      <path class="roof" d="M824 338 L906 284 L988 338 L970 338 L906 298 L842 338Z"/>
+      <path class="roof" d="M832 334 L980 334 L980 344 Q968 354 955 344 Q943 354 931 344 Q918 354 906 344 Q894 354 881 344 Q869 354 857 344 Q844 354 832 344Z"/>
+      <path class="door" d="M888 398 L888 364 Q906 348 924 364 L924 398Z"/>
+      <rect class="trunk" x="905" y="262" width="3" height="24"/><path class="gold" d="M908 262 L930 268 L908 274Z"/>
+      <text class="lbl" x="906" y="240">אירועים</text>
+    </g>
+    <g class="sc sc-caterers">
+      <g><path class="silk" d="M620 402 C476 404 312 358 210 354"/><path class="silk" d="M620 402 C502 404 367 382 283 378"/><path class="silk" d="M620 402 C548 404 466 358 415 354"/><path class="silk" d="M620 402 C692 404 774 358 825 354"/><path class="silk" d="M620 402 C734 404 864 384 945 380"/><path class="silk" d="M620 402 C765 404 931 352 1035 348"/></g>
+      <g><path class="silk2" d="M620 402 C476 404 312 358 210 354"/><path class="silk2" d="M620 402 C502 404 367 382 283 378"/><path class="silk2" d="M620 402 C548 404 466 358 415 354"/><path class="silk2" d="M620 402 C692 404 774 358 825 354"/><path class="silk2" d="M620 402 C734 404 864 384 945 380"/><path class="silk2" d="M620 402 C765 404 931 352 1035 348"/></g>
+      <g transform="translate(190 352) scale(0.5)"><rect class="w1" x="0" y="-60" width="80" height="60"/><path class="roof" d="M-6 -58 L40 -92 L86 -58Z"/><rect class="winl" x="10" y="-44" width="16" height="16" rx="2"/><rect class="winl" x="54" y="-44" width="16" height="16" rx="2"/><rect class="door" x="32" y="-28" width="16" height="28"/></g>
+      <g transform="translate(250 376) scale(0.6)"><rect class="w1" x="0" y="-60" width="110" height="60"/><path class="roof" d="M0 -58 L0 -84 L36 -60 L36 -84 L73 -60 L73 -84 L110 -60 L110 -58Z"/><rect class="winl" x="10" y="-44" width="16" height="18" rx="2"/><rect class="winl" x="38" y="-44" width="16" height="18" rx="2"/><rect class="winl" x="66" y="-44" width="16" height="18" rx="2"/><rect class="door" x="88" y="-30" width="16" height="30"/></g>
+      <g transform="translate(400 352) scale(0.55)"><rect class="w1" x="0" y="-150" width="54" height="150"/><rect class="roof" x="-4" y="-160" width="62" height="12"/><rect class="winl" x="9" y="-138" width="10" height="14" rx="1"/><rect class="winl" x="35" y="-138" width="10" height="14" rx="1"/><rect class="winl" x="9" y="-116" width="10" height="14" rx="1"/><rect class="winl" x="35" y="-116" width="10" height="14" rx="1"/><rect class="winl" x="9" y="-94" width="10" height="14" rx="1"/><rect class="winl" x="35" y="-94" width="10" height="14" rx="1"/><rect class="winl" x="9" y="-72" width="10" height="14" rx="1"/><rect class="winl" x="35" y="-72" width="10" height="14" rx="1"/><rect class="winl" x="9" y="-50" width="10" height="14" rx="1"/><rect class="winl" x="35" y="-50" width="10" height="14" rx="1"/><rect class="door" x="18" y="-26" width="18" height="26"/></g>
+      <g transform="translate(790 352) scale(0.55)"><rect class="w1" x="0" y="-84" width="128" height="84"/><rect class="roof" x="-4" y="-92" width="136" height="10"/><path class="roof" d="M26 -82 L64 -122 L102 -82Z"/><path class="w1" d="M38 -82 L64 -108 L90 -82Z"/><circle cx="64" cy="-93" r="7" fill="var(--win)"/><rect class="win" x="12" y="-64" width="20" height="20" rx="2"/><rect class="win" x="96" y="-64" width="20" height="20" rx="2"/><rect class="door" x="50" y="-40" width="28" height="40"/></g>
+      <g transform="translate(900 378) scale(0.6)"><path class="w1" d="M0 0 L0 -64 L75 -108 L150 -64 L150 0Z"/><path class="roof" d="M-8 -60 L75 -114 L158 -60 L140 -60 L75 -100 L10 -60Z"/><path class="door" d="M56 0 L56 -34 Q75 -50 94 -34 L94 0Z"/></g>
+      <g transform="translate(1010 346) scale(0.5)"><rect class="w1" x="0" y="-110" width="100" height="110"/><rect class="roof" x="-4" y="-116" width="108" height="10"/><rect class="vred" x="42" y="-98" width="16" height="40"/><rect class="vred" x="30" y="-86" width="40" height="16"/><rect class="win" x="10" y="-48" width="16" height="16" rx="2"/><rect class="win" x="74" y="-48" width="16" height="16" rx="2"/><rect class="door" x="38" y="-30" width="24" height="30"/></g>
+      <g transform="translate(-262 0)">
+      <path class="shade" d="M952 398 L972 390 L1030 398 L1004 406Z"/>
+      <path class="steam" d="M927 238 C915 222 940 210 928 192 C918 178 936 168 930 150"/>
+      <path class="steam s2" d="M944 232 C956 216 934 204 948 186"/>
+      <path class="steam s3" d="M922 236 C934 220 912 208 926 190"/>
+      <rect class="roof" x="918" y="250" width="18" height="46"/>
+      <rect x="913" y="244" width="28" height="7" fill="var(--door)"/>
+      <rect class="w1" x="812" y="300" width="140" height="98"/>
+      <path class="w2" d="M952 300 L972 290 L972 390 L952 398Z"/>
+      <rect class="roof" x="804" y="290" width="152" height="12"/>
+      <path class="roof" d="M956 290 L976 280 L976 292 L956 302Z"/>
+      <rect class="win" x="832" y="334" width="72" height="30" rx="2"/>
+      <path class="roof" d="M824 318 H912 L904 334 H832Z"/>
+      <path d="M824 318 H912 L904 334 H832Z" fill="url(#stripe)" opacity=".9"/>
+      <rect class="w2" x="828" y="364" width="80" height="7"/>
+      <rect class="door" x="920" y="352" width="24" height="46"/>
+    </g>
+      <text class="lbl hlt" x="566" y="272">הקייטרינג שלכם</text>
+      <g class="bob"><path class="vred" transform="translate(210 300)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="210" cy="280" r="4.5" fill="#fff"/></g><g class="bob b2"><path class="vred" transform="translate(283 320)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="283" cy="300" r="4.5" fill="#fff"/></g><g class="bob b3"><path class="vred" transform="translate(415 258)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="415" cy="238" r="4.5" fill="#fff"/></g><g class="bob"><path class="vred" transform="translate(825 279)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="825" cy="259" r="4.5" fill="#fff"/></g><g class="bob b2"><path class="vred" transform="translate(945 305)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="945" cy="285" r="4.5" fill="#fff"/></g><g class="bob b3"><path class="vred" transform="translate(1035 285)" d="M0 0 C-7 -8 -11 -13 -11 -20 A11 11 0 1 1 11 -20 C11 -13 7 -8 0 0Z"/><circle cx="1035" cy="265" r="4.5" fill="#fff"/></g>
+    </g>
+    <g class="sc sc-equipment">
+      <g transform="translate(-14 0)">
+      <rect class="wood" x="252" y="348" width="66" height="50" rx="2"/>
+      <path d="M252 364 H318 M252 382 H318" stroke="#a5652f" stroke-width="2"/>
+      <rect class="rib" x="282" y="348" width="7" height="50"/><rect class="rib" x="252" y="370" width="66" height="6"/>
+      <path class="rib" d="M285 348 C272 330 260 340 270 350Z M285 348 C298 330 310 340 300 350Z"/>
+      <path class="shade" d="M820 398 L840 390 L890 398 L866 406Z"/>
+      <rect class="tile" x="352" y="238" width="456" height="160"/>
+      <path d="M352 262 H808 M352 286 H808 M352 310 H808" stroke="#c3ced3" stroke-width="1.5"/>
+      <rect class="w2" x="340" y="232" width="12" height="166"/><rect class="w2" x="808" y="232" width="12" height="166"/>
+      <path class="w2" d="M820 232 L838 222 L838 390 L820 398Z"/>
+      <rect class="roof" x="330" y="222" width="500" height="14"/>
+      <path class="roof" d="M830 222 L846 214 L846 226 L830 236Z"/>
+      <rect class="steeld" x="340" y="392" width="480" height="6"/>
+      <rect class="steeld" x="480" y="236" width="30" height="24"/>
+      <path class="steell" d="M390 258 L600 258 L586 286 L404 286Z"/>
+      <rect class="steeld" x="404" y="284" width="182" height="5"/>
+      <path class="steam" d="M442 306 C434 298 450 292 442 284"/>
+      <path class="steam s2" d="M522 308 C530 300 514 294 522 286"/>
+      <path d="M432 330 l6 -8 l6 8Z M444 330 l6 -10 l6 10Z M512 330 l6 -8 l6 8Z M526 330 l6 -10 l6 10Z" fill="#ff8a3d"/>
+      <rect class="stdk" x="420" y="306" width="44" height="22" rx="3"/><rect class="steeld" x="416" y="303" width="52" height="5" rx="2"/>
+      <rect class="stdk" x="498" y="314" width="56" height="14" rx="3"/><rect class="stdk" x="554" y="318" width="24" height="4" rx="2"/>
+      <rect class="steeld" x="402" y="328" width="186" height="6"/>
+      <rect class="steel" x="406" y="334" width="178" height="58"/>
+      <g class="stdk"><circle cx="426" cy="344" r="4"/><circle cx="456" cy="344" r="4"/><circle cx="486" cy="344" r="4"/><circle cx="516" cy="344" r="4"/><circle cx="546" cy="344" r="4"/></g>
+      <rect class="steell" x="416" y="354" width="76" height="32" rx="2"/><rect class="steell" x="498" y="354" width="76" height="32" rx="2"/>
+      <rect class="steeld" x="426" y="358" width="56" height="4" rx="2"/><rect class="steeld" x="508" y="358" width="56" height="4" rx="2"/>
+      <rect class="steeld" x="616" y="358" width="6" height="34"/><rect class="steeld" x="708" y="358" width="6" height="34"/>
+      <rect class="steeld" x="612" y="358" width="106" height="5"/>
+      <rect class="steel" x="608" y="270" width="114" height="88" rx="5"/>
+      <rect x="618" y="282" width="72" height="62" rx="7" fill="#3b3046"/>
+      <rect class="ovn" x="624" y="288" width="60" height="50" rx="5"/>
+      <path d="M628 302 H680 M628 316 H680 M628 330 H680" stroke="#c4840f" stroke-width="2"/>
+      <rect class="steeld" x="692" y="290" width="4" height="44" rx="2"/>
+      <rect class="stdk" x="700" y="280" width="16" height="66" rx="2"/><rect x="703" y="286" width="10" height="7" rx="1" fill="#8fe3b0"/><circle cx="708" cy="306" r="4" fill="#c3ccd4"/>
+      <rect class="steell" x="734" y="252" width="66" height="140" rx="3" stroke="#8e9aa5" stroke-width="2"/>
+      <path d="M767 252 V392" stroke="#8e9aa5" stroke-width="2"/>
+      <rect class="steeld" x="759" y="296" width="4" height="40" rx="2"/><rect class="steeld" x="771" y="296" width="4" height="40" rx="2"/>
+      <rect class="stdk" x="740" y="258" width="54" height="8" rx="2"/>
+      <text class="lbl hlt" x="580" y="204">המטבח שלכם</text>
+      <rect class="steeld" x="820" y="248" width="96" height="5"/>
+      <g class="swing">
+        <path d="M905 253 V276" stroke="#4a3a35" stroke-width="2"/>
+        <path class="gold" d="M845 292 L875 268 L935 268 L965 292 L965 360 Q965 368 957 368 L853 368 Q845 368 845 360Z" stroke="#c4840f" stroke-width="2"/>
+        <circle cx="905" cy="281" r="5" fill="#fff"/>
+        <text class="tagt" x="905" y="317">95,000 ₪</text>
+        <path d="M864 311 H946" stroke="#b3202e" stroke-width="3"/>
+        <text class="tagn" x="905" y="352">82,000 ₪</text>
+      </g>
+      </g>
+    </g>
+    <g class="sc sc-services">
+      <rect class="wood" x="330" y="354" width="56" height="44" rx="2"/><rect class="woodd" x="330" y="374" width="56" height="4"/>
+      <rect class="wood" x="342" y="318" width="40" height="36" rx="2"/><rect class="woodd" x="342" y="334" width="40" height="4"/>
+      <path class="shade" d="M800 398 L816 392 L862 398 L840 404Z"/>
+      <rect class="w1" x="420" y="236" width="380" height="162"/>
+      <path class="w2" d="M800 236 L816 228 L816 392 L800 398Z"/>
+      <rect class="roof" x="414" y="226" width="392" height="12"/>
+      <path class="roof" d="M806 226 L822 218 L822 230 L806 238Z"/>
+      <rect x="470" y="246" width="280" height="40" rx="6" fill="#b3202e"/>
+      <text class="signt" x="610" y="274">העסק החדש שלכם</text>
+      <rect class="win" x="450" y="330" width="190" height="62"/>
+      <rect class="gold" x="470" y="338" width="54" height="42"/><rect x="474" y="342" width="46" height="34" fill="#fff"/>
+      <path d="M480 350 H514 M480 357 H506 M480 364 H500" stroke="#c9b6ba" stroke-width="2"/><circle class="vred" cx="510" cy="367" r="6"/>
+      <rect class="door" x="566" y="368" width="50" height="4"/><rect class="door" x="572" y="372" width="4" height="20"/><rect class="door" x="606" y="372" width="4" height="20"/>
+      <path class="roof" d="M436 300 H654 L644 330 H446Z"/>
+      <path d="M436 300 H654 L644 330 H446Z" fill="url(#stripe)" opacity=".9"/>
+      <rect class="w2" x="446" y="390" width="198" height="6"/>
+      <rect class="door" x="670" y="316" width="60" height="82"/><rect class="win" x="678" y="324" width="44" height="30" rx="2"/><circle cx="722" cy="364" r="3" fill="#f0a52a"/>
+      <rect class="rib" x="656" y="352" width="88" height="8"/>
+      <path class="rib" d="M700 356 C686 338 670 348 680 362Z M700 356 C714 338 730 348 720 362Z M698 360 L688 382 L695 379 L700 364Z M702 360 L712 382 L705 379 L700 364Z"/>
+      <circle class="rib" cx="700" cy="357" r="5"/>
+      <g><path d="M752 398 C750 360 740 330 744 306 M752 398 C756 360 766 330 764 296 M752 398 C752 360 756 320 756 280" stroke="#4a3a35" stroke-width="1.5" fill="none"/>
+      <ellipse class="bob gold" cx="744" cy="300" rx="13" ry="16"/><ellipse class="bob b2 rib" cx="764" cy="290" rx="13" ry="16"/><ellipse class="bob b3 cloth" cx="756" cy="274" rx="12" ry="15" stroke="#f0a52a" stroke-width="2"/></g>
+      <rect class="door" x="812" y="296" width="62" height="5"/>
+      <g class="swing">
+        <path d="M829 301 V318 M857 301 V318" stroke="#4a3a35" stroke-width="2"/>
+        <rect class="gold" x="813" y="318" width="60" height="32" rx="5" stroke="#c4840f" stroke-width="2"/>
+        <text class="opent" x="843" y="340">פתוח</text>
+      </g>
+      <g class="sway"><rect class="trunk" x="901" y="372" width="6" height="26"/><circle class="tree" cx="904" cy="362" r="19"/><circle class="treeh" cx="897" cy="355" r="9"/></g>
+    </g>
+    <g class="sc sc-about">
+      <g transform="translate(210 398) scale(0.9)"><path d="M0 0 C2 -30 -4 -60 4 -86" stroke="#6e4a2c" stroke-width="7" fill="none"/><path class="tree" d="M4 -86 C-14 -100 -34 -96 -44 -84 C-28 -92 -14 -90 4 -86Z M4 -86 C20 -102 40 -98 50 -86 C34 -94 20 -92 4 -86Z M4 -86 C-6 -108 -24 -114 -36 -108 C-20 -106 -8 -100 4 -86Z M4 -86 C14 -110 32 -114 42 -106 C28 -104 16 -98 4 -86Z"/></g><g transform="translate(476 392) scale(0.75)"><path d="M0 0 C2 -30 -4 -60 4 -86" stroke="#6e4a2c" stroke-width="7" fill="none"/><path class="tree" d="M4 -86 C-14 -100 -34 -96 -44 -84 C-28 -92 -14 -90 4 -86Z M4 -86 C20 -102 40 -98 50 -86 C34 -94 20 -92 4 -86Z M4 -86 C-6 -108 -24 -114 -36 -108 C-20 -106 -8 -100 4 -86Z M4 -86 C14 -110 32 -114 42 -106 C28 -104 16 -98 4 -86Z"/></g>
+      <text class="lbl n" x="330" y="296">פעם: דרך המשי</text>
+      <g transform="translate(435.5 99.5) scale(.75)">
+      <path class="shade" d="M506 398 L522 392 L566 398 L544 404Z"/>
+      <rect class="w1" x="446" y="212" width="60" height="186"/>
+      <path class="w2" d="M506 212 L522 204 L522 392 L506 398Z"/>
+      <rect class="roof" x="442" y="204" width="66" height="10"/>
+      <path class="roof" d="M508 204 L524 196 L524 206 L508 214Z"/>
+      <rect x="450" y="220" width="54" height="166" fill="url(#wp)"/>
+      <rect class="off" x="471" y="248" width="11" height="15" rx="1"/><rect class="off o3" x="454" y="320" width="11" height="15" rx="1"/><rect class="off o2" x="488" y="296" width="11" height="15" rx="1"/>
+      <rect class="door" x="466" y="372" width="22" height="26"/>
+      
+    </g>
+      <g transform="translate(247 99.5) scale(.75)">
+      <path class="shade" d="M952 398 L972 390 L1030 398 L1004 406Z"/>
+      <path class="steam" d="M927 238 C915 222 940 210 928 192 C918 178 936 168 930 150"/>
+      <path class="steam s2" d="M944 232 C956 216 934 204 948 186"/>
+      <path class="steam s3" d="M922 236 C934 220 912 208 926 190"/>
+      <rect class="roof" x="918" y="250" width="18" height="46"/>
+      <rect x="913" y="244" width="28" height="7" fill="var(--door)"/>
+      <rect class="w1" x="812" y="300" width="140" height="98"/>
+      <path class="w2" d="M952 300 L972 290 L972 390 L952 398Z"/>
+      <rect class="roof" x="804" y="290" width="152" height="12"/>
+      <path class="roof" d="M956 290 L976 280 L976 292 L956 302Z"/>
+      <rect class="win" x="832" y="334" width="72" height="30" rx="2"/>
+      <path class="roof" d="M824 318 H912 L904 334 H832Z"/>
+      <path d="M824 318 H912 L904 334 H832Z" fill="url(#stripe)" opacity=".9"/>
+      <rect class="w2" x="828" y="364" width="80" height="7"/>
+      <rect class="door" x="920" y="352" width="24" height="46"/>
+    </g>
+      <text class="lbl" x="860" y="234">היום: משי</text>
+    </g>
     <path class="road" d="M-1100 422 C-600 430 -300 426 0 418 C300 410 700 430 1200 414 C1700 398 2000 420 2300 414 V452 C2000 458 1700 438 1200 452 C700 466 300 446 0 454 C-300 462 -600 450 -1100 458Z"/>
     <path class="dash" d="M-1100 440 C-600 448 -300 444 0 436 C300 428 700 448 1200 433 C1700 418 2000 438 2300 433"/>
     <path class="h4" d="M-1100 470 C-700 482 -400 484 0 474 C400 464 800 480 1200 468 C1600 456 2000 470 2300 466 V500 H-1100Z"/>
+    <g class="sc sc-home">
     <!-- van -->
     <g class="drive">
       <ellipse class="shade" cx="740" cy="450" rx="62" ry="6" style="opacity:.5"/>
@@ -479,6 +729,27 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       </g>
       <circle class="tire" cx="702" cy="442" r="10"/><circle class="hub" cx="702" cy="442" r="4"/><path class="spk" d="M702 437.5v9M697.5 442h9"/>
       <circle class="tire" cx="774" cy="442" r="10"/><circle class="hub" cx="774" cy="442" r="4"/><path class="spk" d="M774 437.5v9M769.5 442h9"/>
+    </g>
+    </g>
+    <g class="sc sc-about">
+      <defs><linearGradient id="sandg" gradientUnits="userSpaceOnUse" x1="430" y1="0" x2="690" y2="0"><stop offset="0" stop-color="#d9ae74"/><stop offset="1" stop-color="#d9ae74" stop-opacity="0"/></linearGradient></defs>
+      <path d="M-1100 440 C-600 448 -300 444 0 436 C300 428 700 448 1200 433" stroke="url(#sandg)" stroke-width="42" fill="none"/>
+      <g class="trek"><g transform="translate(170 360) scale(0.85)"><g class="walk"><path class="camel" d="M2 20 C2 14 8 10 16 11 C22 12 26 16 26 22 C26 32 30 38 38 38 C44 24 52 12 62 12 C74 12 82 24 88 34 C96 36 102 40 104 46 L108 58 C104 60 100 60 98 58 L96 62 L94 90 L88 90 L86 64 L84 90 L78 90 L77 64 L54 64 L52 90 L46 90 L45 64 L42 90 L36 90 L34 60 C30 56 26 50 22 40 C20 34 16 28 12 28 L6 28 C3 27 2 24 2 20Z"/><path class="cameld" d="M86 64 L84 90 L78 90 L77 64Z M45 64 L42 90 L36 90 L35 64Z"/><path d="M44 22 L82 22 L80 36 L46 36Z" fill="#c73a45"/><rect class="gold" x="46" y="35" width="34" height="3"/><rect x="48" y="4" width="30" height="17" rx="5" fill="#b3202e"/><rect class="gold" x="61" y="4" width="4" height="17"/><rect class="gold" x="52" y="-6" width="22" height="11" rx="4"/><circle cx="12" cy="17" r="1.6" fill="#1e1416"/></g></g><g transform="translate(292 356) scale(0.9)"><g class="walk w2"><path class="camel" d="M2 20 C2 14 8 10 16 11 C22 12 26 16 26 22 C26 32 30 38 38 38 C44 24 52 12 62 12 C74 12 82 24 88 34 C96 36 102 40 104 46 L108 58 C104 60 100 60 98 58 L96 62 L94 90 L88 90 L86 64 L84 90 L78 90 L77 64 L54 64 L52 90 L46 90 L45 64 L42 90 L36 90 L34 60 C30 56 26 50 22 40 C20 34 16 28 12 28 L6 28 C3 27 2 24 2 20Z"/><path class="cameld" d="M86 64 L84 90 L78 90 L77 64Z M45 64 L42 90 L36 90 L35 64Z"/><path d="M44 22 L82 22 L80 36 L46 36Z" fill="#c73a45"/><rect class="gold" x="46" y="35" width="34" height="3"/><rect x="48" y="4" width="30" height="17" rx="5" fill="#b3202e"/><rect class="gold" x="61" y="4" width="4" height="17"/><rect class="gold" x="52" y="-6" width="22" height="11" rx="4"/><circle cx="12" cy="17" r="1.6" fill="#1e1416"/></g></g><g transform="translate(418 352) scale(0.95)"><g class="walk w3"><path class="camel" d="M2 20 C2 14 8 10 16 11 C22 12 26 16 26 22 C26 32 30 38 38 38 C44 24 52 12 62 12 C74 12 82 24 88 34 C96 36 102 40 104 46 L108 58 C104 60 100 60 98 58 L96 62 L94 90 L88 90 L86 64 L84 90 L78 90 L77 64 L54 64 L52 90 L46 90 L45 64 L42 90 L36 90 L34 60 C30 56 26 50 22 40 C20 34 16 28 12 28 L6 28 C3 27 2 24 2 20Z"/><path class="cameld" d="M86 64 L84 90 L78 90 L77 64Z M45 64 L42 90 L36 90 L35 64Z"/><path d="M44 22 L82 22 L80 36 L46 36Z" fill="#c73a45"/><rect class="gold" x="46" y="35" width="34" height="3"/><rect x="48" y="4" width="30" height="17" rx="5" fill="#b3202e"/><rect class="gold" x="61" y="4" width="4" height="17"/><rect class="gold" x="52" y="-6" width="22" height="11" rx="4"/><circle cx="12" cy="17" r="1.6" fill="#1e1416"/></g></g>
+        <path d="M188 378 C230 392 262 384 291 378 M310 374 C352 388 386 380 418 372" stroke="#6e4a2c" stroke-width="1.6" fill="none"/>
+      </g>
+      <g class="drive2">
+      <ellipse class="shade" cx="740" cy="450" rx="62" ry="6" style="opacity:.5"/>
+      <g class="bump">
+      <rect class="van" x="712" y="392" width="82" height="48" rx="5"/>
+      <path class="van" d="M714 402 L698 404 Q688 406 686 414 L684 440 L714 440Z"/>
+      <path class="glass" d="M710 407 L699 409 Q692 411 691 420 L710 420Z"/>
+      <rect class="vred" x="712" y="428" width="82" height="5"/>
+      <use href="#mk" x="735" y="396" width="38" height="31"/>
+      </g>
+      <circle class="tire" cx="702" cy="442" r="10"/><circle class="hub" cx="702" cy="442" r="4"/><path class="spk" d="M702 437.5v9M697.5 442h9"/>
+      <circle class="tire" cx="774" cy="442" r="10"/><circle class="hub" cx="774" cy="442" r="4"/><path class="spk" d="M774 437.5v9M769.5 442h9"/>
+    
+      </g>
     </g>
   </svg>
   <button type="button" class="still-btn" id="still-btn" aria-pressed="false" title="עצירת התנועה באיור"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg><span class="sr">עצירת התנועה באיור</span></button>
@@ -511,11 +782,31 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
             </ul>
             <p class="foot-n"><a href="#caterers">לכל ההתחייבות לספקים</a></p>
           </div>
+          <div class="pledge"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+            <p class="who">למי שקונה ציוד למטבח</p>
+            <h3>בודקים בשבילכם, ואתם לא משלמים לנו שקל.</h3>
+            <ul class="checks">
+              <li>בדיקת ההצעה שקיבלתם, בלי עלות ובלי התחייבות</li>
+              <li>אותו דגם, או שווה ערך שאומרים לכם עליו במפורש</li>
+              <li>אם ההצעה שלכם טובה, נגיד לכם לחתום עליה</li>
+            </ul>
+            <p class="foot-n"><a href="#equipment">לכל ההתחייבות למי שקונה ציוד</a></p>
+          </div>
+          <div class="pledge"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+            <p class="who">לעסקים שנפתחים או מתרחבים</p>
+            <h3>מתחילים בשיחה אחת, בלי התחייבות.</h3>
+            <ul class="checks">
+              <li>שיחת היכרות ומפת דרכים ראשונה, בלי עלות</li>
+              <li>לפני כל שלב מקבלים הצעת מחיר כתובה</li>
+              <li>איש מקצוע לכל תחום, ואנחנו מתאמים ביניהם</li>
+            </ul>
+            <p class="foot-n"><a href="#services">לכל השירותים לעסקים שנפתחים</a></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="split" aria-label="למי אנחנו עובדים">
+    <section class="split four" aria-label="למי אנחנו עובדים">
       <div class="pane r"><div>
         <p class="who">ללקוחות</p>
         <h2>צריכים הסעדה לעובדים, למוסד או לאירוע?</h2>
@@ -535,6 +826,26 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <li>משלמים רק על לקוח שחתם אצלכם</li>
         </ul>
         <a class="btn lt" href="#caterers">איך עובדים איתנו</a>
+      </div></div>
+      <div class="pane g"><div>
+        <p class="who">למי שקונה ציוד למטבח</p>
+        <h2>קיבלתם הצעה על ציוד? רגע לפני שחותמים.</h2>
+        <ul class="ticks">
+          <li>בודקים את ההצעה שקיבלתם, בלי עלות</li>
+          <li>אותו דגם, עם אחריות, התקנה ושירות</li>
+          <li>אתם לא משלמים לנו: את העמלה משלם הספק</li>
+        </ul>
+        <a class="btn dk" href="#equipment">לבדיקת הצעה</a>
+      </div></div>
+      <div class="pane c"><div>
+        <p class="who">לעסקים שנפתחים או מתרחבים</p>
+        <h2>פותחים עסק הסעדה? כתובת אחת.</h2>
+        <ul class="ticks">
+          <li>רישיון עסק ואישורים, עם מומחי רישוי</li>
+          <li>תוכנית עסקית, מימון ותכנון המטבח</li>
+          <li>וכשהעסק מוכן, גם לקוחות</li>
+        </ul>
+        <a class="btn pri" href="#services">לכל השירותים</a>
       </div></div>
     </section>
 
@@ -560,7 +871,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <div>
           <p>מי שמחפש הסעדה לא מכיר את כל הקייטרינגים וספקי ההסעדה בשוק, וספק טוב לא יודע מי מחפש עכשיו. משי עומדת באמצע: מכירה את שני הצדדים, מוצאת את ההתאמה, ודואגת שהקשר יחזיק לאורך זמן.</p>
           <p>מחיר נכון, לא רק מחיר נמוך. אנחנו מוצאים לכל לקוח ספק שנותן אוכל טוב ושירות אמין במחיר הוגן, שמתאים לתקציב שלו. הצעה שנבנית רק סביב המחיר הכי נמוך לא פעם מתקשה להחזיק: האיכות יורדת, הלקוח מתאכזב וההתקשרות נגמרת מוקדם. אנחנו בונים התקשרויות שמחזיקות לאורך שנים, כי הן טובות לשני הצדדים.</p>
-          <p>משי פועלת בכל תחומי ההסעדה ובכל הארץ: הסעדה מוסדית, מכרזים ציבוריים, חברות ומשרדים, אירועים ולקוחות פרטיים, ועוד.</p>
+          <p>משי פועלת בכל תחומי ההסעדה ובכל הארץ: הסעדה מוסדית, מכרזים ציבוריים, חברות ומשרדים, אירועים ולקוחות פרטיים, ועוד. ואנחנו מלווים גם עסקים שנפתחים או מתרחבים: ציוד למטבחים מקצועיים, רישוי ואישורים, ותוכנית&nbsp;עסקית.</p>
         </div>
         </div>
       </div>
@@ -569,12 +880,12 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <section class="band redband">
       <div class="wrap two">
         <div>
-          <span class="tag">שירותים לעסקי הסעדה</span>
-          <h2>פותחים או מרחיבים<br> עסק הסעדה?</h2>
+          <span class="tag">דוגמה אמיתית: ציוד למטבח</span>
+          <h2>אותו תנור.<br> 13,000 ₪ פחות.</h2>
         </div>
         <div>
-          <p class="lead">יש לנו אנשי מקצוע לכל שלב: אדריכלים ומתכנני מטבחים, יועצים פיננסיים וכלכליים, מומחי רישוי וספקי ציוד. כתובת אחת, מהתוכנית העסקית ועד&nbsp;הלקוחות.</p>
-          <a class="btn lt" href="#services">לכל השירותים</a>
+          <p class="lead">לקוח קיבל הצעה של 95,000 ₪ על תנור מקצועי, ובדק אותה איתנו לפני שחתם. דרך ספק שאנחנו עובדים איתו, הוא קנה את אותו תנור בדיוק ב-82,000&nbsp;₪.</p>
+          <a class="btn lt" href="#equipment">גם לי יש הצעה לבדוק</a>
         </div>
       </div>
     </section>
@@ -799,6 +1110,115 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     </section>
   </div>
   <!-- שירותים לעסקי הסעדה -->
+  <!-- ציוד למטבח -->
+  <div data-view="equipment" hidden>
+    <section class="band pband" id="e-pledge">
+      <div class="wrap">
+        <h2>ההתחייבות שלנו אליכם</h2>
+        <div class="pledges">
+          <div class="pledge"><span class="seal" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+            <p class="who">ההתחייבות של משי למי שקונה ציוד</p>
+            <h3>בודקים בשבילכם, ואתם לא משלמים לנו שקל.</h3>
+            <ul class="checks">
+              <li>בדיקת ההצעה שקיבלתם, בלי עלות ובלי התחייבות</li>
+              <li>את העמלה שלנו משלם הספק, לא אתם</li>
+              <li>משווים את אותו דגם, או דגם שווה ערך שאומרים לכם עליו במפורש</li>
+              <li>אם ההצעה שקיבלתם טובה, נגיד לכם לחתום עליה</li>
+              <li>חוזרים אליכם תוך יום עסקים אחד</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="e-example">
+      <div class="wrap">
+        <span class="tag">דוגמה אמיתית</span>
+        <h2>אותו תנור. 13,000 ₪ פחות.</h2>
+        <p class="lead">לקוח קיבל הצעת מחיר לתנור מקצועי, ובדק אותה איתנו לפני שחתם. דרך ספק שאנחנו עובדים איתו, הוא קנה את אותו תנור בדיוק, במחיר נמוך&nbsp;יותר.</p>
+        <div class="eqnums">
+          <div class="was">ההצעה שהלקוח קיבל<b>95,000 ₪</b></div>
+          <div class="now">המחיר דרך משי<b>82,000 ₪</b></div>
+          <div class="save">הלקוח חסך<b>13,000 ₪</b></div>
+        </div>
+        <p class="fine">כל הצעה שונה, ולא תמיד יש מחיר טוב יותר. כשההצעה שקיבלתם טובה, נגיד לכם, ואתם לא משלמים לנו&nbsp;כלום.</p>
+      </div>
+    </section>
+    <section class="band soft">
+      <div class="wrap">
+        <h2>לחתום, או לבדוק קודם?</h2>
+        <p class="lead">ציוד למטבח הוא השקעה של עשרות ומאות אלפי שקלים. בדיקה אחת יכולה לחסוך&nbsp;הרבה.</p>
+        <div class="vs">
+          <div><h3>לחתום על ההצעה הראשונה</h3><p class="sub">ומקווים שהמחיר הוגן</p>
+            <ul class="checks x"><li>קשה לדעת אם המחיר הוגן</li><li>משווים לבד דגמים ומפרטים</li><li>מגלים אחר כך מה לא כלול: התקנה, הובלה, שירות</li><li>תקלה אחרי הקנייה? מתמודדים לבד</li></ul></div>
+          <div class="us"><h3>לבדוק עם משי</h3><p class="sub">ויודעים שהמחיר הוגן</p>
+            <ul class="checks"><li>בודקים את ההצעה שקיבלתם, בלי עלות</li><li>מביאים הצעה מספקים שאנחנו מכירים ובחרנו</li><li>משווים אותו דגם: אחריות, אספקה, התקנה ושירות</li><li>אומרים לכם בכנות אם ההצעה שלכם טובה</li><li>נשארים בקשר גם אחרי ההתקנה</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap">
+        <h2>ככה זה עובד</h2>
+        <p class="lead">ארבעה צעדים, ואתם מחליטים בכל&nbsp;אחד.</p>
+        <ol class="steps" style="padding:0;list-style:none">
+          <li><b>שולחים לנו את ההצעה</b><span>צילום של הצעת המחיר, או רק מה צריך: איזה ציוד, כמה ועד מתי.</span></li>
+          <li><b>בודקים ומשווים</b><span>מול ספקים שאנחנו מכירים: אותו דגם או שווה ערך, עם אחריות, התקנה ושירות.</span></li>
+          <li><b>מקבלים תשובה ברורה</b><span>הצעה טובה יותר, או המלצה לחתום על מה שיש לכם. ההחלטה שלכם.</span></li>
+          <li><b>מלווים עד שהמטבח עובד</b><span>הזמנה, אספקה והתקנה. ואם צריך גם רישוי או לקוחות, משי כאן.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="band soft">
+      <div class="wrap">
+        <h2>מה אתם מקבלים</h2>
+        <div class="offer">
+          <div><h3>מחיר טוב יותר</h3><p>ספקים שעובדים איתנו נותנים מחיר שקשה לקבל לבד. בעסקה אמיתית, לקוח חסך 13,000 ₪ על תנור אחד.</p></div>
+          <div><h3>אתם לא משלמים לנו</h3><p>את העמלה שלנו משלם הספק. אתם משלמים רק על הציוד, במחיר שסיכמנו.</p></div>
+          <div><h3>השוואה אמיתית</h3><p>אותו דגם, או שווה ערך שאומרים לכם עליו. משווים גם אחריות, אספקה, התקנה ושירות, לא רק את השורה התחתונה.</p></div>
+          <div><h3>ספקים שנבחרו בקפידה</h3><p>עובדים רק עם ספקים שאנחנו מכירים: עם שם טוב בשוק, אחריות ושירות אחרי המכירה.</p></div>
+          <div><h3>תשובה כנה</h3><p>אם ההצעה שקיבלתם טובה, נגיד לכם לחתום עליה. לא ממציאים בעיות כדי למכור.</p></div>
+          <div><h3>ליווי גם אחרי</h3><p>בעיה בשירות או באחריות? אנחנו מול הספק בשבילכם, כדי שהמטבח ימשיך לעבוד.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap two">
+        <div>
+          <h2>ציוד שאנחנו בודקים</h2>
+          <p class="lead">פריט אחד או מטבח שלם, לכל עסק שקונה ציוד למטבח מקצועי: מסעדות, בתי קפה, מאפיות, קייטרינגים, מוסדות, אולמות ועוד. בכל&nbsp;הארץ.</p>
+          <ul class="chips"><li>תנורים קומבי</li><li>תנורי אפייה</li><li>כיריים ופלנצ׳ות</li><li>מטגנות</li><li>מקררים ומקפיאים</li><li>חדרי קירור</li><li>מדיחי כלים</li><li>מנדפים ואוורור</li><li>שולחנות ומשטחי נירוסטה</li><li>מיקסרים ומעבדי מזון</li><li>מכונות קרח</li><li>מטבח שלם</li><li>ועוד</li></ul>
+        </div>
+        <div>
+          <h3>מה כדאי לשלוח לנו</h3>
+          <ul class="checks"><li>הצעת המחיר שקיבלתם (צילום מספיק)</li><li>איזה ציוד צריך, וכמה</li><li>מה כבר יש במטבח: גז, חשמל ומנדף</li><li>עד מתי צריך את הציוד</li><li>איפה העסק נמצא</li><li>תקציב משוער, אם יש</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="band redband">
+      <div class="wrap two">
+        <h2>לפני שחותמים, שווה לבדוק.</h2>
+        <div>
+          <p class="lead">שלחו לנו את ההצעה שקיבלתם. הבדיקה בלי עלות, ואם ההצעה שלכם טובה, נגיד&nbsp;לכם.</p>
+          <a class="btn lt" href="#contact" data-go="contact">לבדיקת ההצעה</a>
+        </div>
+      </div>
+    </section>
+    <section class="band soft">
+      <div class="wrap">
+        <h2>שאלות נפוצות</h2>
+        <div class="faq">
+          <details><summary>כמה זה עולה לנו?</summary><p>כלום. בדיקת ההצעה בלי עלות ובלי התחייבות. אם תקנו דרכנו, את העמלה שלנו משלם הספק, ואתם משלמים רק את המחיר שסיכמנו.</p></details>
+          <details><summary>ואם לא תמצאו מחיר טוב יותר?</summary><p>נגיד לכם. לפעמים ההצעה שקיבלתם כבר טובה, ואז ההמלצה שלנו היא לחתום עליה. לא שילמתם כלום, ואתם יודעים שהמחיר הוגן.</p></details>
+          <details><summary>זה אותו ציוד?</summary><p>משווים את אותו דגם. אם אנחנו מציעים דגם אחר, אומרים לכם את זה במפורש ומסבירים מה ההבדל. בודקים גם אחריות, אספקה, התקנה ושירות, כדי שההשוואה תהיה הוגנת.</p></details>
+          <details><summary>מי נותן אחריות ושירות?</summary><p>הספק שממנו קונים, כמו בכל קנייה. אנחנו בודקים מראש מה כלול, ואם יש בעיה, אנחנו מול הספק בשבילכם.</p></details>
+          <details><summary>אפשר גם לפריט אחד?</summary><p>כן. תנור אחד, מקרר אחד, מטבח שלם, או כל ציוד אחר שצריך.</p></details>
+          <details><summary>אין לנו עדיין הצעת מחיר. אפשר בכל זאת?</summary><p>בטח. ספרו לנו מה אתם צריכים, ונביא לכם הצעה מספק שאנחנו מכירים.</p></details>
+          <details><summary>אנחנו פותחים עסק. אתם עוזרים גם ברישוי?</summary><p>כן. יש לנו אנשי מקצוע לתוכנית עסקית, לרישיון עסק ולאישורים, וגם לתכנון המטבח. כל הפרטים ב<a href="#services">עמוד השירותים</a>.</p></details>
+          <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
+        </div>
+        <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
+      </div>
+    </section>
+  </div>
   <div data-view="services" hidden>
     <section class="band pband" id="s-pledge">
       <div class="wrap">
@@ -824,11 +1244,26 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <ol class="steps six" style="padding:0;list-style:none">
           <li><b>תוכנית עסקית</b><span>קונספט, תקציב, תמחור ותחזית, ותוכנית פעולה חכמה לפתיחה או להרחבה.</span><span class="pro"><b>מי איתכם:</b> יועצים עסקיים וכלכליים, שבונים תוכניות עסקיות לעסקי הסעדה.</span></li>
           <li><b>מימון וליווי מול הבנק</b><span>תוכנית פיננסית נכונה, הלוואות ומימון בתנאים שמתאימים לעסק, וליווי מול הבנקים.</span><span class="pro"><b>מי איתכם:</b> יועצים פיננסיים וכלכליים, ומומחים למימון ולהלוואות לעסקים.</span></li>
-          <li><b>תכנון, הקמה וציוד</b><span>תכנון המקום והמטבח, תנורים וכל הציוד התעשייתי, עם התקנה ושירות.</span><span class="pro"><b>מי איתכם:</b> אדריכלים ומתכנני מטבחים מקצועיים, וספקי ציוד תעשייתי.</span></li>
-          <li><b>רישיונות ואישורים</b><span>ליווי בהוצאת רישיון עסק ובכל האישורים שעסק מזון צריך.</span><span class="pro"><b>מי איתכם:</b> מומחים לרישוי עסקים, שמכירים את הדרישות של עסקי מזון.</span></li>
+          <li><b>תכנון, הקמה וציוד</b><span>תכנון המקום והמטבח, תנורים וכל הציוד התעשייתי, עם התקנה ושירות.</span><span class="pro"><b>מי איתכם:</b> אדריכלים ומתכנני מטבחים מקצועיים, וספקי ציוד תעשייתי. קיבלתם כבר הצעה על ציוד? <a href="#equipment">נבדוק אותה בלי עלות</a>.</span></li>
+          <li><b>רישיונות ואישורים</b><span>ליווי בהוצאת רישיון עסק ובכל האישורים שעסק מזון צריך.</span><span class="pro"><b>מי איתכם:</b> מומחים לרישוי עסקים, שמכירים את הדרישות של עסקי מזון. <a href="#s-lic" data-go="s-lic">עוד על רישוי ואישורים</a></span></li>
           <li><b>לקוחות ושיווק</b><span>כאן משי בבית: מביאים לקוחות, מכרזים והתקשרויות קבועות.</span><span class="pro"><b>מי איתכם:</b> אנשי השיווק והמכירות של משי, עם עשרות שנות ניסיון בתחום.</span></li>
           <li><b>ליווי לאורך כל הדרך</b><span>נשארים איתכם גם אחרי הפתיחה, ושומרים על הקשר עם הלקוחות.</span><span class="pro"><b>מי איתכם:</b> משי, מהשיחה הראשונה ועד הרבה אחרי הפתיחה.</span></li>
         </ol>
+      </div>
+    </section>
+    <section class="band soft" id="s-lic">
+      <div class="wrap">
+        <span class="tag">רישוי ואישורים</span>
+        <h2>רישיון עסק ואישורים, בלי להיתקע בדרך</h2>
+        <p class="lead">עסק מזון צריך רישיון עסק, והאישורים מגיעים מכמה גורמים, למשל הרשות המקומית, משרד הבריאות וכבאות והצלה. לכל אחד יש דרישות משלו, ואחד מהם יכול לעכב את כל הפתיחה. מומחי הרישוי שאנחנו עובדים איתם מכירים את הדרך, ומלווים אתכם&nbsp;בה.</p>
+        <div class="offer four">
+          <div><h3>מה צריך בדיוק</h3><p>בודקים איזה רישיון ואילו אישורים העסק שלכם צריך, לפי סוג העסק והמקום.</p></div>
+          <div><h3>תוכניות ומסמכים</h3><p>מכינים את התוכניות והמסמכים שהרשויות מבקשות, לפני שמגישים.</p></div>
+          <div><h3>מטבח שעומד בדרישות</h3><p>מתאמים בין מתכנן המטבח, ספק הציוד ומומחה הרישוי, כדי שלא תצטרכו לשנות אחר כך.</p></div>
+          <div><h3>ליווי עד האישור</h3><p>עוקבים אחרי הבקשה מול הגורמים, ועונים על מה שהם מבקשים.</p></div>
+        </div>
+        <p class="note"><b>מתי כדאי להתחיל?</b> הכי טוב לפני שחותמים על המקום ולפני שמזמינים ציוד. ככה יודעים מראש מה המקום צריך, ולא מגלים את זה אחרי&nbsp;ההשקעה.</p>
+        <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחה על רישוי</a></div>
       </div>
     </section>
 
@@ -892,7 +1327,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <div class="faq">
           <details><summary>מה משי עושה?</summary><p>משי אס.אמ.סי היא חברת מכירות, שיווק וייעוץ לעולם ההסעדה. אנחנו מחברים בין קייטרינגים וספקי הסעדה שבחרנו בקפידה לבין לקוחות שצריכים אותם: מפעלים, משרדים, מוסדות, ישיבות, אירועים ולקוחות פרטיים. אנחנו מלווים גם עסקי הסעדה שנפתחים או מתרחבים, ובודקים הצעות מחיר על ציוד למטבחים מקצועיים. ואחרי החתימה אנחנו לא נעלמים: נשארים איתכם לאורך כל&nbsp;ההתקשרות.</p></details>
           <details><summary>כמה זה עולה?</summary><p>ללקוחות זה לא עולה כלום: את העמלה שלנו משלם הספק, והיא לא מתווספת למחיר שלכם. ספקי הסעדה לא משלמים דמי הצטרפות, ומשלמים עמלה רק על לקוח שחתם אצלם. ולעסקים שנפתחים, שיחת ההיכרות ומפת הדרכים הראשונה בלי&nbsp;עלות.</p></details>
-          <details><summary>מה זה "ההתחייבות של משי"?</summary><p>ההבטחות שלנו אליכם, בכתב. ללקוחות: לא משלמים לנו שקל, ואם הספק לא עומד במה שסוכם, אנחנו מטפלים. לספקי הסעדה: לא הבאנו לקוח? לא שילמתם שקל. לעסקים שנפתחים: מתחילים בשיחה אחת, בלי התחייבות. את ההתחייבות המלאה ואת התנאים שלה תמצאו בעמוד של כל אחד: <a href="#clients">ללקוחות</a>, <a href="#caterers">לספקי הסעדה</a> ו<a href="#services">לעסקים שנפתחים</a>.</p></details>
+          <details><summary>מה זה "ההתחייבות של משי"?</summary><p>ההבטחות שלנו אליכם, בכתב. ללקוחות: לא משלמים לנו שקל, ואם הספק לא עומד במה שסוכם, אנחנו מטפלים. לספקי הסעדה: לא הבאנו לקוח? לא שילמתם שקל. לעסקים שנפתחים: מתחילים בשיחה אחת, בלי התחייבות. ולמי שקונה ציוד: בודקים בשבילכם, ואתם לא משלמים לנו שקל. את ההתחייבות המלאה ואת התנאים שלה תמצאו בעמוד של כל אחד: <a href="#clients">ללקוחות</a>, <a href="#caterers">לספקי הסעדה</a> ו<a href="#services">לעסקים שנפתחים</a>.</p></details>
           <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ. אנחנו מתאימים לכם ספק שמגיע לאזור שלכם ועומד בהיקף שאתם&nbsp;צריכים.</p></details>
           <details><summary>יש לכם משרד? אפשר להיפגש?</summary><p>אין לנו משרד שמקבל קהל. נפגשים במקום שנוח לכם, או בשיחת וידאו. ואם צריך התאמת נגישות לפגישה, ספרו לנו ונדאג&nbsp;לה.</p></details>
           <details><summary>איך פונים אליכם?</summary><p>משאירים פרטים <a href="#contact" data-go="contact">בטופס שבתחתית העמוד</a>, ואנחנו חוזרים&nbsp;אליכם.</p></details>
@@ -923,13 +1358,13 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     </section>
     <section class="band fgroup" id="faq-eq">
       <div class="wrap">
-        <div class="fhead"><h2>ציוד למטבחים מקצועיים</h2><a href="https://meshismc.co.il/tziyud/">לדף על בדיקת הצעות לציוד<span aria-hidden="true"> ←</span></a></div>
+        <div class="fhead"><h2>ציוד למטבחים מקצועיים</h2><a href="#equipment">לעמוד הציוד<span aria-hidden="true"> ←</span></a></div>
         <div class="faq">
           <details><summary>כמה זה עולה לנו?</summary><p>כלום. בדיקת ההצעה בלי עלות ובלי התחייבות. אם תקנו דרכנו, את העמלה שלנו משלם הספק, ואתם משלמים רק את המחיר שסיכמנו.</p></details>
           <details><summary>ואם לא תמצאו מחיר טוב יותר?</summary><p>נגיד לכם. לפעמים ההצעה שקיבלתם כבר טובה, ואז ההמלצה שלנו היא לחתום עליה. לא שילמתם כלום, ואתם יודעים שהמחיר הוגן.</p></details>
           <details><summary>זה אותו ציוד?</summary><p>משווים את אותו דגם. אם אנחנו מציעים דגם אחר, אומרים לכם את זה במפורש ומסבירים מה ההבדל. בודקים גם אחריות, אספקה, התקנה ושירות, כדי שההשוואה תהיה הוגנת.</p></details>
           <details><summary>מי נותן אחריות ושירות?</summary><p>הספק שממנו קונים, כמו בכל קנייה. אנחנו בודקים מראש מה כלול, ואם יש בעיה, אנחנו מול הספק בשבילכם.</p></details>
-          <details><summary>אפשר גם לפריט אחד?</summary><p>כן. תנור אחד, מקרר אחד, או מטבח שלם.</p></details>
+          <details><summary>אפשר גם לפריט אחד?</summary><p>כן. תנור אחד, מקרר אחד, מטבח שלם, או כל ציוד אחר שצריך.</p></details>
           <details><summary>אין לנו עדיין הצעת מחיר. אפשר בכל זאת?</summary><p>בטח. ספרו לנו מה אתם צריכים, ונביא לכם הצעה מספק שאנחנו מכירים.</p></details>
           <details><summary>אנחנו פותחים עסק. אתם עוזרים גם ברישוי?</summary><p>כן. יש לנו אנשי מקצוע לתוכנית עסקית, לרישיון עסק ולאישורים, וגם לתכנון המטבח. כל הפרטים ב<a href="#services">עמוד השירותים</a>.</p></details>
           <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
@@ -1079,6 +1514,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <select id="f-role">
           <option value="clients">עסק, מוסד או לקוח פרטי שצריך הסעדה</option>
           <option value="caterers">קייטרינג או ספק הסעדה</option>
+          <option value="equipment">קונים ציוד למטבח</option>
           <option value="services">עסק שנפתח או מתרחב</option>
         </select>
       </div>
@@ -1161,13 +1597,21 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <script>
 {
-  const V = ['home', 'clients', 'caterers', 'services', 'about', 'faq', 'access'];
+  const V = ['home', 'clients', 'caterers', 'equipment', 'services', 'about', 'faq', 'access'];
   const $ = id => document.getElementById(id);
   const ct = $('contact');
   const C = { phone: ct.dataset.phone.replace(/\D/g, ''), email: ct.dataset.email.trim(), person: ct.dataset.person.trim() };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
-  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', services: 'שירותים', about: 'מי אנחנו', faq: 'שאלות נפוצות', access: 'הצהרת נגישות' };
+  const NAMES = { clients: 'ללקוחות', caterers: 'לספקי הסעדה', equipment: 'ציוד למטבח', services: 'שירותים', about: 'מי אנחנו', faq: 'שאלות נפוצות', access: 'הצהרת נגישות' };
+  const SCENES = {
+    home: document.querySelector('.scene').getAttribute('aria-label'),
+    clients: 'איור: שולחן ערוך עם מנות חמות מתחת לשרשרת אורות, בניין משרדים מואר ואוהל של אירוע. בצד אחד שמש ועננים, ובצד השני ירח וכוכבים',
+    caterers: 'איור: מטבח של קייטרינג במרכז, ודרכים זהובות שיוצאות ממנו ללקוחות רבים מסביב: בית, מפעל, משרד, בית ספר, אולם אירועים ובית חולים',
+    equipment: 'איור: מטבח מקצועי מבפנים, עם מנדף, כיריים וסירים מהבילים, תנור קומבי ומקרר נירוסטה, ולידו תג מחיר זהוב: 95,000 ₪ מחוק, ומתחתיו 82,000 ₪',
+    services: 'איור: עסק חדש שנפתח. חזית עם שלט, סוכך וחלון ראווה ובו רישיון עסק ממוסגר, סרט אדום על הדלת, בלונים ושלט "פתוח"',
+    about: 'איור: שיירת גמלים עם צרורות משי על דרך חולית בלילה, והדרך הופכת לכביש שעליו נוסע רכב החלוקה של משי, אל המשרד והקייטרינג של היום'
+  };
   const baseTitle = document.title;
   let firstShow = true;
   let roleTouched = false;
@@ -1181,7 +1625,9 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     document.querySelectorAll('.links a').forEach(a => {
       if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if ((v === 'clients' || v === 'caterers' || v === 'services') && !roleTouched) $('f-role').value = v;
+    if ((v === 'clients' || v === 'caterers' || v === 'equipment' || v === 'services') && !roleTouched) $('f-role').value = v;
+    const sc = document.querySelector('.scene');
+    sc.setAttribute('aria-label', SCENES[v] || SCENES.home);
     compose();
     document.title = NAMES[v] ? NAMES[v] + ' | משי אס.אמ.סי' : baseTitle;
     scrollTo(0, 0);
@@ -1266,6 +1712,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   const roleTxt = {
     clients: 'אנחנו מחפשים הסעדה ונשמח לקבל הצעה.',
     caterers: 'אנחנו עסק בתחום ההסעדה ונשמח לשמוע על שיתוף פעולה.',
+    equipment: 'אנחנו קונים ציוד למטבח ונשמח שתבדקו בשבילנו את המחיר.',
     services: 'אנחנו פותחים או מרחיבים עסק הסעדה ונשמח לשמוע איך תוכלו לעזור.'
   };
   function text() {
@@ -1283,11 +1730,12 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   const msgPh = {
     clients: 'היי, אשמח שתחזרו אליי עם הצעת מחיר עבור 40 עובדים: ארוחת צהריים בימים א׳-ה׳, כשר למהדרין.',
     caterers: 'היי, אנחנו קייטרינג מהצפון ומספקים כ-300 מנות ביום. נשמח לשמוע על לקוחות חדשים ואיך עובדים איתכם.',
+    equipment: 'היי, קיבלנו הצעה של 60,000 ₪ על תנור קומבי ומקרר עומד. נשמח שתבדקו אם אפשר טוב יותר.',
     services: 'היי, אנחנו פותחים בית קפה בחודשים הקרובים ומחפשים ליווי ברישוי ובציוד למטבח.'
   };
   let failed = false;
   function subject() {
-    return { caterers: 'פנייה מהאתר של משי: ספק הסעדה', services: 'פנייה מהאתר של משי: פתיחה או הרחבה של עסק' }[$('f-role').value] || 'פנייה מהאתר של משי: מחפשים הסעדה';
+    return { caterers: 'פנייה מהאתר של משי: ספק הסעדה', equipment: 'פנייה מהאתר של משי: ציוד למטבח', services: 'פנייה מהאתר של משי: פתיחה או הרחבה של עסק' }[$('f-role').value] || 'פנייה מהאתר של משי: מחפשים הסעדה';
   }
   function compose() {
     const wa = $('wa'), mail = $('mail');
