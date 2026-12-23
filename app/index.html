@@ -194,7 +194,7 @@
   #pwdDlg form { display:grid; gap:8px; min-width:min(340px, 80vw); }
   #pwdDlg input { padding:9px 10px; font-size:16px; border:1px solid #c9cfdb; border-radius:8px; font-family:inherit; }
   #menu .who { padding:8px 12px 2px; font-size:13px; color:var(--muted); }
-  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear { display:none !important; }
+  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear, body.ro #qImportBox, body.ro #qSave { display:none !important; }
   /* 📚 מחירון ורישוי: הידע של סוכני הציוד והרישוי (docs/agents-equipment.md) */
   .kintro { color:#4f5668; font-size:14px; margin:0 0 10px; }
   .kjump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
@@ -242,6 +242,36 @@
   @media (max-width: 600px) { ul.tasks li { flex-wrap:wrap; } .tname { flex-basis:calc(100% - 100px); } .tmeta { flex-basis:100%; padding-inline-start:46px; } }
   .oldver { background:#fff1d6; color:#5c3a00; border-bottom:2px solid #f0a52a; padding:10px 16px; font-size:15px; line-height:1.5; }
   .oldver a { color:#8a2a00; font-weight:700; }
+  /* questionnaires: 📋 שאלון ללקוח, 🧭 הפרופיל שלי ו📁 התיקייה (מ-23/12/2026) */
+  dialog#qDlg { border:none; border-radius:12px; padding:0; width:min(680px, 96vw); max-height:94vh; }
+  dialog#qDlg form { padding:18px; }
+  .qq { border:1px solid var(--line); border-radius:10px; padding:8px 12px 10px; margin:0 0 10px; min-width:0; }
+  .qq legend { font-weight:600; padding:0 4px; font-size:15px; }
+  .qq .qh { font-weight:400; color:var(--muted); font-size:13px; }
+  .qtext { display:flex; flex-direction:column; gap:4px; }
+  .qtext input, .qother { width:100%; box-sizing:border-box; padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:16px; min-height:40px; }
+  .qother { margin-top:8px; }
+  .qopts { display:flex; flex-wrap:wrap; gap:6px; }
+  .qopt { position:relative; display:inline-flex; }
+  .qopt input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .qopt span { display:inline-flex; align-items:center; min-height:40px; padding:6px 12px; border:1px solid #b9c0cc; border-radius:20px; background:#fff; color:var(--ink); font-size:15px; line-height:1.3; cursor:pointer; }
+  .qopt input:checked + span { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .qopt input[type=checkbox]:checked + span::before { content:"✓ "; white-space:pre; }
+  .qopt input:focus-visible + span { outline:3px solid #ffbf47; outline-offset:2px; }
+  .qopt input:disabled + span { cursor:default; }
+  .qmax { margin:6px 0 0; color:#8a4b00; font-size:13px; }
+  .qmax:empty { display:none; }
+  .qtype { margin:4px 0 14px; }
+  .qfolder .qrow { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .qfolder .qrow .btn { flex:none; min-height:40px; }
+  .qok { color:#13703b; font-weight:600; }
+  .qtips { background:#fff8e6; border:1px solid #f0d9a0; border-radius:8px; padding:8px 12px; margin:10px 0 0; }
+  .qtips ul, .qknown { margin:6px 0 0; padding-inline-start:20px; }
+  .qtips li, .qknown li { margin:3px 0; line-height:1.5; }
+  .qmore { margin:10px 0 0; }
+  .qmore summary { cursor:pointer; color:var(--accent); min-height:32px; display:flex; align-items:center; }
+  .qta { width:100%; box-sizing:border-box; min-height:120px; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:8px; margin:6px 0; }
+  .qhidden { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -268,6 +298,7 @@
 </div>
 <div id="scrim" hidden></div>
 <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<dialog id="qDlg" aria-labelledby="qTitle"><form method="dialog" id="qForm"></form></dialog>
 <dialog id="viewer" aria-label="צפייה במסמך">
   <div class="vbar">
     <b id="vTitle"></b><span class="grow"></span><span id="vInfo" class="muted"></span>
@@ -1347,7 +1378,8 @@ async function addLog(t, id, ch, text, next) {
 function followRow(x) {
   const r = x.r, last = lastLog(r);
   const who = { caterers: "🍽️ קייטרינג", suppliers: "🏭 ספק ציוד", leads: "👥 לקוח", deals: "🔧 " + (r.kind || "ציוד ושירותים") }[x.t];
-  return li(x.t + ":" + r.id, `${esc(r.name)} <span class="who">${who} · ${esc(r.status || "")}</span>${last ? `<br><span class="muted" style="font-size:13px">${fmtDate(last.d)} · ${esc(last.ch)}${last.t ? ": " + esc(last.t) : ""}</span>` : ""}`, r.nextDate ? dueHtml(r.nextDate) : "");
+  const pa = r.profile && r.profile.a || {}, how = [pa.hot ? pa.hot.split(" ")[0] : "", pa.channel && pa.channel !== "__other" ? pa.channel : ""].filter(Boolean).join(" ");
+  return li(x.t + ":" + r.id, `${esc(r.name)} <span class="who">${who} · ${esc(r.status || "")}${how ? " · " + esc(how) : ""}</span>${last ? `<br><span class="muted" style="font-size:13px">${fmtDate(last.d)} · ${esc(last.ch)}${last.t ? ": " + esc(last.t) : ""}</span>` : ""}`, r.nextDate ? dueHtml(r.nextDate) : "");
 }
 function renderFollowups() {
   const q = $("search").value.trim();
@@ -2273,7 +2305,7 @@ function openForm(id) {
   if (tab === "leads" && id && (row.kind || kindOf(row)) === "עסק הסעדה שנפתח") extra += `<div class="card"><h4>🔧 צריכים גם ציוד, רישוי או תוכנית עסקית?</h4><p class="muted">פותחים עסקה ב"ציוד ושירותים", ושם יש הודעה מוכנה לספק וחישוב של העמלה.</p><button type="button" class="btn ghost" id="toDealBtn">פתח עסקה בציוד ושירותים</button></div>`;
   if (tab === "clients" && id) extra = `<p class="muted">עמלה נטו בחודש: <b>${money(monthly(row))}</b> · בחשבונית, כולל מע"מ: <b>${money(monthly(row) * (1 + VAT))}</b></p>`;
   $("dlgForm").innerHTML = `
-    <h3>${id ? "עריכת " : "הוספת "}${s.one}</h3>${tab === "tenders" && id ? docsCard(row) : ""}${tab === "leads" && id ? leadMsgHtml(row) + logCard(row) : ""}${tab === "deals" && id ? dealCards(row) : ""}${html}${extra}
+    <h3>${id ? "עריכת " : "הוספת "}${s.one}</h3>${id && Q_TABS.includes(tab) && tab !== "deals" ? folderHtml(tab, row) : ""}${tab === "tenders" && id ? docsCard(row) : ""}${tab === "leads" && id ? leadMsgHtml(row) + logCard(row) : ""}${tab === "deals" && id ? dealCards(row) + folderHtml(tab, row) : ""}${html}${extra}
     <div class="actions">
       <span>${id ? `<button type="button" class="btn danger" id="delBtn">מחיקה</button>` : ""}</span>
       <span><button type="button" class="btn ghost" id="cancelBtn">ביטול</button> <button type="submit" class="btn">שמירה</button></span>
@@ -2345,6 +2377,248 @@ $("dlgForm").addEventListener("click", e => {
     if (rmArmed !== i) { rmArmed = i; rm.textContent = "בטוח? לחץ שוב"; return; }
     rmArmed = null; removeFile(i);
   }
+});
+
+// ----- שאלונים ותיקיית לקוח (מ-23/12/2026) -----
+// שני שאלונים לכל לקוח, קייטרינג, ספק ועסקה: "📋 שאלון ללקוח" (הלקוח עונה, או שגלעד ממלא איתו בשיחה)
+// ו"🧭 הפרופיל שלי" (גלעד מסמן, והמערכת אומרת איך לפנות). השאלות ב-app/questionnaires.json, ו-tools/questionnaires.py מעתיק אותן לכאן
+/*QBANK:BEGIN*/const QBANK = {"version":1,"contact":[{"id":"c_name","t":"שם העסק או הארגון","k":"text","ph":"למשל: קייטרינג הגליל"},{"id":"c_person","t":"השם שלכם","k":"text","ph":"שם מלא"},{"id":"c_role","t":"התפקיד","k":"text","ph":"למשל: בעלים, מנהלת רכש"},{"id":"c_phone","t":"טלפון","k":"text","ph":"050-0000000"},{"id":"c_email","t":"מייל","k":"text","ph":"name@example.com"},{"id":"c_city","t":"עיר","k":"text","ph":"למשל: מעלה אדומים"}],"map":{"c_name":"name","c_person":"contact","c_phone":"phone","c_email":"email","c_city":"area"},"client":{"caterer":{"title":"ספק הסעדה","for":"קייטרינג, מסעדה, כיבוד, מאפייה ועוד","intro":"כמה שאלות קצרות, כדי שנכיר אתכם ונביא לכם לקוחות שמתאימים לכם באמת.","link":"meshismc.co.il/sapakim","q":[{"id":"biz","t":"מה אתם?","k":"one","o":["קייטרינג מוסדי","קייטרינג לאירועים","מסעדה","כיבוד ומגשי אירוח","מאפייה או קונדיטוריה","חברת הסעדה (מפעילים מטבח אצל הלקוח)"],"other":true},{"id":"serve","t":"למי אתם מספקים היום?","k":"many","o":["מפעלים וחברות","משרדים והייטק","בתי ספר, גנים וצהרונים","ישיבות ופנימיות","בתי אבות ובתי חולים","צבא וביטחון","רשויות","אירועים וכנסים","לקוחות פרטיים"],"other":true},{"id":"want","t":"לאילו לקוחות הייתם רוצים עוד?","k":"many","o":["מפעלים וחברות","משרדים והייטק","בתי ספר, גנים וצהרונים","ישיבות ופנימיות","בתי אבות ובתי חולים","צבא וביטחון","רשויות","אירועים וכנסים","לקוחות פרטיים"],"other":true},{"id":"meals","t":"כמה מנות ביום אתם יכולים לספק?","k":"one","o":["עד 100","100 עד 300","300 עד 1,000","1,000 עד 3,000","יותר מ-3,000"]},{"id":"room","t":"כמה מקום יש לכם ללקוחות חדשים?","k":"one","o":["הרבה, רוצים לגדול","קצת","כמעט מלאים","תלוי בעונה"]},{"id":"areas","t":"לאילו אזורים אתם מגיעים?","k":"many","o":["צפון","חיפה והקריות","שרון","מרכז","ירושלים והסביבה","שפלה","דרום","יהודה ושומרון","כל הארץ"]},{"id":"kosher","t":"כשרות","k":"one","o":["בלי כשרות","כשרות רבנות","רבנות מהדרין","בד\"ץ"],"other":true},{"id":"service","t":"מה אתם נותנים?","k":"many","o":["משלוח של אוכל מוכן","חלוקה במקום עם צוות","הגשה באירוע","הפעלה של חדר אוכל","מנות אישיות ארוזות","מנות מותאמות לאלרגיות","צמחוני וטבעוני","ללא גלוטן","ארוחות לילדים"],"other":true},{"id":"strong","t":"מה הכי מייחד אתכם?","k":"many","o":["האוכל: טעים וביתי","חומרי גלם","שירות ואמינות","גמישות","מחיר","כשרות","ניסיון ושם טוב בשוק"],"other":true,"max":3,"hint":"עד 3"},{"id":"tenders","t":"מכרזים","k":"one","o":["מגישים הרבה","מגישים לפעמים","לא מגישים, אבל רוצים","לא מעוניינים"]},{"id":"ready","t":"מה כבר יש לכם?","k":"many","o":["רישיון עסק","תעודת כשרות","ביטוח","אישורים של משרד הבריאות","תפריט מעוצב","לוגו","אתר","אינסטגרם או פייסבוק","תמונות מקצועיות של האוכל","המלצות מלקוחות"]},{"id":"help","t":"במה נוכל לעזור לכם?","k":"many","o":["עוד לקוחות קבועים","מכרזים","אירועים","תפריט או חומרים מעוצבים","הצעת מחיר מעוצבת","שיווק ברשתות","ציוד למטבח"],"other":true},{"id":"team","t":"כמה עובדים יש לכם?","k":"one","o":["עד 5","5 עד 20","20 עד 50","יותר מ-50"]},{"id":"years","t":"כמה שנים אתם בתחום?","k":"one","o":["פחות משנה","1 עד 3","3 עד 10","יותר מ-10"]},{"id":"talk","t":"איך נוח לכם לדבר?","k":"many","o":["וואטסאפ","שיחת טלפון","מייל","פגישה"]}]},"buyer":{"title":"לקוח שמחפש הסעדה","for":"עסק, מוסד, ארגון או אירוע","intro":"כמה שאלות קצרות, כדי שנמצא לכם את הספק שמתאים לכם, לכשרות ולתקציב.","link":"meshismc.co.il/lakochot","q":[{"id":"who","t":"מי אתם?","k":"one","o":["חברה או מפעל","משרד","בית ספר, גן או צהרון","ישיבה או פנימייה","בית אבות או מוסד בריאות","רשות מקומית","עמותה או ארגון","לקוח פרטי"],"other":true},{"id":"need","t":"מה צריך?","k":"many","o":["ארוחות כל יום","כמה פעמים בשבוע","אירוע אחד","כמה אירועים בשנה","כיבוד לישיבות"],"other":true},{"id":"people","t":"לכמה אנשים?","k":"one","o":["עד 30","30 עד 100","100 עד 300","300 עד 1,000","יותר מ-1,000"]},{"id":"meal","t":"איזו ארוחה?","k":"many","o":["בוקר","צהריים","ערב","כיבוד קל","ארוחת שבת או חג"]},{"id":"kosher","t":"כשרות","k":"one","o":["בלי כשרות","כשרות רבנות","רבנות מהדרין","בד\"ץ"],"other":true},{"id":"diet","t":"צריך להתאים ל...","k":"many","o":["אלרגיות (בוטנים, אגוזים, שומשום ועוד)","ללא גלוטן","צמחוני","טבעוני","דיאטה רפואית","מנות לילדים","אין צורך"],"other":true},{"id":"format","t":"איך האוכל מגיע?","k":"many","o":["משלוח של אוכל מוכן","חלוקה במקום עם צוות","מנות אישיות ארוזות","הגשה באירוע","בחדר האוכל שלנו"],"other":true},{"id":"now","t":"מה המצב היום?","k":"one","o":["יש ספק, ואנחנו לא מרוצים","יש ספק, ורוצים להשוות","אין ספק","ההתקשרות מסתיימת בקרוב","זה אירוע חדש"]},{"id":"when","t":"מתי צריך להתחיל?","k":"one","o":["מיד","תוך חודש","תוך 3 חודשים","רק בודקים"]},{"id":"important","t":"מה הכי חשוב לכם?","k":"many","o":["טעם","מחיר","שירות ואמינות","עמידה בזמנים","כשרות","מגוון","בריאות ותזונה","התאמה לאלרגיות"],"other":true,"max":3,"hint":"עד 3"},{"id":"budget","t":"תקציב למנה","k":"one","o":["עד 25 ₪","25 עד 40 ₪","40 עד 60 ₪","יותר מ-60 ₪","עוד לא יודעים"]},{"id":"tender","t":"איך אתם בוחרים ספק?","k":"one","o":["צריך מכרז","צריך 3 הצעות מחיר","מספיקה הצעה אחת טובה","לא יודעים"]},{"id":"decide","t":"מי מחליט?","k":"one","o":["אני","אני ועוד אנשים","ועדה או הנהלה"]},{"id":"areas","t":"איפה?","k":"many","o":["צפון","חיפה והקריות","שרון","מרכז","ירושלים והסביבה","שפלה","דרום","יהודה ושומרון","כל הארץ"]},{"id":"talk","t":"איך נוח לכם לדבר?","k":"many","o":["וואטסאפ","שיחת טלפון","מייל","פגישה"]}]},"equipment":{"title":"עסק שקונה ציוד","for":"ציוד למטבח מקצועי","intro":"כמה שאלות קצרות, כדי שנבדוק בשבילכם את הציוד והמחיר, לפני שחותמים.","link":"meshismc.co.il/tziyud","q":[{"id":"biz","t":"איזה עסק?","k":"one","o":["מסעדה","בית קפה","קייטרינג","מאפייה","מטבח מוסדי","בר","פוד טראק","מלון או אולם"],"other":true},{"id":"stage","t":"מה המצב?","k":"one","o":["פותחים עסק חדש","מחליפים ציוד ישן","מרחיבים","משפצים את המטבח","משהו התקלקל, דחוף"]},{"id":"items","t":"מה צריך?","k":"many","o":["תנור (קומבי, פיצה, קונבקציה)","כיריים וגריל","מקרר, מקפיא או חדר קירור","מדיח","מכונת קפה","מנדף ואוורור","שולחנות ונירוסטה","מיקסר ומעבדי מזון","מטבח שלם"],"other":true},{"id":"quote","t":"יש לכם כבר הצעת מחיר?","k":"one","o":["כן, הצעה אחת","כן, כמה הצעות","עוד לא"]},{"id":"sum","t":"בערך על כמה מדובר?","k":"one","o":["עד 20,000 ₪","20,000 עד 50,000 ₪","50,000 עד 150,000 ₪","יותר מ-150,000 ₪","לא יודעים"]},{"id":"model","t":"יש דגם מסוים?","k":"one","o":["כן, מותג ודגם מסוימים","יש כיוון, פתוחים להצעות","אין, צריך המלצה"]},{"id":"newused","t":"חדש או משומש?","k":"one","o":["רק חדש","גם משומש","לא משנה, העיקר המחיר"]},{"id":"when","t":"עד מתי צריך?","k":"one","o":["דחוף, השבוע","תוך חודש","תוך 3 חודשים","רק בודקים"]},{"id":"important","t":"מה הכי חשוב לכם?","k":"many","o":["מחיר","איכות ועמידות","שירות ותיקונים","אחריות","זמן אספקה","התקנה","חיסכון בחשמל ובגז","תשלומים"],"other":true,"max":3,"hint":"עד 3"},{"id":"extras","t":"מה עוד צריך?","k":"many","o":["הובלה","התקנה","שירות ותחזוקה","הדרכה","פינוי של הציוד הישן","תשלומים או מימון"],"other":true},{"id":"pay","t":"איך משלמים?","k":"one","o":["תשלום אחד","תשלומים","ליסינג או הלוואה","עוד לא יודעים"]},{"id":"areas","t":"איפה העסק?","k":"many","o":["צפון","חיפה והקריות","שרון","מרכז","ירושלים והסביבה","שפלה","דרום","יהודה ושומרון","כל הארץ"]},{"id":"talk","t":"איך נוח לכם לדבר?","k":"many","o":["וואטסאפ","שיחת טלפון","מייל","פגישה"]}]},"opening":{"title":"עסק שנפתח (תכנון ורישוי)","for":"פותחים, מרחיבים או מסדירים רישיון","intro":"כמה שאלות קצרות, כדי שנבין איפה אתם עומדים, ונביא לכם את אנשי המקצוע שאתם צריכים.","link":"meshismc.co.il/rishui","q":[{"id":"biz","t":"איזה עסק?","k":"one","o":["מסעדה","בית קפה","קייטרינג","מאפייה","בר","פוד טראק","מטבח שמכין אוכל למשלוחים"],"other":true},{"id":"stage","t":"איפה אתם עומדים?","k":"one","o":["רק רעיון","מחפשים מקום","מצאנו מקום, עוד לא חתמנו","חתמנו על מקום","בשיפוץ","העסק פתוח, צריך רישיון","מרחיבים או משנים"]},{"id":"place","t":"איזה מקום?","k":"one","o":["חנות ברחוב","קניון או מרכז מסחרי","בניין משרדים","אזור תעשייה","מקום שכבר היה בו עסק מזון","עוד אין מקום"],"other":true},{"id":"size","t":"כמה גדול המקום?","k":"one","o":["עד 50 מ\"ר","50 עד 100 מ\"ר","100 עד 200 מ\"ר","יותר מ-200 מ\"ר","לא יודעים"]},{"id":"seats","t":"מקומות ישיבה","k":"one","o":["בלי, רק טייק אוויי","עד 20","20 עד 50","50 עד 100","יותר מ-100"]},{"id":"need","t":"במה צריך עזרה?","k":"many","o":["תוכנית עסקית","מימון","אדריכל או מתכנן","תכנון מטבח","ציוד","רישיון עסק","כשרות","לקוחות ושיווק"],"other":true},{"id":"license","t":"מה עם הרישיון?","k":"one","o":["עוד לא התחלנו","הגשנו בקשה","קיבלנו דרישות","נתקענו","יש רישיון זמני","יש רישיון, משנים משהו"]},{"id":"stuck","t":"יש משהו שמדאיג או תקוע?","k":"many","o":["לא יודעים מאיפה להתחיל","שימוש חורג","כבאות","משרד הבריאות","שפכים ומפריד שומן","נגישות","העירייה","אין, הכול בסדר"],"other":true},{"id":"open","t":"מתי רוצים לפתוח?","k":"one","o":["תוך חודש","1 עד 3 חודשים","3 עד 6 חודשים","יותר מחצי שנה","לא יודעים"]},{"id":"budget","t":"תקציב משוער לכל הפתיחה","k":"one","o":["עד 100,000 ₪","100,000 עד 300,000 ₪","300,000 ₪ עד מיליון","יותר ממיליון","עוד לא יודעים"]},{"id":"exp","t":"ניסיון","k":"one","o":["פעם ראשונה","כבר היה לנו עסק","יש לנו עסקים פתוחים"]},{"id":"areas","t":"איפה?","k":"many","o":["צפון","חיפה והקריות","שרון","מרכז","ירושלים והסביבה","שפלה","דרום","יהודה ושומרון","כל הארץ"]},{"id":"talk","t":"איך נוח לכם לדבר?","k":"many","o":["וואטסאפ","שיחת טלפון","מייל","פגישה"]}]},"supplier":{"title":"ספק ציוד","for":"ספקים של ציוד למטבחים מקצועיים","intro":"כמה שאלות קצרות, כדי שנדע אילו לקוחות להביא לכם.","link":"","q":[{"id":"sells","t":"מה אתם מוכרים?","k":"many","o":["בישול ואפייה","קירור והקפאה","שטיפה","קפה ומשקאות","נירוסטה וריהוט","אוורור ומנדפים","הכנה (מיקסרים, מעבדי מזון)","מטבח מלא"],"other":true},{"id":"brands","t":"מותגים עיקריים","k":"text","ph":"למשל: Rational, Unox, Winterhalter"},{"id":"areas","t":"לאילו אזורים אתם מגיעים?","k":"many","o":["צפון","חיפה והקריות","שרון","מרכז","ירושלים והסביבה","שפלה","דרום","יהודה ושומרון","כל הארץ"]},{"id":"services","t":"מה אצלכם?","k":"many","o":["הובלה","התקנה","שירות ותיקונים","אחריות מורחבת","תכנון מטבח","ציוד משומש","השכרה או ליסינג","תשלומים"],"other":true},{"id":"customers","t":"למי אתם מוכרים?","k":"many","o":["מסעדות","בתי קפה","קייטרינג","מוסדות","מלונות ואולמות","רשתות"],"other":true},{"id":"deals","t":"איזה גודל של עסקה הכי מתאים לכם?","k":"one","o":["כל עסקה","מ-10,000 ₪","מ-50,000 ₪","רק מטבחים שלמים"]},{"id":"fee","t":"עמלה למי שמביא לקוח","k":"one","o":["כן, אחוז מהעסקה","כן, סכום קבוע","צריך לדבר על זה","לא"]},{"id":"price","t":"מחירון","k":"one","o":["יש מחירון ואפשר לשלוח","יש, מראים רק בפגישה","אין, רק הצעה לכל לקוח"]},{"id":"tenders","t":"מכרזים של ציוד","k":"one","o":["ניגשים הרבה","לפעמים","לא"]},{"id":"team","t":"כמה עובדים יש לכם?","k":"one","o":["עד 5","5 עד 20","20 עד 50","יותר מ-50"]},{"id":"talk","t":"איך נוח לכם לדבר?","k":"many","o":["וואטסאפ","שיחת טלפון","מייל","פגישה"]}]}},"profile":{"title":"הפרופיל שלי","intro":"רק אתה רואה את זה (ומי שיש לו גישה למערכת). מסמנים מה שיודעים, והמערכת אומרת איך הכי כדאי לפנות.","q":[{"id":"hot","t":"כמה חם?","k":"one","o":["🔥 חם, צריך עכשיו","🌤 פושר, בודק","❄️ קר, אולי בעתיד"]},{"id":"worth","t":"כמה הוא שווה לנו?","k":"one","o":["קטן","בינוני","גדול","ענק"]},{"id":"source","t":"איך הגענו אליו?","k":"one","o":["אני מכיר אישית","הפניה","הסוכנים מצאו","פנה מהאתר","פרסום","קבוצה בוואטסאפ או בפייסבוק"],"other":true},{"id":"relation","t":"מה הקשר?","k":"one","o":["מכירים טוב","מכירים קצת","לא מכירים","לקוח קיים"]},{"id":"role","t":"עם מי מדברים?","k":"one","o":["בעלים","מנכ\"ל או מנהל","רכש","מנהל משק או אחראי מזון","מזכירות"],"other":true},{"id":"decider","t":"הוא מחליט?","k":"one","o":["מחליט לבד","משפיע, מישהו אחר מחליט","ועדה או מכרז","לא יודע"]},{"id":"cares","t":"מה הכי חשוב לו?","k":"many","o":["מחיר","איכות","שירות ואמינות","מהירות","שקט נפשי","יחס אישי","תדמית","כשרות"],"max":3,"hint":"עד 3"},{"id":"style","t":"איך לדבר איתו?","k":"one","o":["קצר ולעניין","חם ואישי","רשמי ומקצועי","עם מספרים והשוואות"]},{"id":"channel","t":"איך הכי טוב לפנות?","k":"one","o":["וואטסאפ","טלפון","מייל","פגישה","דרך מי שהפנה"]},{"id":"time","t":"מתי נוח לו?","k":"one","o":["בבוקר","בצהריים","בערב","לא משנה"]},{"id":"objections","t":"מה עוצר אותו?","k":"many","o":["יקר לו","יש לו כבר ספק","היה לו ניסיון רע","אין לו זמן עכשיו","צריך להתייעץ","לא מכיר את משי","חושש להתחייב"],"other":true},{"id":"offer","t":"מה נציע לו?","k":"many","o":["קייטרינג קבוע","אירוע","ציוד למטבח","תכנון ורישוי","תוכנית עסקית","מימון","חומרי שיווק","מכרזים"]},{"id":"lang","t":"שפה","k":"one","o":["עברית","אנגלית","רוסית","ערבית","צרפתית"],"other":true},{"id":"next","t":"הצעד הבא","k":"one","o":["לשלוח הודעה","להתקשר","לשלוח את השאלון","לשלוח הצעת מחיר","לקבוע פגישה","לחכות"]}]},"tips":{"hot":{"🔥 חם, צריך עכשיו":"חם: לא לחכות. לחזור אליו היום.","🌤 פושר, בודק":"פושר: לשלוח משהו שימושי (דף הנחיתה, השוואה) ולחזור בעוד שבוע.","❄️ קר, אולי בעתיד":"קר: לשמור על קשר בלי ללחוץ, פעם בחודש."},"decider":{"משפיע, מישהו אחר מחליט":"הוא לא מחליט לבד: לתת לו סיכום קצר שקל להעביר הלאה, ולבקש להכיר את מי שמחליט.","ועדה או מכרז":"ועדה או מכרז: לברר מועדים, תנאי סף ומי בוועדה.","לא יודע":"לברר בשיחה הבאה מי מחליט."},"style":{"קצר ולעניין":"לכתוב קצר: מה, כמה ומתי. בלי הקדמות.","חם ואישי":"לפתוח במשהו אישי, ולהזכיר את מי שהפנה או מאיפה אתם מכירים.","רשמי ומקצועי":"לכתוב מסודר, בשם החברה, עם הצעה כתובה.","עם מספרים והשוואות":"להביא מספרים והשוואה (רק אמיתיים), למשל התנור: 95,000 ₪ מול 82,000 ₪."},"cares":{"מחיר":"להדגיש: הלקוח לא משלם למשי, והמחיר לא עולה. בציוד: שולחים לנו את ההצעה, ונבדוק אם יש טוב יותר.","איכות":"להדגיש: ספקים שנבחרו בקפידה, ובהתקשרות קבועה טועמים לפני שמתחייבים.","שירות ואמינות":"להדגיש: נשארים איתם לאורך כל ההתקשרות, ותקלה מתחילים לטפל בה עוד באותו יום עסקים.","מהירות":"להדגיש: חוזרים תוך יום עסקים, והצעה ראשונה תוך 3 ימי עסקים.","שקט נפשי":"להדגיש את ההתחייבות של משי: אם הספק לא עומד במה שסוכם, אנחנו מטפלים.","יחס אישי":"להדגיש: כתובת אחת, ומדברים איתך ישירות.","תדמית":"להביא דוגמאות מסודרות ומעוצבות, ולדבר על איכות ולא על מחיר.","כשרות":"לפתוח בכשרות: לוודא איזו כשרות הוא צריך, ולהציע רק ספקים שמתאימים."},"objections":{"יקר לו":"\"יקר\": העבודה דרך משי לא מייקרת, את העמלה משלם הספק. בציוד: שלחו את ההצעה, ואם היא טובה, נגיד לכם לחתום.","יש לו כבר ספק":"\"יש ספק\": לא צריך להחליף עכשיו. אפשר להשוות, ואם ההצעה שלכם טובה, נגיד.","היה לו ניסיון רע":"\"ניסיון רע\": הספקים שלנו נבדקים מראש, ואם משהו לא עומד במה שסוכם, אנחנו מטפלים.","אין לו זמן עכשיו":"\"אין זמן\": שיחה של 10 דקות, ואת השאר אנחנו עושים.","צריך להתייעץ":"\"צריך להתייעץ\": לשלוח סיכום קצר וקישור לדף, שקל להעביר הלאה.","לא מכיר את משי":"\"לא מכיר\": לשלוח את דף הנחיתה המתאים ואת האתר, ולספר בקצרה על משי.","חושש להתחייב":"\"חושש להתחייב\": השיחה הראשונה בלי התחייבות, ובהתקשרות קבועה טועמים לפני שמתחייבים."}},"tips_partner":{"cares":{"מחיר":"להדגיש: בלי דמי הצטרפות. לא הבאנו לקוח? לא שילמתם שקל. העמלה רק על לקוחות שמשי הביאה.","איכות":"להדגיש: אנחנו מביאים לקוחות שמחפשים איכות, לא רק את המחיר הכי נמוך.","שירות ואמינות":"להדגיש: משי נשארת בקשר עם הלקוח לאורך כל ההתקשרות, וזה שומר עליו אצלכם.","מהירות":"להראות הזדמנויות שמתאימות להם כבר בשיחה הראשונה."},"objections":{"יקר לו":"\"יקר\": משלמים רק על לקוח שמשי הביאה. בלי לקוח, בלי תשלום.","יש לו כבר ספק":"\"יש לו כבר מי שמביא לקוחות\": אין בלעדיות, אפשר לעבוד גם איתנו.","היה לו ניסיון רע":"\"ניסיון רע\": לא מבקשים כסף מראש. משלמים רק על מה שנסגר.","חושש להתחייב":"\"חושש להתחייב\": בלי בלעדיות, ואפשר לסיים בכל עת בהודעה מראש.","לא מכיר את משי":"\"לא מכיר\": לשלוח את meshismc.co.il/sapakim, ולספר בקצרה על משי."}}};/*QBANK:END*/
+const Q_TABS = ["leads", "clients", "caterers", "suppliers", "deals"];
+// הדף שבו הלקוח ממלא את השאלון בעצמו (drafts/shelon). עד שגלעד מאשר והדף עולה לאתר, הקישור והייבוא מוסתרים
+const SHELON_LIVE = false, SHELON_URL = "https://meshismc.co.il/shelon/";
+let qCtx = null; // { t, id, which: "afyun" | "profile", type }
+function qTypeOf(t, row) {
+  if (row.afyun && QBANK.client[row.afyun.type]) return row.afyun.type;
+  if (t === "caterers") return "caterer";
+  if (t === "suppliers") return "supplier";
+  if (t === "deals") return ["רישוי ואישורים", "תכנון מטבח", "תוכנית עסקית", "מימון"].includes(row.kind) ? "opening" : "equipment";
+  if (t === "leads" && (row.kind || kindOf(row)) === "עסק הסעדה שנפתח") return "opening";
+  return "buyer";
+}
+const qList = (which, type) => which === "profile" ? QBANK.profile.q : QBANK.client[type].q;
+function qVal(rec, x) { // התשובה לשאלה, כטקסט
+  if (!rec) return "";
+  const a = (rec.a || {})[x.id], o = ((rec.o || {})[x.id] || "").trim();
+  const vals = (Array.isArray(a) ? a : a ? [a] : []).map(v => v === "__other" ? (o ? "אחר: " + o : "אחר") : v);
+  return vals.join(", ");
+}
+const qHas = (rec, id, v) => { const a = rec && rec.a && rec.a[id]; return Array.isArray(a) ? a.includes(v) : a === v; };
+const qAny = (rec, id) => { const a = rec && rec.a && rec.a[id]; return Array.isArray(a) ? a.length > 0 : !!a; };
+function qDone(rec, list) { return list.filter(x => qAny(rec, x.id)).length; }
+function qStatus(rec, list) {
+  if (!rec || !rec.at) return `<span class="muted">עוד לא מולא</span>`;
+  const n = qDone(rec, list);
+  return `<span class="qok">✓ ${n} מתוך ${list.length}</span> <span class="muted">· ${fmtDate(rec.at)}${rec.via === "client" ? " · הלקוח מילא" : ""}</span>`;
+}
+// 💡 איך לפנות אליו: מהפרופיל ומהשאלון. רק דברים שמשי באמת מתחייבת אליהם (docs/value.md)
+function approachTips(t, row) {
+  const p = row.profile, f = row.afyun, out = [];
+  const add = s => { if (s && !out.includes(s)) out.push(s); };
+  const TP = t === "caterers" || t === "suppliers" ? QBANK.tips_partner : {}; // לספקים אומרים דברים אחרים מלקוחות
+  const tip = (id, v) => (TP[id] && TP[id][v]) || (QBANK.tips[id] && QBANK.tips[id][v]);
+  if (p) {
+    const ch = qVal(p, { id: "channel" }), tm = qVal(p, { id: "time" });
+    if (ch || tm) add(`לפנות ${ch ? (ch === "דרך מי שהפנה" ? "דרך מי שהפנה" : "ב" + ch) : ""}${tm && tm !== "לא משנה" ? (ch ? ", " : "") + tm : ""}.`);
+    for (const id of ["hot", "decider", "style"]) add(tip(id, p.a && p.a[id]));
+    for (const v of (p.a && p.a.cares) || []) add(tip("cares", v));
+    for (const v of (p.a && p.a.objections) || []) add(tip("objections", v));
+    const lang = p.a && p.a.lang;
+    if (lang && lang !== "עברית") add(`לכתוב לו ב${lang === "__other" ? "שפה שלו" : lang}${lang === "__other" && p.o && p.o.lang ? " (" + p.o.lang + ")" : ""}.`);
+  }
+  if (f) {
+    const ty = f.type;
+    if (["מיד", "תוך חודש", "דחוף, השבוע"].includes(f.a && f.a.when)) add("צריכים בקרוב: לחזור אליהם עוד היום.");
+    if (ty === "buyer" && qHas(f, "now", "יש ספק, ואנחנו לא מרוצים")) add("לא מרוצים מהספק: לשאול מה חסר להם, ולהציע ספק שמתאים בדיוק לזה.");
+    if (ty === "buyer" && qHas(f, "now", "ההתקשרות מסתיימת בקרוב")) add("ההתקשרות שלהם נגמרת: לברר את התאריך ולקבוע מעקב לפני כן.");
+    if (ty === "buyer" && (qHas(f, "tender", "צריך מכרז") || qHas(f, "tender", "צריך 3 הצעות מחיר"))) add("הם צריכים מכרז או כמה הצעות: לבקש את הדרישות בכתב, ולהביא הצעה מסודרת.");
+    if (ty === "equipment" && (qHas(f, "quote", "כן, הצעה אחת") || qHas(f, "quote", "כן, כמה הצעות"))) add("יש להם הצעת מחיר: לבקש שישלחו אותה, ולבדוק מול הספקים שלנו לפני שהם חותמים.");
+    if (ty === "opening" && qHas(f, "stage", "מצאנו מקום, עוד לא חתמנו")) add("עוד לא חתמו על המקום: להמליץ לבדוק את הרישוי לפני החתימה.");
+    if (ty === "opening" && qHas(f, "license", "נתקענו")) add("נתקעו ברישוי: לשאול מה בדיוק עוצר אותם, ולהביא את איש המקצוע שמתאים לזה.");
+    if (ty === "caterer" && qHas(f, "room", "הרבה, רוצים לגדול")) add("יש להם מקום ללקוחות: להראות להם הזדמנויות מתאימות כבר עכשיו.");
+    const link = QBANK.client[ty] && QBANK.client[ty].link;
+    if (link) add(`הדף לשלוח להם: ${link}`);
+  }
+  return out;
+}
+function folderText(t, row) { // התיקייה כטקסט: להדביק בשיחה עם Claude, או לשמור ב-clients/
+  const L = [`# ${row.name || ""}`, ""];
+  const info = [["סוג", row.kind], ["אזור", row.area], ["איש קשר", row.contact], ["סטטוס", row.status]].filter(x => x[1]);
+  if (info.length) L.push(...info.map(x => `- ${x[0]}: ${x[1]}`), "");
+  const sec = (title, rec, list) => {
+    L.push(`## ${title}`, "");
+    if (!rec || !rec.at) { L.push("עוד לא מולא.", ""); return; }
+    for (const x of list) { const v = qVal(rec, x); if (v) L.push(`- ${x.t} ${v}`); }
+    if (rec.notes) L.push("", "הערות: " + rec.notes);
+    L.push("");
+  };
+  const ty = qTypeOf(t, row);
+  sec(`שאלון ללקוח (${QBANK.client[ty].title})`, row.afyun, QBANK.client[ty].q);
+  sec("הפרופיל שלי", row.profile, QBANK.profile.q);
+  const tips = approachTips(t, row);
+  if (tips.length) L.push("## איך לפנות", "", ...tips.map(s => "- " + s), "");
+  const log = (row.log || []).slice(-5);
+  if (log.length) L.push("## פניות אחרונות", "", ...log.map(x => `- ${x.d} · ${x.ch}: ${x.t || ""}`), "");
+  return L.join("\n");
+}
+function qLinkMsg(row, link) {
+  const hi = row.contact && !/מנהל|אחראי|רכז|משאבי|רכש|הנהלה|בעלים/.test(row.contact) ? `היי ${row.contact},` : "היי,";
+  return `${hi}
+כדי שנכיר אתכם ונתאים לכם בדיוק את מה שאתם צריכים, הכנו שאלון קצר. רוב השאלות רק לסמן, בערך 3 דקות:
+${link}
+גלעד, משי אס.אמ.סי`;
+}
+function folderHtml(t, row) {
+  const ty = qTypeOf(t, row), def = QBANK.client[ty];
+  const tips = approachTips(t, row);
+  const known = [];
+  for (const [rec, list] of [[row.afyun, def.q], [row.profile, QBANK.profile.q]]) for (const x of list) { const v = qVal(rec, x); if (v) known.push(`<li><b>${esc(x.t)}</b> ${esc(v)}</li>`); }
+  let share = "";
+  if (SHELON_LIVE) {
+    const link = `${SHELON_URL}?t=${ty}&r=${encodeURIComponent(t + "." + row.id)}${row.name ? "&n=" + encodeURIComponent(row.name) : ""}`;
+    const msg = qLinkMsg(row, link), wa = waLink(row.phone, msg);
+    share = `<details class="qmore"><summary>🔗 לשלוח ללקוח קישור לשאלון</summary>
+      <textarea id="qLinkMsg" class="qta" aria-label="הודעה עם הקישור לשאלון">${esc(msg)}</textarea>
+      <button type="button" class="btn ghost" data-qcopy="qLinkMsg">העתק הודעה</button>${wa ? ` <a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">פתח בוואטסאפ</a>` : ""}
+      <p class="muted">כשהלקוח שולח, התשובות מגיעות למייל של משי. מעתיקים משם את כל ההודעה, ומדביקים כאן למטה.</p></details>
+      <details class="qmore" id="qImportBox"><summary>📥 הדבקת תשובות מהמייל</summary>
+      <textarea id="qImportText" class="qta" aria-label="ההודעה מהמייל, עם התשובות" placeholder="מדביקים כאן את כל ההודעה מהמייל"></textarea>
+      <button type="button" class="btn" id="qImportBtn">להכניס את התשובות</button> <span id="qImportMsg" role="status"></span></details>`;
+  }
+  return `<div class="card qfolder" id="folderCard"><h4>📁 התיקייה של ${esc(row.name || "")}</h4>
+    <div class="qrow"><div><b>📋 שאלון ללקוח</b> <span class="muted">(${esc(def.title)})</span><br>${qStatus(row.afyun, def.q)}</div>
+      <button type="button" class="btn ghost" data-qopen="afyun">${row.afyun && row.afyun.at ? "לפתוח" : "למלא"}</button></div>
+    <div class="qrow"><div><b>🧭 הפרופיל שלי</b> <span class="muted">(רק לנו)</span><br>${qStatus(row.profile, QBANK.profile.q)}</div>
+      <button type="button" class="btn ghost" data-qopen="profile">${row.profile && row.profile.at ? "לפתוח" : "לסמן"}</button></div>
+    ${tips.length ? `<div class="qtips"><b>💡 איך לפנות</b><ul>${tips.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+    ${known.length ? `<details class="qmore"><summary>מה ידוע (${known.length})</summary><ul class="qknown">${known.join("")}</ul></details>` : ""}
+    ${share}
+    <textarea id="folderTxt" class="qhidden" tabindex="-1" aria-hidden="true">${esc(folderText(t, row))}</textarea>
+    <p style="margin:10px 0 0"><button type="button" class="btn ghost" data-qcopy="folderTxt" title="להדביק בשיחה עם Claude, כדי שיכין חומרים ללקוח הזה">📄 העתק את התיקייה</button></p></div>`;
+}
+function qQuestionHtml(x, rec, ro) {
+  const a = (rec && rec.a || {})[x.id], o = (rec && rec.o || {})[x.id] || "";
+  const name = "q_" + x.id, dis = ro ? " disabled" : "";
+  if (x.k === "text") return `<div class="qq qtext"><label for="${name}"><b>${esc(x.t)}</b></label><input id="${name}" name="${name}" value="${esc(typeof a === "string" ? a : "")}" placeholder="${esc(x.ph || "")}"${ro ? " readonly" : ""}></div>`;
+  const type = x.k === "one" ? "radio" : "checkbox";
+  const on = v => Array.isArray(a) ? a.includes(v) : a === v;
+  const opts = x.o.map((v, i) => `<label class="qopt"><input type="${type}" name="${name}" value="${esc(v)}"${on(v) ? " checked" : ""}${dis}><span>${esc(v)}</span></label>`);
+  if (x.other) opts.push(`<label class="qopt"><input type="${type}" name="${name}" value="__other"${on("__other") ? " checked" : ""}${dis}><span>אחר</span></label>`);
+  return `<fieldset class="qq" data-q="${esc(x.id)}"${x.max ? ` data-max="${x.max}"` : ""}><legend>${esc(x.t)}${x.hint ? ` <span class="qh">(${esc(x.hint)})</span>` : ""}</legend>
+    <div class="qopts">${opts.join("")}</div>
+    ${x.other ? `<input class="qother" name="o_${esc(x.id)}" value="${esc(o)}" placeholder="אחר: לכתוב כאן" aria-label="${esc(x.t)} אחר"${ro ? " readonly" : ""}>` : ""}
+    ${x.max ? `<p class="qmax" aria-live="polite"></p>` : ""}</fieldset>`;
+}
+function openQ(which, type) {
+  if (!formCtx || !formCtx.id) return;
+  const t = formCtx.t, row = db[t].find(r => r.id === formCtx.id); if (!row) return;
+  const ty = which === "afyun" ? (type || qTypeOf(t, row)) : null;
+  qCtx = { t, id: row.id, which, type: ty };
+  const rec = row[which], ro = !canEdit();
+  const list = qList(which, ty);
+  const head = which === "afyun"
+    ? `<h3 id="qTitle">📋 שאלון ללקוח: ${esc(row.name || "")}</h3>
+       <p class="muted">${esc(QBANK.client[ty].intro)} מסמנים מה שיודעים. אפשר לשמור באמצע ולהשלים אחר כך.</p>
+       <label class="fl qtype"><span>איזה שאלון</span><select id="qType"${ro ? " disabled" : ""}>${Object.entries(QBANK.client).map(([k, v]) => `<option value="${k}"${k === ty ? " selected" : ""}>${esc(v.title)} (${esc(v.for)})</option>`).join("")}</select></label>`
+    : `<h3 id="qTitle">🧭 הפרופיל שלי: ${esc(row.name || "")}</h3><p class="muted">${esc(QBANK.profile.intro)}</p>`;
+  $("qForm").innerHTML = head + list.map(x => qQuestionHtml(x, rec, ro)).join("") +
+    `<div class="field"><label for="qNotes">${which === "afyun" ? "משהו נוסף שחשוב לדעת?" : "מה עוד כדאי לזכור עליו?"}</label><textarea id="qNotes" name="notes"${ro ? " readonly" : ""}>${esc(rec && rec.notes || "")}</textarea></div>
+    <div class="actions"><span></span><span><button type="button" class="btn ghost" id="qCancel">${ro ? "סגירה" : "ביטול"}</button>${ro ? "" : ` <button type="submit" class="btn" id="qSave">שמירה</button>`}</span></div>`;
+  const d = $("qDlg");
+  if (!d.open) d.showModal();
+  $("qForm").scrollTop = 0; d.scrollTop = 0;
+}
+function qCollect() {
+  const f = $("qForm"), list = qList(qCtx.which, qCtx.type), a = {}, o = {};
+  for (const x of list) {
+    if (x.k === "text") { const v = (f.elements["q_" + x.id] || {}).value; if (v && v.trim()) a[x.id] = v.trim(); continue; }
+    const vals = [...f.querySelectorAll(`[name="q_${CSS.escape(x.id)}"]:checked`)].map(el => el.value);
+    if (vals.length) a[x.id] = x.k === "one" ? vals[0] : vals;
+    const ot = f.elements["o_" + x.id];
+    if (ot && ot.value.trim() && vals.includes("__other")) o[x.id] = ot.value.trim();
+  }
+  return { a, o, notes: f.elements.notes.value.trim() };
+}
+async function qSave() {
+  const row = db[qCtx.t].find(r => r.id === qCtx.id); if (!row) return;
+  const c = qCollect();
+  const old = row[qCtx.which] || {};
+  row[qCtx.which] = { ...(qCtx.which === "afyun" ? { type: qCtx.type } : {}), ...c, at: isoDay(0), ts: Date.now(), ...(old.via && qCtx.which === "afyun" && old.type === qCtx.type ? { via: old.via } : {}), ...(old.c ? { c: old.c } : {}) };
+  await saveRow(qCtx.t, row);
+  $("qDlg").close();
+  refreshFolder(qCtx.t, row.id);
+  render();
+}
+function refreshFolder(t, id) {
+  const c = $("folderCard"), row = db[t] && db[t].find(r => r.id === id);
+  if (c && row && formCtx && formCtx.t === t && formCtx.id === id) c.outerHTML = folderHtml(t, row);
+}
+// תשובות שהלקוח שלח מהדף (drafts/shelon): ההודעה במייל כוללת שורה "MESHI-Q1:..." עם התשובות. מכניסים רק שאלות ותשובות שקיימות אצלנו
+function qDecode(text) {
+  const m = String(text || "").match(/MESHI-Q1:([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const obj = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, ch => ch.charCodeAt(0))));
+    const def = obj && QBANK.client[obj.t];
+    if (!def || typeof obj.a !== "object") return null;
+    const s = (v, n) => typeof v === "string" ? v.trim().slice(0, n) : "";
+    const a = {}, o = {}, c = {};
+    for (const x of def.q) {
+      const v = obj.a[x.id];
+      if (x.k === "text") { if (s(v, 300)) a[x.id] = s(v, 300); continue; }
+      const ok = [...x.o, ...(x.other ? ["__other"] : [])];
+      const vals = (Array.isArray(v) ? v : [v]).filter(z => ok.includes(z));
+      if (vals.length) a[x.id] = x.k === "one" ? vals[0] : [...new Set(vals)].slice(0, x.max || 99);
+      if (vals.includes("__other") && s((obj.o || {})[x.id], 200)) o[x.id] = s(obj.o[x.id], 200);
+    }
+    for (const x of QBANK.contact) if (s((obj.c || {})[x.id], 120)) c[x.id] = s(obj.c[x.id], 120);
+    return { type: obj.t, ref: s(obj.r, 80), a, o, c, notes: s(obj.n, 2000) };
+  } catch (e) { return null; }
+}
+async function qImport() {
+  const msg = $("qImportMsg"), row = db[formCtx.t].find(r => r.id === formCtx.id); if (!row) return;
+  const d = qDecode($("qImportText").value);
+  if (!d) { msg.textContent = "לא מצאתי תשובות בהודעה. צריך להדביק את כל ההודעה מהמייל, כולל השורה שמתחילה ב-MESHI-Q1."; return; }
+  if (d.ref && d.ref !== formCtx.t + "." + row.id && !msg.dataset.sure) { msg.dataset.sure = "1"; msg.textContent = "נראה שהתשובות האלה נשלחו מקישור של לקוח אחר. ללחוץ שוב כדי להכניס בכל זאת."; return; }
+  row.afyun = { type: d.type, a: d.a, o: d.o, notes: d.notes, c: d.c, at: isoDay(0), ts: Date.now(), via: "client" };
+  const filled = [];
+  for (const [k, field] of Object.entries(QBANK.map)) if (d.c[k] && !row[field]) { row[field] = d.c[k]; filled.push(field); if ($("f_" + field)) $("f_" + field).value = d.c[k]; }
+  await saveRow(formCtx.t, row);
+  refreshFolder(formCtx.t, row.id);
+  render();
+  const m2 = $("qImportMsg"); if (m2) m2.textContent = "";
+  const c = $("folderCard"); if (c) c.insertAdjacentHTML("afterbegin", `<p class="qok" role="status">✓ התשובות של הלקוח נכנסו${filled.length ? ", וגם פרטי הקשר שהיו חסרים" : ""}.</p>`);
+}
+$("qForm").addEventListener("submit", e => { e.preventDefault(); if (canEdit()) qSave(); });
+$("qForm").addEventListener("click", e => { if (e.target.closest("#qCancel")) $("qDlg").close(); });
+$("qForm").addEventListener("change", e => {
+  if (e.target.id === "qType") { const keep = qCtx && qCtx.which === "afyun"; if (keep) openQ("afyun", e.target.value); return; }
+  const fs = e.target.closest("fieldset[data-max]");
+  if (fs && e.target.checked) {
+    const max = +fs.dataset.max, on = fs.querySelectorAll("input:checked");
+    const note = fs.querySelector(".qmax");
+    if (on.length > max) { e.target.checked = false; if (note) note.textContent = `אפשר לסמן עד ${max}. כדי לבחור אחר, קודם מורידים סימון.`; }
+    else if (note) note.textContent = "";
+  }
+});
+$("qForm").addEventListener("input", e => { // כותבים ב"אחר": מסמנים לבד את "אחר"
+  if (!e.target.classList.contains("qother") || !e.target.value.trim()) return;
+  const fs = e.target.closest("fieldset"), box = fs && fs.querySelector('input[value="__other"]');
+  if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+});
+$("qDlg").addEventListener("close", () => { qCtx = null; });
+$("dlgForm").addEventListener("click", e => {
+  const qo = e.target.closest("[data-qopen]");
+  if (qo) { openQ(qo.dataset.qopen); return; }
+  const qc = e.target.closest("[data-qcopy]");
+  if (qc) {
+    const el = $(qc.dataset.qcopy), label = qc.textContent;
+    const done = () => { qc.textContent = "הועתק ✓"; setTimeout(() => qc.textContent = label, 1500); };
+    const fallback = () => { el.classList.remove("qhidden"); el.select(); try { document.execCommand("copy"); done(); } catch (er) { qc.textContent = "סמן והעתק ידנית"; } };
+    if (navigator.clipboard) navigator.clipboard.writeText(el.value).then(done, fallback); else fallback();
+    return;
+  }
+  if (e.target.closest("#qImportBtn")) qImport();
 });
 
 // ----- מעברים בין המסכים -----
