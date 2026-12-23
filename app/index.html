@@ -301,6 +301,25 @@
   .lvl.silver { background:#e6e9ef; color:#2d3442; } .lvl.gold { background:#ffe39a; color:#4a3400; } .lvl.custom { background:#e8f0ff; color:#1846c4; }
   .pstats { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:15px; } .pstats .powe { color:#8a4b00; }
   .pwarn { background:#fff4e0; border:1px solid #f0c98a; color:#5c3f00; border-radius:8px; padding:8px 12px; margin:0 0 10px; font-size:14px; }
+  /* 🛬 דפי נחיתה */
+  .lpsum { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; } .lpsum span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:14px; }
+  .lpg { font-size:17px; margin:18px 0 8px; }
+  .lpcard { display:grid; grid-template-columns:200px minmax(0,1fr); gap:14px; align-items:start; }
+  .lpimg { width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#f6efe6; display:block; }
+  .lpbody h4 { margin:0 0 4px; } .lpbody .meta { margin:4px 0; }
+  .lphead { font-weight:700; margin:2px 0 6px; color:#7a1620; }
+  .lpst { display:inline-block; font-size:12.5px; font-weight:700; border-radius:999px; padding:2px 10px; vertical-align:middle; }
+  .lpst.on { background:#e3f5e7; color:#14532d; } .lpst.hold { background:#fff3c4; color:#5c3f00; } .lpst.draft { background:#eef0f3; color:#374151; }
+  .lprow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; }
+  .lprow input { flex:1 1 220px; min-width:0; direction:ltr; text-align:left; font:inherit; font-size:13px; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fafbfd; color:var(--ink); }
+  .lptabs { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; } .lptabs a { font-size:13px; border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--ink); text-decoration:none; background:#fafbfd; } .lptabs a:hover { border-color:var(--accent); }
+  .lpsend { margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; } .lpsend summary { cursor:pointer; font-weight:700; color:var(--accent); padding:4px 0; }
+  .lpsrc { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:8px 0; } .lpsrc label { font-size:14px; }
+  .lpsrc select, .lpsrc input { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); } .lpsrc input { flex:1 1 180px; min-width:0; }
+  .lpmsg { min-height:110px; width:100%; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:8px; }
+  .lpbody h5 { margin:10px 0 4px; font-size:14px; }
+  .lptip { background:#fffaf0; }
+  @media (max-width:700px) { .lpcard { grid-template-columns:1fr; } .lpimg { max-width:360px; } }
   .plinks { list-style:none; padding:0; margin:8px 0; display:grid; gap:8px; }
   .plinks li { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .plinks .plt { flex:0 0 180px; font-size:14px; }
   .plinks input { flex:1 1 220px; direction:ltr; text-align:left; font:inherit; font-size:13px; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fafbfd; color:var(--ink); }
@@ -419,6 +438,48 @@ const DEAL_KINDS = ["ציוד למטבח","רישוי ואישורים","תוכ�
 const DEAL_STATUS = ["פנייה חדשה","מחכים להצעה מהספק","הצעה נשלחה ללקוח","נסגר ✓","שולם ✓","לא נסגר"];
 const DEAL_WON = ["נסגר ✓","שולם ✓"], DEAL_CLOSED = ["נסגר ✓","שולם ✓","לא נסגר"];
 const DEAL_SRC = ["דף הנחיתה","הפניה","הסוכנים","פנייה שלנו","אחר"];
+// ----- דפי הנחיתה של משי (המסך "🛬 דפי נחיתה") -----
+// כל דף חדש באתר נכנס לרשימה הזאת. app/web/build.py עוצר אם יש תיקייה ב-site/ שלא מופיעה כאן.
+// k: מזהה קבוע, path: התיקייה באתר ("" לאתר הראשי), live: מתי עלה (ריק = עוד סקיצה), art: הסקיצה ב-Claude,
+// subj: הנושא של המייל שמגיע מהטופס, msgs: הודעות מוכנות (עם הכתובת בלי https), hold: למה עוד לא שולחים, how: איך שולחים אותו
+// LANDING:BEGIN
+const LANDING = [
+  { k:"home", path:"", g:"site", i:"🏠", name:"האתר של משי", head:"דרך המשי של עולם ההסעדה",
+    aud:"כולם: לקוחות, ספקי הסעדה, ציוד למטבח ועסקים שנפתחים", live:"2026-12-20", art:"7dVhxVoYKcU4ariAyLUgsV", img:"thumb.png",
+    subj:"פנייה מהאתר של משי", tabs:[["#clients","ללקוחות"],["#caterers","לספקי הסעדה"],["#equipment","ציוד למטבח"],["#services","עסקים שנפתחים"],["#about","מי אנחנו"],["#faq","שאלות נפוצות"]],
+    msgs:[["כללי", "היי, אני גלעד ממשי אס.אמ.סי. אנחנו מחברים בין עסקים, מוסדות ולקוחות פרטיים לבין קייטרינגים וספקי הסעדה שנבחרו בקפידה, ועוזרים גם בציוד למטבח וברישוי עסק. אשמח לשמוע מה אתם צריכים.\nכל הפרטים כאן: meshismc.co.il"]] },
+  { k:"tziyud", path:"tziyud", g:"lp", i:"🔧", name:"ציוד למטבח", head:"קיבלתם הצעה על ציוד? רגע לפני שחותמים.",
+    aud:"מסעדות, בתי קפה, קייטרינגים, מאפיות ומטבחים של מוסדות, שקיבלו הצעה על ציוד", live:"2026-12-21", art:"1U1DUC5x5kubDVWRkAEdBH", img:"tziyud/thumb.png",
+    subj:"פנייה מהאתר של משי: ציוד למטבח, מדף הנחיתה",
+    msgs:[["ללקוח שקונה ציוד", "היי, אני גלעד ממשי אס.אמ.סי. קיבלתם הצעת מחיר על ציוד למטבח? תנור, קירור, מדיח, מטבח שלם ועוד? רגע לפני שחותמים, שלחו לנו אותה. נבדוק אם אפשר לקבל את אותו ציוד, או שווה ערך, במחיר טוב יותר. הבדיקה בלי עלות ובלי התחייבות. לאחרונה לקוח חסך ככה 13,000 ₪ על תנור.\nכל הפרטים כאן: meshismc.co.il/tziyud"]] },
+  { k:"rishui", path:"rishui", g:"lp", i:"📋", name:"תכנון ורישוי עסק", head:"רישיון עסק? בלי להיתקע בדרך.",
+    aud:"מי שפותח או מרחיב מסעדה, בית קפה, קייטרינג, מאפייה או עסק מזון אחר", live:"2026-12-22", art:"GT7evWe8wxHmbF83yLeMJd", img:"rishui/thumb.png",
+    subj:"פנייה מהאתר של משי: רישוי עסק, מדף הנחיתה",
+    msgs:[["לעסק שנפתח", "היי, אני גלעד ממשי אס.אמ.סי. פותחים מסעדה, בית קפה או עסק מזון אחר? הטעות היקרה ביותר היא לחתום על מקום, ורק אחר כך לבדוק את הרישיון. אנחנו עובדים עם אדריכלים, מתכנני מטבחים ומומחי רישוי, ומביאים לכל עסק את מי שהוא צריך, כדי שהעסק יתוכנן לפי הדרישות מהיום הראשון. שיחת ההיכרות בלי עלות.\nכל הפרטים כאן: meshismc.co.il/rishui"]] },
+  { k:"sherutim", path:"sherutim", g:"lp", i:"🚀", name:"עסקים שנפתחים או מתרחבים", head:"פותחים עסק הסעדה? כתובת אחת.",
+    aud:"עסקי הסעדה שנפתחים או מתרחבים: תוכנית עסקית, מימון, ציוד, רישוי ולקוחות", live:"2026-12-21", art:"TSVyyX311i4CoFZUBT2UoG", img:"sherutim/thumb.png",
+    subj:"פנייה מהאתר של משי: פתיחה או הרחבה של עסק, מדף הנחיתה",
+    msgs:[["לעסק שנפתח או מתרחב", "היי, אני גלעד ממשי אס.אמ.סי. פותחים או מרחיבים עסק הסעדה? אצלנו יש כתובת אחת לכל הדרך: תוכנית עסקית, מימון, תכנון מטבח וציוד, רישוי, וגם לקוחות כשהעסק מוכן. שיחת ההיכרות ומפת הדרכים הראשונה בלי עלות. אשמח לשמוע מה אתם מתכננים.\nכל הפרטים כאן: meshismc.co.il/sherutim"]] },
+  { k:"lakochot", path:"lakochot", g:"lp", i:"🍽️", name:"לקוחות שמחפשים הסעדה", head:"אתם לא משלמים לנו שקל.",
+    aud:"מפעלים, משרדים, מוסדות, ישיבות, אירועים ולקוחות פרטיים", live:"2026-12-21", art:"GneQnkwPWTrdjsg2PZ3D1z", img:"lakochot/thumb.png",
+    subj:"פנייה מהאתר של משי: מחפשים הסעדה, מדף הנחיתה",
+    msgs:[["לעסק או למוסד", "היי, אני גלעד ממשי אס.אמ.סי. אנחנו מוצאים לעסקים ולמוסדות קייטרינג או ספק הסעדה שנבחר בקפידה, ומביאים הצעת מחיר. אתם לא משלמים לנו שקל, והמחיר שלכם לא עולה. אשמח לשמוע מה אתם צריכים.\nכל הפרטים כאן: meshismc.co.il/lakochot"],
+      ["לאירוע פרטי", "היי, אני גלעד ממשי אס.אמ.סי. מתכננים אירוע? בר או בת מצווה, ברית, יום הולדת או אירוח לשבת ולחג? נמצא לכם קייטרינג שמתאים לאירוע, לאורחים, לכשרות ולתקציב, ונלווה אתכם עד שהאירוע עובר בהצלחה. אתם לא משלמים לנו שקל, והמחיר שלכם לא עולה. ספרו לי מתי, כמה אורחים ואיפה.\nכל הפרטים כאן: meshismc.co.il/lakochot"]] },
+  { k:"sapakim", path:"sapakim", g:"lp", i:"🤝", name:"ספקי הסעדה", head:"לא הבאנו לקוח? לא שילמתם שקל.",
+    aud:"קייטרינגים, חברות הסעדה, מסעדות, כיבוד, מאפיות וקונדיטוריות", live:"2026-12-21", art:"Dyj2CoTKYjRMux5UnzkiMG", img:"sapakim/thumb.png",
+    subj:"פנייה מהאתר של משי: ספק הסעדה, מדף הנחיתה",
+    msgs:[["לקייטרינג או לספק הסעדה", "היי, אני גלעד ממשי אס.אמ.סי. אנחנו מביאים לקוחות לקייטרינגים ולספקי הסעדה: חברות, מוסדות, אירועים ומכרזים. אין דמי הצטרפות, ומשלמים לנו רק כשהלקוח חותם. אשמח ל-10 דקות שיחה השבוע.\nכל הפרטים כאן: meshismc.co.il/sapakim"]] },
+  { k:"shelon", path:"shelon", g:"special", i:"📝", name:"שאלון היכרות", head:"נכיר אתכם, ונתאים בדיוק.",
+    aud:"לקוח או ספק שכבר בקשר איתנו: ממלא בעצמו, ותשובות נכנסות לכרטיס שלו", live:"2026-12-23", art:"UvENTTVq9Bb6BfjjS9QHq9", img:"thumb.png", hidden:true,
+    subj:"פנייה מהאתר של משי: שאלון היכרות", how:"שולחים מהכרטיס של הלקוח: \"📁 התיקייה\" ← \"🔗 לשלוח ללקוח קישור לשאלון\". ככה הקישור אישי, והתשובות נכנסות לכרטיס הנכון (\"📥 הדבקת תשובות מהמייל\")." },
+  { k:"hafnaya", path:"hafnaya", g:"special", i:"🎁", name:"מכירים מישהו?", head:"מכירים מישהו שצריך? תעשו טובה לחבר.",
+    aud:"שותפים ומפנים: מי שמכיר בעלי עסקים בהסעדה", live:"2026-12-23", art:"U2VSdyKsFfVQvaHn3gN9en", img:"hafnaya/thumb.png", hidden:true,
+    subj:"פנייה מהאתר של משי: הפניה מחבר", hold:"עוד לא שולחים: מתחילים רק אחרי אישור של עורך הדין.",
+    how:"כל שותף מקבל קישור אישי, בכרטיס שלו ב\"🌐 שותפים\". מייל שמגיע מהדף מדביקים ב\"📥 ההפניות\", וההפניה נרשמת על השותף." },
+];
+// LANDING:END
+const LP_GROUPS = [["site", "🏠 האתר"], ["lp", "🛬 דפי נחיתה"], ["special", "📋 דפים מיוחדים (לא בגוגל ולא בתפריט של האתר)"]];
+const lpOf = k => LANDING.find(p => p.k === k);
 // 🔒 המחירון שלנו (מ-22/12/2026): המחירים שהספקים שלנו נותנים. פרטי: הסוכנים לא נוגעים בו, ושום דבר ממנו לא נשלח ללקוח או לספק
 const PRICE_CATS = ["בישול ואפייה","קירור והקפאה","שטיפה","קפה ומשקאות","נירוסטה וריהוט","אוורור ומנדפים","הכנה (מיקסרים, מעבדי מזון)","אחר"];
 const PRICE_SRC = ["מחירון של הספק","הצעת מחיר מהספק","עסקה שעשינו","אחר"];
@@ -464,6 +525,7 @@ const SCHEMA = {
       { k:"caterer", l:"קייטרינג מוצע", t:"caterer" },
       { k:"nextDate", l:"מעקב הבא (מתי לחזור אליהם)", t:"date" },
       { k:"via", l:"🌐 הגיע דרך שותף", t:"partner" },
+      { k:"lp", l:"🛬 הגיע מדף נחיתה", t:"lp" },
       { k:"link", l:"מקור / אתר", t:"text" },
       { k:"notes", l:"הערות", t:"textarea" },
     ],
@@ -489,6 +551,7 @@ const SCHEMA = {
       { k:"status", l:"סטטוס", t:"select", o:DEAL_STATUS },
       { k:"source", l:"מאיפה הגיע", t:"select", o:DEAL_SRC },
       { k:"via", l:"🌐 הגיע דרך שותף", t:"partner" },
+      { k:"lp", l:"🛬 הגיע מדף נחיתה", t:"lp" },
       { k:"referrer", l:"מי הפנה (אם זה לא שותף מהרשימה)", t:"text" },
       { k:"nextDate", l:"מעקב הבא (מתי לחזור)", t:"date" },
       { k:"closeDate", l:"תאריך סגירה (נרשם לבד כשמסמנים נסגר)", t:"date" },
@@ -1005,7 +1068,7 @@ const dueFollow = () => followItems().filter(x => x.r.nextDate && daysTo(x.r.nex
 // ----- ציור -----
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 let tab = "today";
-const TITLES = { today:"היום", asks:"🙋 מחכה לך", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי" };
+const TITLES = { today:"היום", asks:"🙋 מחכה לך", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי", landing:"🛬 דפי נחיתה" };
 const freshFound = () => FOUND.filter(f => !handled(f.id) && !(daysTo(f.deadline) < 0));
 const MENU = [
   { k:"today", i:"🏠", l:"היום" },
@@ -1025,7 +1088,8 @@ const MENU = [
   { k:"suppliers", i:"🏭", l:"ספקי ציוד", n: () => db.suppliers.length, priv: true },
   { k:"know", i:"📚", l:"מחירון ורישוי" },
   { k:"myprices", i:"🔒", l:"המחירון שלנו", n: () => db.myprices.length, priv: true },
-  { g:"🌐 צמיחה", priv: true },
+  { g:"🌐 צמיחה" },
+  { k:"landing", i:"🛬", l:"דפי נחיתה", n: () => LANDING.filter(p => p.live).length },
   { k:"partners", i:"🌐", l:"שותפים", n: () => db.partners.filter(p => p.status !== "לא מעוניין").length, priv: true },
   { g:"💰 כסף" },
   { k:"invoices", i:"🧾", l:"חשבוניות", n: () => db.invoices.length },
@@ -1841,7 +1905,7 @@ function dealToInvoice() {
 }
 function leadToDeal() {
   const l = db.leads.find(r => r.id === formCtx.id); if (!l) return;
-  const d = { id: uid(), created: Date.now(), name: l.name, kind: "ציוד למטבח", area: l.area || "", contact: l.contact || "", phone: l.phone || "", email: l.email || "", status: "פנייה חדשה", source: l.via ? "הפניה" : "פנייה שלנו", via: l.via || "", notes: "נפתח מהלקוחות הפוטנציאליים.", leadId: l.id, log: [] };
+  const d = { id: uid(), created: Date.now(), name: l.name, kind: "ציוד למטבח", area: l.area || "", contact: l.contact || "", phone: l.phone || "", email: l.email || "", status: "פנייה חדשה", source: l.via ? "הפניה" : l.lp ? "דף הנחיתה" : "פנייה שלנו", via: l.via || "", lp: l.lp || "", notes: "נפתח מהלקוחות הפוטנציאליים.", leadId: l.id, log: [] };
   db.deals.push(d); saveRow("deals", d);
   $("dlg").close(); go("deals:" + d.id);
 }
@@ -2538,6 +2602,101 @@ function knowOpen(id) {
   el.scrollIntoView({ block: "start" });
   const s = el.querySelector("summary"); if (s) s.focus();
 }
+// ----- 🛬 דפי נחיתה: כל הדפים של משי, עם הודעה מוכנה וקישור עם מקור -----
+const LP_SRC = [["", "בלי מקור (קישור רגיל)"], ["wa", "וואטסאפ"], ["fb", "פייסבוק"], ["ig", "אינסטגרם"], ["mail", "מייל"], ["gbp", "הפרופיל בגוגל"], ["gads", "פרסום בגוגל"], ["אחר", "אחר"]];
+const LPSRC = {}; // לכל דף: { s: המקור, c: השם }, כדי שעדכון מהענן לא ימחק את מה שבחרו
+const LPOPEN = new Set();
+const GMAIL_SEARCH = "https://mail.google.com/mail/u/?authuser=meshismc12%40gmail.com#search/";
+const lpUrl = p => SITE_URL + (p.path ? p.path + "/" : "");
+const lpCamp = p => String((LPSRC[p.k] || {}).c || "").replace(/[\u0000-\u001f<>&?#=]/g, " ").trim().slice(0, 40);
+function lpTagged(p) {
+  const c = lpCamp(p); let src = (LPSRC[p.k] || {}).s || "";
+  if (!src && !c) return lpUrl(p);
+  if (!src) src = "אחר"; // בלי מקור הטופס היה כותב "פרסום בגוגל"
+  const q = ["src=" + encodeURIComponent(src)];
+  if (c) q.push("utm_campaign=" + encodeURIComponent(c));
+  if (src === "gads") q.push("kw={keyword}");
+  return lpUrl(p) + "?" + q.join("&");
+}
+function lpSrcNote(p) {
+  const st = LPSRC[p.k] || {}, c = lpCamp(p);
+  if (!st.s && !c) return "בלי מקור, הפנייה מגיעה עם השורה \"הגיע מ\" של הדף. כדי לדעת גם מאיפה היא הגיעה (קבוצה, פוסט, פרסום), בוחרים מקור.";
+  if (st.s === "gads") return `בפרסום בגוגל: בשדה "Final URL" שמים ${lpUrl(p)}, ובשדה "Final URL suffix" שמים src=gads&kw={keyword}${c ? "&utm_campaign=" + encodeURIComponent(c) : ""}. ככה רואים בפנייה גם את מילת החיפוש (ההסבר ב-docs/google-ads.md).`;
+  const l = (LP_SRC.find(x => x[0] === (st.s || "אחר")) || [, "אחר"])[1];
+  return `בפנייה שתגיע מהקישור הזה תופיע השורה "מקור הפנייה: ${l}${c ? ", קמפיין: " + c : ""}".`;
+}
+function lpMsg(p, i) {
+  const m = ((p.msgs || [])[i] || [])[1] || "", plain = "meshismc.co.il" + (p.path ? "/" + p.path : ""), t = lpTagged(p);
+  return t === lpUrl(p) ? m : m.split(plain).join(t);
+}
+const waAny = t => "https://wa.me/?text=" + encodeURIComponent(t);
+function lpRefs(k) {
+  const conv = new Set(db.deals.filter(d => d.leadId).map(d => d.leadId));
+  return [...db.leads.filter(r => r.lp === k && !conv.has(r.id)).map(r => ({ t: "leads", r })), ...db.deals.filter(r => r.lp === k).map(r => ({ t: "deals", r }))];
+}
+const lpWon = x => x.t === "deals" ? DEAL_WON.includes(x.r.status) : x.r.status === "נסגר ✓";
+function lpSendHtml(p) {
+  const id = "lp-" + p.k, st = LPSRC[p.k] || {};
+  return `<details class="lpsend" data-lpopen="${esc(p.k)}"${LPOPEN.has(p.k) ? " open" : ""}><summary>📤 לשלוח את הדף: הודעה מוכנה וקישור עם מקור</summary>
+    <div class="lpsrc"><label for="${id}-s">מאיפה הקישור יוצא?</label><select id="${id}-s" data-lpsrc="${esc(p.k)}">${LP_SRC.map(([v, l]) => `<option value="${esc(v)}"${(st.s || "") === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+      <label for="${id}-c">שם (לא חובה)</label><input id="${id}-c" data-lpcamp="${esc(p.k)}" value="${esc(st.c || "")}" placeholder="למשל: קבוצת בעלי מסעדות" maxlength="40"></div>
+    <div class="lprow"><input id="${id}-t" readonly value="${esc(lpTagged(p))}" aria-label="הקישור עם המקור: ${esc(p.name)}"><button type="button" class="btn ghost" data-lpcopy="${id}-t">העתק קישור</button></div>
+    <p class="muted" id="${id}-n">${esc(lpSrcNote(p))}</p>
+    ${p.msgs.map(([t], i) => `<h5>✉️ ${esc(t)}</h5><textarea id="${id}-m${i}" class="lpmsg" aria-label="הודעה מוכנה: ${esc(t)}">${esc(lpMsg(p, i))}</textarea>
+      <div class="lprow"><button type="button" class="btn" data-lpcopy="${id}-m${i}">העתק הודעה</button> <a class="btn ghost" id="${id}-w${i}" href="${esc(waAny(lpMsg(p, i)))}" target="_blank" rel="noopener">פתח בוואטסאפ</a></div>`).join("")}
+    <p class="muted">שולחים אישית, לאנשים שמכירים או לעסקים שפרסמו טלפון. לא הודעה המונית.</p>
+  </details>`;
+}
+function lpCard(p) {
+  const id = "lp-" + p.k, url = lpUrl(p), refs = lpRefs(p.k), won = refs.filter(lpWon).length;
+  const st = !p.live ? `<span class="lpst draft">📝 סקיצה, עוד לא באתר</span>` : p.hold ? `<span class="lpst hold">🟡 באוויר מ-${esc(fmtDate(p.live))}, עוד לא שולחים</span>` : `<span class="lpst on">🟢 באוויר מ-${esc(fmtDate(p.live))}</span>`;
+  const tabs = p.tabs ? `<div class="lptabs">${p.tabs.map(([h, l]) => `<a href="${esc(url + h)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>` : "";
+  const goBtn = p.k === "hafnaya" ? (canPriv() ? ` <button type="button" class="btn ghost" data-go="partners">🌐 לשותפים</button>` : "") : p.k === "shelon" ? ` <button type="button" class="btn ghost" data-go="leads">👥 ללקוחות הפוטנציאליים</button>` : "";
+  const note = (p.hold ? `<p class="khint">⏸️ ${esc(p.hold)}</p>` : "") + (p.how ? `<p class="meta">📤 ${esc(p.how)}${goBtn}</p>` : "");
+  const mail = p.subj ? `<p class="meta">✉️ פניות מהטופס מגיעות למייל עם הנושא "<bdi>${esc(p.subj)}</bdi>" · <a href="${esc(GMAIL_SEARCH + encodeURIComponent('subject:"' + p.subj + '"'))}" target="_blank" rel="noopener">🔎 לחפש ב-Gmail</a></p>` : "";
+  const refsHtml = refs.length ? `<p class="meta">📥 נרשמו מהדף: <b>${refs.length}</b>${won ? ` · נסגרו: <b>${won}</b>` : ""} · ${refs.slice(0, 6).map(x => `<button type="button" class="linkbtn2" data-go="${x.t}:${esc(x.r.id)}">${esc(x.r.name || "בלי שם")}</button>`).join(", ")}${refs.length > 6 ? " ועוד" : ""}</p>`
+    : `<p class="meta muted">📥 עוד לא נרשמו פניות מהדף.</p>`;
+  const extra = [canPriv() && p.art ? `<a href="https://claude.ai/artifact/${esc(p.art)}" target="_blank" rel="noopener">📝 הסקיצה ב-Claude</a>` : "", p.hidden ? "לא מופיע בגוגל, ואין אליו קישור מהאתר" : ""].filter(Boolean).join(" · ");
+  return `<article class="card lpcard" id="${id}" aria-labelledby="${id}-h">
+    <img class="lpimg" src="${esc(SITE_URL + p.img)}" alt="" loading="lazy" width="1200" height="630">
+    <div class="lpbody">
+      <h4 id="${id}-h">${p.i} ${esc(p.name)} ${st}</h4>
+      <p class="lphead">"${esc(p.head)}"</p>
+      <p class="meta">👥 למי: ${esc(p.aud)}</p>
+      <div class="lprow"><input id="${id}-u" readonly value="${esc(url)}" aria-label="הכתובת של הדף: ${esc(p.name)}"><button type="button" class="btn ghost" data-lpcopy="${id}-u">העתק</button><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">פתיחה</a></div>
+      ${tabs}${note}${mail}${refsHtml}${extra ? `<p class="meta muted">${extra}</p>` : ""}
+      ${p.msgs && p.live && !p.hold ? lpSendHtml(p) : ""}
+    </div></article>`;
+}
+function renderLanding() {
+  const a = document.activeElement; // לא לבנות מחדש בזמן שמקלידים שם או עורכים הודעה
+  if (a && $("view").contains(a) && a.closest(".lpsend") && $("view").querySelector(".lpcard")) return;
+  const live = LANDING.filter(p => p.live), all = LANDING.flatMap(p => lpRefs(p.k)), won = all.filter(lpWon).length;
+  const groups = LP_GROUPS.filter(([g]) => LANDING.some(p => p.g === g));
+  $("view").innerHTML = `<p class="kintro">כל הדפים של משי במקום אחד: הכתובת, הודעה מוכנה לשליחה, וקישור עם מקור, כדי לדעת מאיפה הגיעה כל פנייה. כל דף חדש שנבנה נכנס לכאן.</p>
+    <div class="lpsum"><span>🟢 <b>${live.length}</b> דפים באוויר</span><span>📥 <b>${all.length}</b> ${all.length === 1 ? "פנייה נרשמה" : "פניות נרשמו"} מהדפים</span><span>✓ <b>${won}</b> נסגרו</span></div>
+    <nav class="kjump" aria-label="סוגי הדפים">${groups.map(([g, t]) => `<a href="#landing" data-kjump="lpg-${g}">${esc(t.split(" (")[0])} (${LANDING.filter(p => p.g === g).length})</a>`).join("")}</nav>` +
+    groups.map(([g, t]) => `<h3 class="lpg" id="lpg-${g}">${esc(t)}</h3>` + LANDING.filter(p => p.g === g).map(lpCard).join("")).join("") +
+    `<div class="card lptip"><b>📊 איך יודעים מאיזה דף הגיעה פנייה?</b> במייל מהטופס יש שורה "הגיע מ" עם שם הדף (ואם שלחתם קישור עם מקור, גם "מקור הפנייה"). כשפותחים לקוח פוטנציאלי או עסקה מהפנייה, בוחרים בכרטיס "🛬 הגיע מדף נחיתה", והיא נספרת כאן.</div>
+    <div class="card lptip"><b>💡 רוצים דף נחיתה חדש?</b> למשל לבתי אבות, לאולמות אירועים או למאפיות. כותבים ל-Claude, והוא בונה סקיצה. אחרי שמאשרים, הדף עולה לאתר ומופיע כאן.</div>`;
+  $("view").querySelectorAll("img.lpimg").forEach(im => im.addEventListener("error", () => im.remove(), { once: true }));
+}
+function lpRefresh(k) {
+  const p = lpOf(k); if (!p) return; const id = "lp-" + k;
+  const t = $(id + "-t"); if (t) t.value = lpTagged(p);
+  const n = $(id + "-n"); if (n) n.textContent = lpSrcNote(p);
+  (p.msgs || []).forEach((m, i) => { const ta = $(id + "-m" + i), w = $(id + "-w" + i), v = lpMsg(p, i); if (ta) ta.value = v; if (w) w.href = waAny(v); });
+}
+$("view").addEventListener("input", e => { const c = e.target.closest && e.target.closest("[data-lpcamp]"); if (c) { (LPSRC[c.dataset.lpcamp] = LPSRC[c.dataset.lpcamp] || {}).c = c.value; lpRefresh(c.dataset.lpcamp); } });
+$("view").addEventListener("change", e => { const s = e.target.closest && e.target.closest("[data-lpsrc]"); if (s) { (LPSRC[s.dataset.lpsrc] = LPSRC[s.dataset.lpsrc] || {}).s = s.value; lpRefresh(s.dataset.lpsrc); } });
+$("view").addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.lpopen) { if (d.open) LPOPEN.add(d.dataset.lpopen); else LPOPEN.delete(d.dataset.lpopen); } }, true);
+$("view").addEventListener("click", e => {
+  const b = e.target.closest("[data-lpcopy]"); if (!b) return;
+  const el = $(b.dataset.lpcopy), label = b.textContent; if (!el) return;
+  const done = () => { b.textContent = "הועתק ✓"; setTimeout(() => b.textContent = label, 1500); };
+  const fallback = () => { el.select(); try { document.execCommand("copy"); done(); } catch (er) { b.textContent = "סמן והעתק ידנית"; } };
+  if (navigator.clipboard) navigator.clipboard.writeText(el.value).then(done, fallback); else fallback();
+});
 function renderKnow() {
   const q = $("search").value.trim().toLowerCase();
   const hit = o => !q || JSON.stringify(o).toLowerCase().includes(q);
@@ -2732,6 +2891,7 @@ function renderView() {
   if (tab === "taxes") return renderTaxes();
   if (tab === "followups") return renderFollowups();
   if (tab === "know") return renderKnow();
+  if (tab === "landing") return renderLanding();
   if (tab === "tasks") return renderTasks();
   if (tab === "caterers" || tab === "deals") { fillSub(tab); if (subOf(tab) === "opps") return renderOpps(); }
   if (tab === "partners") { fillSub(tab); const v = subOf(tab); if (v === "refs") return renderPRefs(); if (v === "pay") return renderPPay(); if (v === "rules") return renderPRules(); }
@@ -2814,6 +2974,7 @@ function openForm(id) {
     let input;
     if (f.t === "partner" && !canPriv()) return ""; // השותפים פרטיים לגלעד
     if (f.t === "partner") input = `<select name="${f.k}" id="f_${f.k}"><option value="">${f.k === "via" ? "לא, הגיע ישירות" : "אף אחד"}</option>${db.partners.filter(x => !(tab === "partners" && x.id === id)).map(x => `<option value="${esc(x.id)}"${row[f.k] === x.id ? " selected" : ""}>${esc(x.name || "")}${x.type ? " · " + esc(x.type) : ""}</option>`).join("")}</select>`;
+    else if (f.t === "lp") input = `<select name="${f.k}" id="f_${f.k}"><option value="">לא</option>${LANDING.map(x => `<option value="${esc(x.k)}"${row[f.k] === x.k ? " selected" : ""}>${esc(x.name)} (meshismc.co.il/${esc(x.path)})</option>`).join("")}</select>`;
     else if (f.t === "select") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${f.o.map(o => `<option ${row[f.k] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
     else if (f.t === "caterer") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${db.caterers.map(c => `<option ${row[f.k] === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`;
     else if (f.t === "textarea") input = `<textarea name="${f.k}" id="f_${f.k}">${v}</textarea>`;
