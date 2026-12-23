@@ -272,6 +272,30 @@
   .qmore summary { cursor:pointer; color:var(--accent); min-height:32px; display:flex; align-items:center; }
   .qta { width:100%; box-sizing:border-box; min-height:120px; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:8px; margin:6px 0; }
   .qhidden { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  /* asks: 🙋 מחכה לך, הבקשות של הסוכנים לגלעד (מ-23/12/2026, docs/asks.md) */
+  .ask { border-inline-start:4px solid var(--warn); }
+  .ask.yes { border-inline-start-color:var(--accent); }
+  .ask.done { border-inline-start-color:#c5cad3; }
+  .ask:focus { outline:3px solid #ffbf47; outline-offset:2px; }
+  .akind { font-size:13px; color:var(--muted); margin:0 0 2px; }
+  .ask h4 { margin:2px 0 6px; }
+  .awhy { margin:0 0 6px; line-height:1.55; }
+  .ask .meta { line-height:1.9; }
+  .asteps { margin:6px 0 10px; padding-inline-start:22px; }
+  .asteps li { margin:4px 0; line-height:1.5; }
+  .aacts, .aans { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin:8px 0 0; }
+  .aacts .btn, .aans .btn { min-height:40px; }
+  .aans { padding-top:10px; border-top:1px solid var(--line); }
+  .aans label { display:flex; flex-direction:column; gap:4px; flex:1 1 240px; font-size:13px; color:var(--muted); }
+  .aans input { font:inherit; font-size:16px; padding:8px; border:1px solid #b9c0cc; border-radius:8px; min-height:40px; color:var(--ink); }
+  .astate { background:#eef4ff; border:1px solid #c9d8ff; border-radius:8px; padding:8px 12px; margin:10px 0 0; line-height:1.55; }
+  .ask.done .astate { background:#f3f4f6; border-color:var(--line); }
+  .afinal { background:#fff8e6; border:1px solid #f0d9a0; border-radius:8px; padding:8px 12px; margin:8px 0 0; line-height:1.55; }
+  .afinal ol { margin:6px 0 4px; padding-inline-start:22px; }
+  .adoneall { margin:14px 0 0; }
+  .adoneall > summary { cursor:pointer; color:var(--accent); min-height:40px; display:flex; align-items:center; font-weight:600; }
+  button.apill { display:inline-flex; align-items:center; gap:4px; background:#fff1d6; color:#5c3a00; border:1px solid #e9c77d; border-radius:20px; padding:4px 12px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; min-height:36px; margin:4px 0 0; }
+  button.apill:hover { background:#ffe7b8; }
 </style>
 </head>
 <body>
@@ -360,6 +384,7 @@ const VAT = 0.18; // מע"מ בישראל, 18% מ-1.1.2025
 let FOUND = [], FOUND_UPDATED = "";
 let BRIEF = null; // דוח הבוקר של המנהל: brief.js במחשב, meta/brief באונליין
 let KNOW = null; // הידע של סוכני הציוד והרישוי (מחירון, מדריכי רישוי, תקנות, ספקים): knowledge.js במחשב, meta/knowledge באונליין
+let ASKS = []; // הבקשות של הסוכנים לגלעד ("🙋 מחכה לך"): במחשב מ-asks.js, אונליין מהאוסף asks
 let ADV = []; // דוחות היועצים: במחשב מ-advisors.js, אונליין מהאוסף advisors. החדש ראשון
 const sortAdv = a => a.filter(r => r && r.id).sort((x, y) => String(y.id).localeCompare(String(x.id)));
 let DL = { files: {} }; // מסמכים שהמוריד (tools/download-docs.ps1) שמר במחשב
@@ -586,7 +611,7 @@ async function saveMeta() {
   if (LOCAL) return saveLocal();
   if (!canEdit()) return setSync(RO_MSG);
   if (!store) return;
-  try { await store.doc("meta/state").set(clean({ handled: db.handled, skips: db.skips || {}, taxPct: num(db.settings.taxPct) })); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה"); }
+  try { await store.doc("meta/state").set(clean({ handled: db.handled, skips: db.skips || {}, asks: db.askAns || {}, taxPct: num(db.settings.taxPct) })); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה"); }
 }
 function loadLocal() {
   let d = null;
@@ -595,6 +620,7 @@ function loadLocal() {
   for (const t of COLS) if (!Array.isArray(d[t])) d[t] = [];
   if (!Array.isArray(d.handled)) d.handled = [];
   if (!d.skips || typeof d.skips !== "object") d.skips = {};
+  if (!d.askAns || typeof d.askAns !== "object") d.askAns = {};
   if (!d.settings) d.settings = { taxPct: 0 };
   db = d; saveLocal();
 }
@@ -610,6 +636,8 @@ async function startLocal() {
   ADV = sortAdv((window.MESHI_ADVISORS && window.MESHI_ADVISORS.items) || []);
   await loadScript("knowledge.js"); // הידע של סוכני הציוד והרישוי (docs/agents-equipment.md)
   KNOW = window.MESHI_KNOWLEDGE || null;
+  await loadScript("asks.js"); // הבקשות של הסוכנים לגלעד (docs/asks.md)
+  ASKS = (window.MESHI_ASKS && window.MESHI_ASKS.items) || [];
   await loadScript("../tenders/downloaded.js"); // נוצר במחשב ע"י tools/download-docs.ps1. אם אין, לא קורה כלום
   FOUND = (window.MESHI_FOUND && window.MESHI_FOUND.items) || [];
   FOUND_UPDATED = (window.MESHI_FOUND && window.MESHI_FOUND.updated) || "";
@@ -646,9 +674,13 @@ async function connect() {
     render();
   }, () => {}); // אם האוסף לא נטען, פשוט אין דוחות
   store.doc("meta/state").onSnapshot(snap => {
-    if (snap.exists) { const m = snap.data(); db.handled = [...(m.handled || [])]; db.skips = { ...(m.skips || {}) }; db.settings = { taxPct: m.taxPct || 0 }; }
+    if (snap.exists) { const m = snap.data(); db.handled = [...(m.handled || [])]; db.skips = { ...(m.skips || {}) }; db.askAns = { ...(m.asks || {}) }; db.settings = { taxPct: m.taxPct || 0 }; }
     render();
   });
+  store.collection("asks").onSnapshot(snap => {
+    ASKS = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    render();
+  }, () => {}); // בגיבוי (Claude) אין את האוסף הזה, ואז פשוט אין בקשות
   store.doc("meta/brief").onSnapshot(snap => { BRIEF = snap.exists ? snap.data() : null; render(); }, () => {});
   store.doc("meta/knowledge").onSnapshot(snap => { KNOW = snap.exists ? snap.data() : null; render(); }, () => {});
   if (WEB) assets = webAssets(sb);
@@ -923,10 +955,11 @@ const dueFollow = () => followItems().filter(x => x.r.nextDate && daysTo(x.r.nex
 // ----- ציור -----
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 let tab = "today";
-const TITLES = { today:"היום", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי" };
+const TITLES = { today:"היום", asks:"🙋 מחכה לך", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי" };
 const freshFound = () => FOUND.filter(f => !handled(f.id) && !(daysTo(f.deadline) < 0));
 const MENU = [
   { k:"today", i:"🏠", l:"היום" },
+  { k:"asks", i:"🙋", l:"מחכה לך", n: () => needMe(), hot: true },
   { k:"brief", i:"🧭", l:"דוח המנהל", n: () => briefFresh() ? bItems(BRIEF.today).length : null },
   { k:"advisors", i:"🧠", l:"היועצים", n: () => newAdv() || null, hot: true },
   { k:"found", i:"🔎", l:"הסוכנים מצאו", n: () => freshFound().length, hot: true },
@@ -1409,13 +1442,14 @@ function docInfo(o) { // ממצא של הסוכנים, או מכרז שהועב�
   const docs = ((f.docs && f.docs.length ? f.docs : o.docs) || []).filter(d => d && (safeUrl(d.url) || d.asset));
   const files = (Array.isArray(o.files) ? o.files : []).filter(d => d && d.asset);
   return { fid: f.id || o.foundId || "", docs, files, count: docs.length + files.length, summary: f.summary || o.summary || "",
-    fee: String(f.docFee || o.docFee || "").trim(), why: String(f.problems || o.problems || "").trim() };
+    fee: String(f.docFee || o.docFee || "").trim(), why: String(f.problems || o.problems || "").trim(), tender: !!o.foundId };
 }
 // "עלות המסמכים" שאינה "בחינם" = מסמכים בתשלום
 const feePaid = fee => !!fee && !/^(בחינם|חינם|ללא תשלום|בלי תשלום|לא כתוב|לא ידוע)/.test(fee);
 function docNotes(info) {
   return (info.fee ? `<div class="dnote${feePaid(info.fee) ? " warn" : ""}">💳 <b>עלות המסמכים:</b> ${esc(info.fee)}</div>` : "") +
-    (info.why ? `<div class="dnote warn">⚠️ <b>${info.count ? "למה לא כל המסמכים במערכת" : "למה המסמכים לא במערכת"}:</b> ${esc(info.why)}</div>` : "");
+    (info.why ? `<div class="dnote warn">⚠️ <b>${info.count ? "למה לא כל המסמכים במערכת" : "למה המסמכים לא במערכת"}:</b> ${esc(info.why)}</div>` : "") +
+    (info.tender && info.fid ? askPills(info.fid) : "");
 }
 const isPdf = d => /pdf/i.test(d.type || "") || /\.pdf($|[?#])/i.test(d.url || d.title || "");
 function docItem(d, fid, i, manual) {
@@ -1748,6 +1782,10 @@ function nextStep() {
   if (tour) { const d = daysTo(tour.tour); return { text: `מפגש המציעים במכרז "${tour.name}" ${d === 0 ? "היום" : d === 1 ? "מחר" : `בעוד ${d} ימים`}, והוא חובה: מי שלא מגיע לא יכול להגיש. לדאוג שמישהו מהקייטרינג יגיע.`, go: "tenders:" + tour.id, btn: "פתח את המכרז" }; }
   const urgent = openTenders().filter(t => t.status !== "הוגש" && inDays(t.deadline, 0, 7)).sort(byDeadline)[0];
   if (urgent) { const d = daysTo(urgent.deadline); return { text: `המכרז "${urgent.name}" נסגר ${d === 0 ? "היום" : d === 1 ? "מחר" : `בעוד ${d} ימים`}. צריך להחליט: מגישים עם קייטרינג, או מוותרים.`, go: "tenders:" + urgent.id, btn: "פתח את המכרז" }; }
+  const ak = siteFinal()[0] || openAsks().find(a => a.due && daysTo(a.due) !== null && daysTo(a.due) <= 7);
+  if (ak) return ak.kind === "site" && askState(ak) === "yes"
+    ? { text: `אישרת לסוכנים את האתר ${ak.host || ak.title}. נשאר שלב אחד, בערך דקה: לאשר אותו בשיחה של סוכן המסמכים.`, go: "asks:" + ak.id, btn: "לשלב האחרון" }
+    : { text: `הסוכנים מחכים לך: ${ak.title}.${ak.due ? ` המועד: ${fmtDate(ak.due)}.` : ""}`, go: "asks:" + ak.id, btn: "מה צריך ממני" };
   const fu = dueFollow()[0];
   if (fu) { const d = daysTo(fu.r.nextDate); return { text: `לחזור ל${fu.r.name} (${WHO[fu.t]}). ${d === 0 ? "קבעת לחזור אליהם היום." : `היית אמור לחזור אליהם לפני ${-d} ימים.`}${lastLog(fu.r) ? " בפעם האחרונה: " + (lastLog(fu.r).t || lastLog(fu.r).ch) : ""}`, go: fu.t + ":" + fu.r.id, btn: "פתח ורשום מה היה" }; }
   const nd = db.deals.filter(d => d.status === "פנייה חדשה").sort((a,b) => added(b) - added(a))[0];
@@ -1786,7 +1824,7 @@ function renderToday() {
   $("view").innerHTML = statsHtml() +
     `<div class="next"><div class="t"><span class="k">👉 הצעד הבא שלך</span>${esc(ns.text)}</div><button type="button" class="btn" data-go="${esc(ns.go)}">${esc(ns.btn)}</button></div>` +
     briefCard() +
-    `<div class="grid">` + advTodayCard() +
+    `<div class="grid">` + asksTodayCard() + advTodayCard() +
     todayCard("⏰ מועדים קרובים", tenders.map(x => li("tenders:" + x.t.id, x.label, dueHtml(x.d))), "אין מכרזים שלך שנסגרים בשבועיים הקרובים.") +
     todayCard("🔎 חדש מהסוכנים", fresh.map(f => li("found", `${catTag(f)}${f.score ? `<span class="badge">${esc(f.score)}/10</span>` : ""}${esc(f.name)}`, f.deadline ? dueHtml(f.deadline) : "")), "אין ממצאים חדשים. הסוכנים סורקים פעמיים ביום.") +
     todayCard("✅ המשימות שלך", tasks.map(t => `<li data-go="tasks:${esc(t.id)}" tabindex="0"><span class="rt">${esc(t.name)}</span><span class="rm">${t.due ? dueHtml(t.due) : ""}${canEdit() ? `<button type="button" class="tchk sm" data-tdone="${esc(t.id)}" aria-pressed="false" aria-label="סמן שבוצע: ${esc(t.name)}" title="סמן שבוצע"></button>` : ""}</span></li>`), "אין משימות פתוחות. כל הכבוד!") +
@@ -1908,6 +1946,7 @@ function go(spec) {
   render(); hotSnap();
   if (id && SCHEMA[t] && db[t].some(r => r.id === id)) openForm(id);
   if (id && t === "know") { KOPEN.add(id); setTimeout(() => knowOpen(id), 60); } // אחרי הרינדור של hashchange
+  if (id && t === "asks") setTimeout(() => askFocus(id), 60);
 }
 
 // ----- 🔒 המחירון שלנו: המחירים שהספקים שלנו נותנים (פרטי) -----
@@ -2106,6 +2145,7 @@ function foundCardHtml(f) {
     return `<div class="card">
       <h4>${catTag(f)}${f.score ? `<span class="badge">התאמה ${esc(f.score)}/10</span>` : ""}${esc(f.name)}</h4>
       <div class="meta">${[f.body && esc(f.body), f.type && esc(f.type), dl, f.area && esc(f.area)].filter(Boolean).join(" · ")}</div>
+      ${askPills(f.id)}
       ${f.why ? `<div class="why">${esc(f.why)}</div>` : ""}
       ${keyFacts(f)}
       ${isEqFound(f) ? (tab === "deals" ? supPills(f) : "") : matchPills(f)}
@@ -2197,6 +2237,7 @@ function renderView() {
   if (!loaded) { $("view").innerHTML = `<div class="empty">${loadErr ? esc(loadErr) : "טוען את הנתונים מהענן..."}</div>`; return; }
   if (tab === "today") return renderToday();
   if (tab === "brief") return renderBrief();
+  if (tab === "asks") return renderAsks();
   if (tab === "advisors") return renderAdvisors();
   if (tab === "found") return renderFound();
   if (tab === "taxes") return renderTaxes();
@@ -2619,6 +2660,133 @@ $("dlgForm").addEventListener("click", e => {
     return;
   }
   if (e.target.closest("#qImportBtn")) qImport();
+});
+
+// ----- 🙋 מחכה לך: הבקשות של הסוכנים לגלעד (docs/asks.md, מ-23/12/2026) -----
+// הסוכנים כותבים בקשות ל-app/asks.js עם tools/asks.py, והן מגיעות לכאן (במחשב מהקובץ, באינטרנט מהאוסף asks).
+// מה שגלעד מסמן נשמר ב-meta/state.asks = {id: {a:"yes"|"no", at, note}}, והסוכנים קוראים את זה משם וממשיכים.
+const DOCS_SESSION = "https://claude.ai/code/session_01VSjXf2D9pG1rcu34W7zvJH"; // 📄 סוכן המסמכים, בסביבה "Meshi (משי)"
+const SITE_MSG = "תוסיף לסביבה את האתרים שאישרתי במערכת משי (🙋 מחכה לך), ואז תוריד מהם את המסמכים. הנוהל: docs/asks.md, הפרק \"אתר שגלעד אישר\".";
+const ASK_KINDS = {
+  site:     { i:"🔓", l:"לאשר לסוכנים אתר", yes:"✓ מאשר", no:"✗ לא מאשר", next:"" },
+  register: { i:"📝", l:"הרשמה או גישה לאתר", yes:"✓ טיפלתי", no:"לא צריך", next:"בבוקר סוכן המסמכים יבדוק שהמסמכים במערכת, יקרא אותם וימלא את הפרטים." },
+  download: { i:"⬇️", l:"להוריד מסמכים ידנית", yes:"✓ הורדתי", no:"לא צריך", next:"בבוקר סוכן המסמכים יקרא את המסמכים שצירפת וימלא את הפרטים." },
+  buy:      { i:"💳", l:"לקנות מסמכים", yes:"✓ קניתי", no:"לא קונים", next:"בבוקר סוכן המסמכים יבדוק שהמסמכים במערכת ויקרא אותם." },
+  setup:    { i:"⚙️", l:"להגדיר משהו", yes:"✓ עשיתי", no:"לא עכשיו", next:"המנהל יבדוק בבוקר שזה עובד, ויכתוב לך בדוח." },
+  decide:   { i:"🤔", l:"החלטה שלך", yes:"✓ החלטתי", no:"לא עכשיו", next:"היועצים יעדכנו את בנק הרעיונות לפי מה שכתבת להם." },
+  info:     { i:"❓", l:"שאלה אליך", yes:"✓ עניתי", no:"לא רלוונטי", next:"הסוכן יקרא את מה שכתבת וימשיך מכאן." },
+};
+const ASK_ORDER = Object.keys(ASK_KINDS);
+const askKind = a => ASK_KINDS[a.kind] || ASK_KINDS.info;
+const askAns = a => ((db.askAns || {})[a.id]) || null;
+function askState(a) { // open, yes, no, closed, late (המועד עבר), skipped (המכרז סומן "לא רלוונטי")
+  if (a.closed) return "closed";
+  const x = askAns(a);
+  if (x && x.a === "no") return "no";
+  if (x && x.a === "yes") return "yes";
+  if ((a.refs || []).length && a.refs.every(r => db.skips && db.skips[r])) return "skipped";
+  if (a.due && daysTo(a.due) !== null && daysTo(a.due) < 0) return "late";
+  return "open";
+}
+const byAsk = (a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")) || ASK_ORDER.indexOf(a.kind) - ASK_ORDER.indexOf(b.kind) || String(b.created || "").localeCompare(String(a.created || ""));
+const openAsks = () => ASKS.filter(a => askState(a) === "open").sort(byAsk);
+const siteFinal = () => ASKS.filter(a => a.kind === "site" && askState(a) === "yes").sort(byAsk); // אישר, ונשאר הכרטיס בשיחה של סוכן המסמכים
+const needMe = () => openAsks().length + siteFinal().length;
+const askPills = fid => fid ? [...siteFinal(), ...openAsks()].filter(a => (a.refs || []).includes(fid))
+  .map(a => `<button type="button" class="apill" data-go="asks:${esc(a.id)}">🙋 מחכה לך: ${esc(askKind(a).l)}</button>`).join(" ") : "";
+function askRefs(a) {
+  return (a.refs || []).map(fid => {
+    const f = FOUND.find(x => x.id === fid); if (!f) return "";
+    const t = db.tenders.find(x => x.foundId === fid);
+    return `<button type="button" class="cpill" ${t ? `data-go="tenders:${esc(t.id)}"` : `data-gofind="${esc(fid)}"`}>${esc(f.name)}</button>`;
+  }).filter(Boolean).join(" ");
+}
+function askStateHtml(a) {
+  const k = askKind(a), st = askState(a), x = askAns(a) || {};
+  const when = x.at ? " · " + esc(fmtDate(String(x.at).slice(0, 10))) : "";
+  const note = x.note ? `<br>מה כתבת לסוכנים: ${esc(x.note)}` : "";
+  const undo = canEdit() ? ` <button type="button" class="linkbtn2" data-ask="${esc(a.id)}" data-a="undo">↩ לבטל את הסימון</button>` : "";
+  if (st === "closed") return `<div class="astate">🏁 הושלם${a.closedNote ? ": " + esc(a.closedNote) : ""}${a.closed ? " · " + esc(fmtDate(a.closed)) : ""}</div>`;
+  if (st === "no") return `<div class="astate">סימנת: <b>${esc(k.no.replace(/^✗ /, ""))}</b>${when}. הסוכנים לא יבקשו את זה שוב.${note}${undo}</div>`;
+  if (st === "skipped") return `<div class="astate">סימנת את המכרז "לא רלוונטי", אז זה כבר לא צריך.</div>`;
+  if (st === "late") return `<div class="astate">⌛ המועד עבר, אז זה כבר לא רלוונטי.</div>`;
+  if (st === "yes") return `<div class="astate">✓ סימנת: <b>${esc(k.yes.replace(/^✓ /, ""))}</b>${when}.${a.kind === "site" ? "" : " " + esc(k.next)}${note}${undo}</div>` +
+    (a.kind === "site" ? `<div class="afinal"><b>השלב האחרון (פעם אחת, בערך דקה):</b><ol>
+      <li>ללחוץ "📋 להעתיק את ההודעה".</li><li>לפתוח את השיחה של סוכן המסמכים ולהדביק אותה שם.</li>
+      <li>יופיע כרטיס אישור עם הכתובת <bdi>${esc(a.host || "")}</bdi>: ללחוץ "אישור". זהו. הסוכן מוריד את המסמכים מהאתר, וסוגר את הבקשה.</li></ol>
+      <div class="aacts"><button type="button" class="btn" data-acopy="${esc(SITE_MSG)}">📋 להעתיק את ההודעה</button>
+      <a class="btn ghost" href="${DOCS_SESSION}" target="_blank" rel="noopener">לשיחה של סוכן המסמכים ↗</a></div></div>` : "");
+  return canEdit() ? `<div class="aans"><label>הערה לסוכנים (לא חובה)<input type="text" maxlength="300" data-anote="${esc(a.id)}" placeholder="למשל: הקייטרינג שולח לי את המסמכים מחר"></label>
+    <button type="button" class="btn" data-ask="${esc(a.id)}" data-a="yes">${esc(k.yes)}</button><button type="button" class="btn ghost" data-ask="${esc(a.id)}" data-a="no">${esc(k.no)}</button></div>`
+    : `<p class="muted">את זה מסמן גלעד.</p>`;
+}
+function askCard(a) {
+  const k = askKind(a), st = askState(a), live = st === "open" || st === "yes";
+  const links = [[a.link, a.linkLabel || "לאתר"], [a.link2, a.link2Label || "קישור נוסף"]].filter(l => safeUrl(l[0]))
+    .map(l => `<a class="btn ghost" href="${esc(safeUrl(l[0]))}" target="_blank" rel="noopener">${esc(l[1])} ↗</a>`).join("");
+  const goB = a.go && okView(String(a.go).split(":")[0]) ? `<button type="button" class="btn ghost" data-go="${esc(a.go)}">${esc(a.goLabel || "לפתוח במערכת")}</button>` : "";
+  const copyB = a.copy && st === "open" ? `<button type="button" class="btn ghost" data-acopy="${esc(a.copy)}">📋 להעתיק: <bdi>${esc(a.copy)}</bdi></button>` : "";
+  const refs = askRefs(a);
+  const meta = [refs ? "בשביל: " + refs : "", a.due ? "עד " + dueHtml(a.due) : "", a.by ? "ביקש: " + esc(a.by) : ""].filter(Boolean).join(" · ");
+  const steps = (a.steps || []).filter(Boolean);
+  return `<div class="card ask${st === "yes" ? " yes" : live ? "" : " done"}" id="ask-${esc(a.id)}" tabindex="-1">
+    <div class="akind">${k.i} ${esc(k.l)}</div><h4>${esc(a.title)}</h4>
+    ${a.why ? `<p class="awhy">${esc(a.why)}</p>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}
+    ${st === "open" && steps.length ? `<ol class="asteps">${steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+    ${live && (links || goB || copyB) ? `<div class="aacts">${links}${goB}${copyB}</div>` : ""}
+    ${askStateHtml(a)}</div>`;
+}
+function renderAsks() {
+  const all = ASKS.map(a => ({ a, s: askState(a) }));
+  const open = openAsks();
+  const yes = all.filter(x => x.s === "yes").map(x => x.a).sort(byAsk);
+  const done = all.filter(x => !["open", "yes"].includes(x.s)).map(x => x.a)
+    .sort((p, q) => String(q.closed || q.updated || "").localeCompare(String(p.closed || p.updated || "")));
+  $("view").innerHTML = `<p class="muted">כל מה שהסוכנים צריכים ממך, במקום אחד: אתר לאשר, מסמכים להוריד, הרשמה, משהו להגדיר או החלטה. ליד כל דבר יש הסבר, קישור וכפתור לסמן. מה שסימנת עובר לסוכנים, והם ממשיכים מכאן.</p>` +
+    (!LOCAL && !WEB ? `<p class="muted">⚠️ זה הגיבוי. הבקשות מתעדכנות רק בגרסה הראשית: meshismc.co.il/app</p>` : "") +
+    (open.length ? `<div class="grp">מחכה לך (${open.length})</div>` + open.map(askCard).join("") : `<div class="empty">אין כרגע שום דבר שהסוכנים מחכים לו ממך. 👌</div>`) +
+    (yes.length ? `<div class="grp">סימנת, והסוכנים ממשיכים מכאן (${yes.length})</div>` + yes.map(askCard).join("") : "") +
+    (done.length ? `<details class="adoneall"><summary>הושלם, או כבר לא צריך (${done.length})</summary>${done.map(askCard).join("")}</details>` : "");
+}
+function asksTodayCard() {
+  const fin = siteFinal(), o = openAsks();
+  if (!fin.length && !o.length) return "";
+  return todayCard(`🙋 הסוכנים מחכים לך (${fin.length + o.length})`, [
+    ...fin.map(a => li("asks:" + a.id, `🔓 שלב אחרון: לאשר את <bdi>${esc(a.host || a.title)}</bdi> בשיחה של סוכן המסמכים`, "")),
+    ...o.slice(0, 5).map(a => li("asks:" + a.id, `${askKind(a).i} ${esc(a.title)}`, a.due ? dueHtml(a.due) : "")),
+  ], "");
+}
+function askFocus(id) {
+  const c = document.getElementById("ask-" + id); if (!c) return;
+  const d = c.closest("details"); if (d) d.open = true;
+  c.scrollIntoView({ block: "start" }); c.focus({ preventScroll: true });
+}
+function askAnswer(id, a) {
+  if (!canEdit()) return setSync(RO_MSG);
+  const ans = { ...(db.askAns || {}) };
+  if (a === "undo") delete ans[id];
+  else {
+    const inp = document.querySelector(`[data-anote="${CSS.escape(id)}"]`);
+    ans[id] = { a, at: new Date().toISOString(), ...(inp && inp.value.trim() ? { note: inp.value.trim().slice(0, 300) } : {}) };
+  }
+  db.askAns = ans; saveMeta(); render();
+  setTimeout(() => { const c = document.getElementById("ask-" + id); if (c) c.focus(); }, 30);
+}
+document.addEventListener("click", e => {
+  const ap = e.target.closest("#dlg .apill[data-go]"); // מתוך הכרטיס של מכרז: סוגרים אותו ועוברים לבקשה
+  if (ap) { $("dlg").close(); go(ap.dataset.go); return; }
+  const b = e.target.closest("[data-ask]");
+  if (b) { askAnswer(b.dataset.ask, b.dataset.a); return; }
+  const c = e.target.closest("[data-acopy]");
+  if (c) {
+    const old = c.innerHTML, done = () => { c.textContent = "הועתק ✓"; setTimeout(() => { c.innerHTML = old; }, 1600); };
+    const fallback = () => { const t = document.createElement("textarea"); t.value = c.dataset.acopy; t.className = "qhidden"; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (x) { c.textContent = "לא הצלחתי להעתיק"; } t.remove(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.acopy).then(done, fallback); else fallback();
+    return;
+  }
+  const g = e.target.closest("[data-gofind]");
+  if (g) { const f = FOUND.find(x => x.id === g.dataset.gofind); go("found"); if (f) { FIL.found = clean(FDEF.found); $("search").value = f.name; render(); } }
 });
 
 // ----- מעברים בין המסכים -----
