@@ -296,6 +296,27 @@
   .adoneall > summary { cursor:pointer; color:var(--accent); min-height:40px; display:flex; align-items:center; font-weight:600; }
   button.apill { display:inline-flex; align-items:center; gap:4px; background:#fff1d6; color:#5c3a00; border:1px solid #e9c77d; border-radius:20px; padding:4px 12px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; min-height:36px; margin:4px 0 0; }
   button.apill:hover { background:#ffe7b8; }
+  /* 🌐 שותפים */
+  .lvl { display:inline-block; padding:2px 10px; border-radius:20px; font-size:13px; font-weight:700; background:#f6e7cf; color:#5a3a00; white-space:nowrap; vertical-align:middle; }
+  .lvl.silver { background:#e6e9ef; color:#2d3442; } .lvl.gold { background:#ffe39a; color:#4a3400; } .lvl.custom { background:#e8f0ff; color:#1846c4; }
+  .pstats { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:15px; } .pstats .powe { color:#8a4b00; }
+  .pwarn { background:#fff4e0; border:1px solid #f0c98a; color:#5c3f00; border-radius:8px; padding:8px 12px; margin:0 0 10px; font-size:14px; }
+  .plinks { list-style:none; padding:0; margin:8px 0; display:grid; gap:8px; }
+  .plinks li { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .plinks .plt { flex:0 0 180px; font-size:14px; }
+  .plinks input { flex:1 1 220px; direction:ltr; text-align:left; font:inherit; font-size:13px; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fafbfd; color:var(--ink); }
+  .rows.plines li { cursor:default; flex-wrap:wrap; align-items:center; } .rows.plines li span:first-child { flex:1 1 220px; }
+  .btn.sm { padding:5px 10px; font-size:13px; min-height:34px; }
+  .pfoot { font-size:13px; }
+  .prules fieldset { border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:8px 12px 10px; } .prules legend { font-weight:700; padding:0 6px; }
+  .prow { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:8px 0; font-size:15px; }
+  .pgrp { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 6px; } .pin { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .prow input { width:104px; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:8px; min-height:38px; }
+  .prok { display:flex; gap:8px; align-items:flex-start; margin:12px 0; font-size:15px; } .prok input { width:20px; height:20px; margin-top:2px; flex:none; }
+  .plist { margin:0 0 8px; padding-inline-start:20px; line-height:1.8; }
+  .pimp summary { cursor:pointer; font-weight:600; min-height:32px; padding:4px 0; }
+  .qrcard { width:300px; max-width:100%; border:2px solid #b3202e; border-radius:16px; padding:16px; text-align:center; background:#fff; color:#1e1416; margin:10px 0; }
+  .qrcard .qrb { font-weight:800; color:#b3202e; font-size:20px; } .qrcard .qrimg svg { width:200px; height:200px; display:block; margin:8px auto; }
+  .qrcard .qrt { font-weight:700; margin:6px 0 2px; line-height:1.4; } .qrcard .qrs, .qrcard .qrn { font-size:14px; } .qrcard .qrn { color:#7a4f00; margin-top:6px; font-weight:600; } .qrcard .qru { font-size:12px; color:#555; margin-top:4px; word-break:break-all; }
 </style>
 </head>
 <body>
@@ -376,8 +397,8 @@ const WEB = !LOCAL && !!(window.MESHI_WEB && window.MESHI_WEB.url);
 if (!LOCAL && !WEB) document.getElementById("oldVer").hidden = false; // ב-artifact: הגרסה הישנה, לגיבוי
 let sb = null, me = null; // החיבור ל-Supabase, ומי מחובר: { email, name, role }
 const canEdit = () => !WEB || !me || me.role !== "viewer";
-// המחירון שלנו וספקי הציוד פרטיים לגלעד: בגרסת האינטרנט רק מי שהוא "admin" רואה אותם (וגם מסד הנתונים חוסם את השאר)
-const PRIV = ["myprices", "suppliers"];
+// המחירון שלנו, ספקי הציוד והשותפים פרטיים לגלעד: בגרסת האינטרנט רק מי שהוא "admin" רואה אותם (וגם מסד הנתונים חוסם את השאר)
+const PRIV = ["myprices", "suppliers", "partners"];
 const canPriv = () => !WEB || !!(me && me.role === "admin");
 const KEY = "meshi-system-v1";
 const VAT = 0.18; // מע"מ בישראל, 18% מ-1.1.2025
@@ -401,6 +422,10 @@ const DEAL_SRC = ["דף הנחיתה","הפניה","הסוכנים","פנייה 
 // 🔒 המחירון שלנו (מ-22/12/2026): המחירים שהספקים שלנו נותנים. פרטי: הסוכנים לא נוגעים בו, ושום דבר ממנו לא נשלח ללקוח או לספק
 const PRICE_CATS = ["בישול ואפייה","קירור והקפאה","שטיפה","קפה ומשקאות","נירוסטה וריהוט","אוורור ומנדפים","הכנה (מיקסרים, מעבדי מזון)","אחר"];
 const PRICE_SRC = ["מחירון של הספק","הצעת מחיר מהספק","עסקה שעשינו","אחר"];
+// 🌐 שותפים (מ-23/12/2026, docs/partners.md): מפנים, אנשי מקצוע, סוכני שטח וראשי רשת. פרטי לגלעד, כמו ספקי הציוד
+const PARTNER_TYPES = ["מפנה (חבר או מכר)","איש מקצוע (נקודת חיבור)","סוכן שטח","ראש רשת אזורי"];
+const PARTNER_STATUS = ["עוד לא פנינו","נשלחה הזמנה","בשיחה","פעיל","מושהה","לא מעוניין"];
+const PARTNER_ACTIVE = ["נשלחה הזמנה","בשיחה","פעיל"];
 const SCHEMA = {
   tenders: {
     title: "מכרזים והצעות מחיר", one: "מכרז / בקשה",
@@ -438,6 +463,7 @@ const SCHEMA = {
       { k:"status", l:"סטטוס", t:"select", o:LEAD_STATUS },
       { k:"caterer", l:"קייטרינג מוצע", t:"caterer" },
       { k:"nextDate", l:"מעקב הבא (מתי לחזור אליהם)", t:"date" },
+      { k:"via", l:"🌐 הגיע דרך שותף", t:"partner" },
       { k:"link", l:"מקור / אתר", t:"text" },
       { k:"notes", l:"הערות", t:"textarea" },
     ],
@@ -462,7 +488,8 @@ const SCHEMA = {
       { k:"partnerPhone", l:"הטלפון של הספק", t:"text" },
       { k:"status", l:"סטטוס", t:"select", o:DEAL_STATUS },
       { k:"source", l:"מאיפה הגיע", t:"select", o:DEAL_SRC },
-      { k:"referrer", l:"מי הפנה (אם מישהו הפנה)", t:"text" },
+      { k:"via", l:"🌐 הגיע דרך שותף", t:"partner" },
+      { k:"referrer", l:"מי הפנה (אם זה לא שותף מהרשימה)", t:"text" },
       { k:"nextDate", l:"מעקב הבא (מתי לחזור)", t:"date" },
       { k:"closeDate", l:"תאריך סגירה (נרשם לבד כשמסמנים נסגר)", t:"date" },
       { k:"link", l:"קישור / מסמכים", t:"text" },
@@ -507,6 +534,27 @@ const SCHEMA = {
     ],
     cols: ["name","model","myPrice","market","partner","date"],
   },
+  partners: {
+    title: "שותפים", one: "שותף",
+    fields: [
+      { k:"name", l:"שם", t:"text" },
+      { k:"type", l:"סוג", t:"select", o:PARTNER_TYPES },
+      { k:"field", l:"במה עוסקים (למשל: רואה חשבון, טכנאי קירור, מתווך, בעל מסעדה)", s:"עיסוק", t:"text" },
+      { k:"area", l:"אזור", t:"text" },
+      { k:"phone", l:"טלפון", t:"text" },
+      { k:"email", l:"מייל", t:"text" },
+      { k:"status", l:"סטטוס", t:"select", o:PARTNER_STATUS },
+      { k:"agreement", l:"תנאי התוכנית", t:"select", o:["עוד לא","נשלחו","אושרו בכתב"] },
+      { k:"joined", l:"תאריך הצטרפות (ממנו סופרים את תקופת הבונוס)", t:"date" },
+      { k:"referredBy", l:"מי הביא לרשת (בשביל הבונוס)", t:"partner" },
+      { k:"pct", l:"אחוז מיוחד שסיכמתם (%). ריק = לפי הכללים", t:"number" },
+      { k:"code", l:"הקוד בקישור האישי (אותיות באנגלית ומספרים. ריק = נוצר לבד)", t:"text" },
+      { k:"tax", l:"איך מקבלים תשלום", t:"select", o:["לא ידוע","עוסק (קבלה או חשבונית)","לא עוסק (לברר עם רואה החשבון)"] },
+      { k:"nextDate", l:"מעקב הבא (מתי לחזור)", t:"date" },
+      { k:"notes", l:"הערות", t:"textarea" },
+    ],
+    cols: ["name","type","area","plevel","nrefs","pwon","powed","status","nextDate"],
+  },
   caterers: {
     title: "קייטרינגים", one: "קייטרינג",
     fields: [
@@ -539,6 +587,7 @@ const SCHEMA = {
       { k:"pct", l:"עמלה (%)", t:"number" },
       { k:"paid", l:"שולם עד היום (₪)", t:"number" },
       { k:"status", l:"סטטוס", t:"select", o:["פעיל","בהקמה","הסתיים"] },
+      { k:"via", l:"🌐 הגיע דרך שותף", t:"partner" },
       { k:"notes", l:"הערות", t:"textarea" },
     ],
     cols: ["name","source","caterer","meals","price","pct","monthly","status"],
@@ -577,7 +626,7 @@ const SCHEMA = {
     cols: ["name","who","due","status"],
   },
 };
-const LABEL = { nsopps:"הזדמנויות מתאימות", nsdeals:"עסקאות שהבאנו", supFees:"עמלות מהספק (₪)", myPrice:"המחיר שלנו (₪)", market:"מחיר להשוואה (₪)", savings:"הלקוח חוסך (₪)", dealFee:"עמלה למשי (₪)", monthly:"עמלה נטו בחודש (₪)", vat:"מע\"מ (₪)", gross:"סה\"כ כולל מע\"מ (₪)", vatIn:"מע\"מ לקיזוז (₪)", nclients:"לקוחות שהבאנו", nopps:"הזדמנויות מתאימות", catMonthly:"עמלה נטו בחודש (₪)", added:"נוסף", last:"פנייה אחרונה" };
+const LABEL = { plevel:"דרגה", nrefs:"הפניות", pwon:"נסגרו", powed:"מגיע עכשיו (₪)", nsopps:"הזדמנויות מתאימות", nsdeals:"עסקאות שהבאנו", supFees:"עמלות מהספק (₪)", myPrice:"המחיר שלנו (₪)", market:"מחיר להשוואה (₪)", savings:"הלקוח חוסך (₪)", dealFee:"עמלה למשי (₪)", monthly:"עמלה נטו בחודש (₪)", vat:"מע\"מ (₪)", gross:"סה\"כ כולל מע\"מ (₪)", vatIn:"מע\"מ לקיזוז (₪)", nclients:"לקוחות שהבאנו", nopps:"הזדמנויות מתאימות", catMonthly:"עמלה נטו בחודש (₪)", added:"נוסף", last:"פנייה אחרונה" };
 const COLS = Object.keys(SCHEMA);
 const FEM = ["deals","invoices","expenses","tasks"]; // "עסקה חדשה", "משימה חדשה"...
 const colLabel = (s, k) => { if (LABEL[k]) return LABEL[k]; const f = s.fields.find(x => x.k === k); return f.s || f.l; }; // s = כותרת קצרה לטבלה
@@ -611,7 +660,7 @@ async function saveMeta() {
   if (LOCAL) return saveLocal();
   if (!canEdit()) return setSync(RO_MSG);
   if (!store) return;
-  try { await store.doc("meta/state").set(clean({ handled: db.handled, skips: db.skips || {}, asks: db.askAns || {}, taxPct: num(db.settings.taxPct) })); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה"); }
+  try { await store.doc("meta/state").set(clean({ handled: db.handled, skips: db.skips || {}, asks: db.askAns || {}, prules: db.prules || null, taxPct: num(db.settings.taxPct) })); setSync("נשמר בענן ✓"); } catch(e) { setSync("השמירה נכשלה"); }
 }
 function loadLocal() {
   let d = null;
@@ -674,7 +723,7 @@ async function connect() {
     render();
   }, () => {}); // אם האוסף לא נטען, פשוט אין דוחות
   store.doc("meta/state").onSnapshot(snap => {
-    if (snap.exists) { const m = snap.data(); db.handled = [...(m.handled || [])]; db.skips = { ...(m.skips || {}) }; db.askAns = { ...(m.asks || {}) }; db.settings = { taxPct: m.taxPct || 0 }; }
+    if (snap.exists) { const m = snap.data(); db.handled = [...(m.handled || [])]; db.skips = { ...(m.skips || {}) }; db.askAns = { ...(m.asks || {}) }; db.prules = m.prules && typeof m.prules === "object" ? { ...m.prules } : null; db.settings = { taxPct: m.taxPct || 0 }; }
     render();
   });
   store.collection("asks").onSnapshot(snap => {
@@ -947,9 +996,10 @@ function followItems() {
     ...db.suppliers.filter(c => c.status !== "לא מעוניין").map(r => ({ t: "suppliers", r })),
     ...openLeads().map(r => ({ t: "leads", r })),
     ...openDeals().map(r => ({ t: "deals", r })),
+    ...(canPriv() ? db.partners.filter(p => PARTNER_ACTIVE.includes(p.status) || (p.nextDate && !["לא מעוניין","מושהה"].includes(p.status))).map(r => ({ t: "partners", r })) : []),
   ];
 }
-const WHO = { caterers: "קייטרינג", suppliers: "ספק ציוד", leads: "לקוח", deals: "ציוד ושירותים" };
+const WHO = { caterers: "קייטרינג", suppliers: "ספק ציוד", leads: "לקוח", deals: "ציוד ושירותים", partners: "שותף" };
 const dueFollow = () => followItems().filter(x => x.r.nextDate && daysTo(x.r.nextDate) !== null && daysTo(x.r.nextDate) <= 0).sort((a,b) => a.r.nextDate.localeCompare(b.r.nextDate));
 
 // ----- ציור -----
@@ -975,6 +1025,8 @@ const MENU = [
   { k:"suppliers", i:"🏭", l:"ספקי ציוד", n: () => db.suppliers.length, priv: true },
   { k:"know", i:"📚", l:"מחירון ורישוי" },
   { k:"myprices", i:"🔒", l:"המחירון שלנו", n: () => db.myprices.length, priv: true },
+  { g:"🌐 צמיחה", priv: true },
+  { k:"partners", i:"🌐", l:"שותפים", n: () => db.partners.filter(p => p.status !== "לא מעוניין").length, priv: true },
   { g:"💰 כסף" },
   { k:"invoices", i:"🧾", l:"חשבוניות", n: () => db.invoices.length },
   { k:"expenses", i:"💸", l:"הוצאות", n: () => db.expenses.length },
@@ -984,7 +1036,7 @@ const VIEWS = MENU.filter(m => m.k).map(m => m.k);
 const okView = v => VIEWS.includes(v) && (canPriv() || !PRIV.includes(v));
 function renderMenu() {
   $("menu").innerHTML = MENU.map(m => {
-    if (m.g) return `<div class="mgroup">${m.g}</div>`;
+    if (m.g) return m.priv && !canPriv() ? "" : `<div class="mgroup">${m.g}</div>`;
     if (m.priv && !canPriv()) return "";
     const n = m.n && loaded ? m.n() : null; // null = לא מציגים מספר
     return `<a href="#${m.k}" class="${m.k === tab ? "on" : ""}"${m.k === tab ? ' aria-current="page"' : ""}><span class="mi">${m.i}</span><span>${m.l}</span>${n !== null ? `<span class="mn${m.hot && n ? " hot" : ""}">${n}</span>` : ""}</a>`;
@@ -1031,6 +1083,11 @@ function cell(row, k) {
   if (k === "model") return row.model ? `<bdi>${esc(row.model)}</bdi>` : "";
   if (tab === "tenders" && k === "name") return esc(row.name) + (docInfo(row).count ? ' <span title="יש מסמכי מכרז">📄</span>' : "");
   if (k === "added") return fmtTs(added(row));
+  if (k === "plevel") { const lv = pLevel(row); return `<span class="lvl ${lv.k}">${lv.i} ${esc(lv.l)}</span>`; }
+  if (k === "nrefs") { const n = partnerRefs(row).length; return n ? String(n) : ""; }
+  if (k === "pwon") { const n = partnerRefs(row).filter(x => refStage(x) >= 2).length; return n ? String(n) : ""; }
+  if (k === "powed") { const v = pOwed(row); return v ? `<b>${money(v)}</b>` : ""; }
+  if (k === "name" && row.via && REF_TABS.includes(tab) && canPriv() && pOf(row.via)) return esc(row.name) + ` <span title="הגיע דרך ${esc(pOf(row.via).name || "שותף")}" aria-label="הגיע דרך שותף">🌐</span>`;
   if (k === "nextDate") return dueHtml(row.nextDate);
   if (k === "last") { const x = lastLog(row); return x ? `${fmtDate(x.d)} · ${esc(x.ch)}` : `<span class="muted">עוד לא</span>`; }
   if (k === "kind") return row.kind ? `<span class="pill">${esc(row.kind)}</span>` : "";
@@ -1266,6 +1323,422 @@ function addSupplierFromKnow(id) {
   db.suppliers.push(r); saveRow("suppliers", r); go("suppliers:" + r.id);
 }
 
+// ----- 🌐 שותפים: רשת שותפי משי (מ-23/12/2026, docs/partners.md, I-038, I-041) -----
+// מפנים, אנשי מקצוע ("נקודות חיבור"), סוכני שטח וראשי רשת. פרטי לגלעד, כמו ספקי הציוד.
+// כל שקל לשותף רק מעסקה אמיתית ששולמה, בלי דמי הצטרפות ובלי תשלום על גיוס, ובונוס בדרגה אחת בלבד.
+// ההפניות עצמן הן לקוחות פוטנציאליים, עסקאות ולקוחות שיש בהם via = המזהה של השותף.
+// הכללים (סכומים ואחוזים) נשמרים ב-meta/state.prules, וגלעד משנה אותם במסך "⚙️ הכללים".
+const PRULES0 = { eq1: 30000, eq1a: 300, eq2: 80000, eq2a: 600, eq3a: 1000, svc: 300, bigMeals: 1000, cater: 1000, small: 300, cap: 25,
+  silverAt: 3, silverPct: 15, goldAt: 10, goldPct: 20, bonusPct: 5, bonusMonths: 12 };
+const PR = () => ({ ...PRULES0, ...((db.prules && typeof db.prules === "object") ? db.prules : {}) });
+const pOf = id => id ? db.partners.find(p => p.id === id) : null;
+const REF_TABS = ["leads", "deals", "clients"];
+const refKey = x => x.t + "." + x.r.id;
+const tsIso = t => { if (!t) return ""; const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const addMonths = (iso, n) => { const [y, m, d] = String(iso || "").split("-").map(Number); if (!y) return "9999"; const t = new Date(y, m - 1 + num(n), d || 1); return tsIso(t.getTime()); };
+const firstName = s => String(s || "").trim().split(/\s+/)[0] || "";
+const shekel = v => Math.round(num(v)).toLocaleString("he-IL") + " ₪";
+function partnerRefs(p) { // כל מה שהשותף הפנה. לקוח פוטנציאלי שהפך לעסקה או ללקוח נספר פעם אחת
+  const conv = new Set([...db.deals, ...db.clients].filter(r => r.leadId && r.via === p.id).map(r => r.leadId));
+  return REF_TABS.flatMap(t => db[t].filter(r => r.via === p.id && !(t === "leads" && conv.has(r.id))).map(r => ({ t, r })));
+}
+const allRefs = () => db.partners.flatMap(p => partnerRefs(p).map(x => ({ ...x, p })));
+const refPaid = x => x.t === "deals" ? x.r.status === "שולם ✓" : x.t === "clients" ? num(x.r.paid) > 0 : false;
+const refEarned = x => x.t === "deals" ? (x.r.status === "שולם ✓" ? dealFee(x.r) : 0) : x.t === "clients" ? num(x.r.paid) : 0;
+const refWhen = x => x.t === "deals" ? (x.r.closeDate || tsIso(added(x.r))) : x.t === "clients" ? (x.r.start || tsIso(added(x.r))) : tsIso(added(x.r));
+function refStage(x) { // -1 לא נסגר, 0 חדשה, 1 בתהליך, 2 נסגר ומחכים לכסף, 3 שולם
+  const s = x.r.status || "";
+  if ((x.t === "leads" && s === "לא רלוונטי") || (x.t === "deals" && s === "לא נסגר") || (x.t === "clients" && s === "הסתיים" && !num(x.r.paid))) return -1;
+  if (refPaid(x)) return 3;
+  if (x.t === "clients" || (x.t === "deals" && DEAL_WON.includes(s)) || (x.t === "leads" && s === "נסגר ✓")) return 2;
+  if ((x.t === "leads" && (!s || s === "חדש")) || (x.t === "deals" && (!s || s === "פנייה חדשה"))) return 0;
+  return 1;
+}
+const STAGE_L = { "-1": "לא נסגר", "0": "חדשה", "1": "בתהליך", "2": "נסגר, מחכים לכסף", "3": "שולם ✓" };
+const refWhat = x => x.t === "deals" ? (x.r.kind || "ציוד ושירותים") + (x.r.item ? ": " + x.r.item : "") : x.t === "clients" ? "לקוח הסעדה" : (x.r.kind || "לקוח פוטנציאלי");
+const pPaidRefs = p => partnerRefs(p).filter(refPaid).sort((a, b) => refWhen(a).localeCompare(refWhen(b)) || added(a.r) - added(b.r));
+function pLevel(p) {
+  const R = PR(), n = pPaidRefs(p).length;
+  if (num(p.pct) > 0) return { k: "custom", i: "⭐", l: `סיכום מיוחד: ${num(p.pct)}%`, n, need: 0 };
+  if (n >= R.goldAt) return { k: "gold", i: "🥇", l: "שותף זהב", n, need: 0 };
+  if (n >= R.silverAt) return { k: "silver", i: "🥈", l: "שותף", n, need: R.goldAt - n, to: `🥇 שותף זהב (${R.goldPct}% ממה שמשי מרוויחה)`, pct: Math.round((n - R.silverAt) / Math.max(1, R.goldAt - R.silverAt) * 100) };
+  return { k: "bronze", i: "🥉", l: "חבר משי", n, need: R.silverAt - n, to: `🥈 שותף (${R.silverPct}% ממה שמשי מרוויחה)`, pct: Math.round(n / Math.max(1, R.silverAt) * 100) };
+}
+// כמה חסר לדרגה הבאה. who = השם (בכרטיס), או ריק (בהודעה לשותף עצמו)
+const lvNext = (lv, who) => lv.need ? `עוד ${lv.need === 1 ? "עסקה אחת" : lv.need + " עסקאות"} ששולמו, ו${who ? who + " עולה" : "עולים"} ל${lv.to}` : "";
+function tierAt(p, i) { const R = PR(); if (num(p.pct) > 0) return { pct: num(p.pct) }; if (i < R.silverAt) return { fixed: true }; if (i < R.goldAt) return { pct: R.silverPct }; return { pct: R.goldPct }; }
+function fixedAmt(x) { // 🥉 חבר משי: סכום קבוע לפי סוג ההפניה וגודל העסקה
+  const R = PR();
+  if (x.t === "deals") {
+    if (/ציוד|תכנון מטבח/.test(x.r.kind || "ציוד למטבח")) { const v = num(x.r.price) || num(x.r.quote); return v && v <= R.eq1 ? R.eq1a : v && v <= R.eq2 ? R.eq2a : v ? R.eq3a : R.eq1a; }
+    return R.svc;
+  }
+  if (x.t === "clients") return num(x.r.meals) >= R.bigMeals ? R.cater : R.small;
+  return R.small;
+}
+// כמה מגיע לשותף על הפניה עד עכשיו: לפי המקום שלה בתור (3 הראשונות בסכום קבוע, ואז אחוזים),
+// וסכום קבוע לעולם לא יותר מ-cap% ממה שמשי קיבלה בפועל. לפני שהכסף נכנס: רק הערכה
+function refReward(p, x) {
+  const R = PR(), paid = pPaidRefs(p), i = paid.findIndex(y => refKey(y) === refKey(x)), earned = refEarned(x);
+  if (i < 0) {
+    const t = tierAt(p, paid.length), fee = x.t === "deals" ? dealFee(x.r) : x.t === "clients" ? monthly(x.r) * 12 : 0;
+    return { due: 0, earned, est: Math.round(t.fixed ? (fee ? Math.min(fixedAmt(x), fee * R.cap / 100) : fixedAmt(x)) : fee * t.pct / 100), tier: t };
+  }
+  const t = tierAt(p, i);
+  return { due: Math.round(t.fixed ? Math.min(fixedAmt(x), earned * R.cap / 100) : earned * t.pct / 100), earned, est: 0, tier: t, full: t.fixed ? fixedAmt(x) : 0 };
+}
+function pBonusLines(r) { // בונוס על שותף שהוא הביא בעצמו. דרגה אחת בלבד: על מי שהשותף ההוא הביא, לא מקבלים כלום
+  const R = PR(); if (!num(R.bonusPct)) return [];
+  return db.partners.filter(p => p.referredBy === r.id && p.id !== r.id).flatMap(p => {
+    const start = p.joined || tsIso(added(p)), end = addMonths(start, R.bonusMonths);
+    return pPaidRefs(p).filter(x => refWhen(x) >= start && refWhen(x) <= end).map(x => ({ key: "bonus." + refKey(x), x, from: p, due: Math.round(refEarned(x) * R.bonusPct / 100) }));
+  });
+}
+const payList = p => Array.isArray(p.pays) ? p.pays : [];
+const paidFor = (p, key) => payList(p).filter(y => y.ref === key).reduce((a, y) => a + num(y.amt), 0);
+function pLines(p) { // כל מה שמגיע לשותף, ומה כבר שולם
+  const own = pPaidRefs(p).map(x => ({ key: refKey(x), x, due: refReward(p, x).due, kind: "ref" }));
+  const bonus = pBonusLines(p).map(b => ({ key: b.key, x: b.x, due: b.due, kind: "bonus", from: b.from }));
+  return [...own, ...bonus].map(l => { const paid = paidFor(p, l.key); return { ...l, paid, owed: Math.max(0, l.due - paid) }; });
+}
+const pOwed = p => pLines(p).reduce((a, l) => a + l.owed, 0);
+const pPaidTotal = p => payList(p).reduce((a, y) => a + num(y.amt), 0);
+const meshiFrom = p => partnerRefs(p).reduce((a, x) => a + refEarned(x), 0);
+const owedLines = () => db.partners.flatMap(p => pLines(p).filter(l => l.owed > 0).map(l => ({ ...l, p })));
+const codeOk = c => /^[a-z0-9][a-z0-9-]{1,19}$/.test(c || "");
+function newCode() { let c; do { c = "m" + Math.random().toString(36).slice(2, 6); } while (db.partners.some(p => p.code === c)); return c; }
+const SITE_URL = "https://meshismc.co.il/";
+// הדף "מכירים מישהו?" (drafts/hafnaya). עד שגלעד מאשר והוא עולה לאתר, הקישורים האישיים הולכים לאתר ולדפי הנחיתה
+const HAFNAYA_LIVE = false, HAFNAYA_URL = "https://meshismc.co.il/hafnaya/";
+const LPAGES = [["", "האתר של משי (כל השירותים)"], ["tziyud", "ציוד למטבח"], ["rishui", "רישוי עסק"], ["sherutim", "עסק שנפתח או מתרחב"], ["lakochot", "מחפשים הסעדה"], ["sapakim", "ספקי הסעדה"]];
+const pLink = (p, page) => `${SITE_URL}${page ? page + "/" : ""}?src=partner&utm_campaign=${encodeURIComponent(p.code || "")}`;
+const hLink = p => `${HAFNAYA_URL}?p=${encodeURIComponent(p.code || "")}`;
+const mainLink = p => HAFNAYA_LIVE ? hLink(p) : pLink(p, "");
+
+// ----- הודעות מוכנות לשותף -----
+const P_MSGS = [["invite", "הזמנה להצטרף"], ["kit", "הודעה שהוא מעביר לחברים"], ["recruit", "להביא עוד שותף"], ["monthly", "עדכון חודשי"]];
+function pMsg(kind, p, x) {
+  const R = PR(), f = firstName(p.name), hi = f ? `היי ${f},` : "היי,", sign = "גלעד, משי אס.אמ.סי";
+  const range = `${shekel(R.eq1a).replace(" ₪", "")} עד ${shekel(R.eq3a)}`;
+  if (kind === "invite") {
+    const type = p.type || PARTNER_TYPES[0];
+    if (type === "איש מקצוע (נקודת חיבור)") return `שלום${f ? " " + f : ""},
+אני גלעד ממשי אס.אמ.סי. אנחנו עובדים עם עסקי הסעדה: ציוד למטבחים מקצועיים, רישוי עסק, קייטרינג ועוד.
+${p.field ? `בתחום שלך (${p.field}) ` : "בתחום שלך "}פוגשים בדיוק את האנשים שצריכים אותנו.
+אני מציע שיתוף פעולה פשוט: מפנים אלינו לקוח, ואם נסגרה עסקה והכסף נכנס, יש לך תודה. בשלוש הראשונות סכום קבוע (${range}), ומשם ${R.silverPct}% ממה שמשי מרוויחה.
+בלי בלעדיות, בלי התחייבות ובלי לשלם כלום. והלקוח לא משלם יותר בגלל זה.
+אפשר 10 דקות לשיחה השבוע?
+${sign}`;
+    if (type === "סוכן שטח") return `שלום${f ? " " + f : ""},
+אני גלעד ממשי אס.אמ.סי. אני מחפש אנשים שמכירים בעלי עסקים בהסעדה: מסעדות, בתי קפה, מטבחים ועוד.
+מה עושים: מזהים מי צריך ציוד, רישוי או קייטרינג, ומחברים אלינו. את כל השאר אנחנו עושים.
+התמורה: ${num(p.pct) ? num(p.pct) + "%" : "אחוז"} ממה שמשי מרוויחה על כל עסקה ששולמה. בלי לשלם כלום, בלי מינימום ובלי שעות קבועות.
+אפשר לדבר השבוע?
+${sign}`;
+    if (type === "ראש רשת אזורי") return `שלום${f ? " " + f : ""},
+אני גלעד ממשי אס.אמ.סי. אני מחפש מי שיוביל את הרשת של משי${p.area ? " באזור " + p.area : " באזור שלך"}: להכיר את בעלי העסקים בהסעדה, ולבנות סביב זה רשת קטנה של מפנים (רואי חשבון, טכנאים, מתווכים ועוד).
+על כל עסקה שמביאים: אחוז ממה שמשי מרוויחה. ועל כל מפנה שמביאים לרשת: עוד ${R.bonusPct}% ממה שמשי מרוויחה מההפניות שלו, במשך ${R.bonusMonths} חודשים. מהחלק של משי, לא מהחלק של המפנה.
+רק דרגה אחת, ורק מעסקאות אמיתיות ששולמו. בלי דמי הצטרפות, בלי לקנות כלום ובלי מינימום.
+נדבר?
+${sign}`;
+    return `${hi}
+אני בונה עכשיו רשת קטנה של אנשים שמכירים את עולם ההסעדה, ורציתי להציע לך להצטרף.
+משי עוזרת לעסקי הסעדה: ציוד למטבח, רישוי עסק, קייטרינג ועוד.
+אם יש לך מישהו שפותח עסק, קונה ציוד או מחפש קייטרינג, אפשר להפנות אליי. אם זה נסגר והכסף נכנס, יש לך תודה של ${range}, לפי העסקה.
+לא משלמים כלום ואין שום התחייבות. רק טובה לחבר.
+הקישור האישי שלך: ${mainLink(p)}
+${sign}`;
+  }
+  if (kind === "kit") return `היי! רציתי להמליץ לכם על משי אס.אמ.סי 👇
+פותחים עסק הסעדה, קונים ציוד למטבח, צריכים רישוי עסק או מחפשים קייטרינג? הם בודקים בשבילכם ומחברים אתכם לאנשי המקצוע הנכונים.
+שיחה ראשונה בלי עלות ובלי התחייבות.
+כל הפרטים: ${pLink(p, "")}`;
+  if (kind === "recruit") return `${hi} עוד משהו קטן:
+יש לך עוד מישהו שפוגש בעלי עסקים בהסעדה? רואה חשבון, טכנאי, מתווך, ספק או כל אחד אחר?
+אפשר להביא אותו לרשת של משי. על כל עסקה שהוא יביא, מגיעים גם לך ${R.bonusPct}% ממה שמשי מרוויחה, במשך ${R.bonusMonths} חודשים. זה יוצא מהחלק של משי, ומה שמגיע לשותף החדש לא יורד.
+רק מי שהבאת בעצמך, ורק עסקאות ששולמו.
+${sign}`;
+  if (kind === "monthly") {
+    const refs = partnerRefs(p), won = refs.filter(y => refStage(y) >= 2).length, got = pPaidTotal(p), lv = pLevel(p);
+    return `${hi} עדכון מהרשת של משי 🙌
+עד היום הפנית ${refs.length === 1 ? "לקוח אחד" : refs.length + " לקוחות"}${won ? `, ${won === 1 ? "אחד נסגר" : won + " נסגרו"}` : ""}${got ? `, וקיבלת ${shekel(got)}` : ""}.
+הדרגה שלך: ${lv.i} ${lv.l}.${lv.need ? " " + lvNext(lv, "") + "." : ""}
+תודה שזה קורה איתך. יש לך עוד מישהו שצריך? הקישור שלך: ${mainLink(p)}
+${sign}`;
+  }
+  if (kind === "update" && x) {
+    const st = refStage(x), name = x.r.name || "הלקוח", rw = refReward(p, x), owed = Math.max(0, rw.due - paidFor(p, refKey(x)));
+    const line = st === 0 ? `קיבלנו את ההפניה של ${name}, ואנחנו חוזרים אליהם תוך יום עסקים.`
+      : st === 1 ? `אנחנו בקשר עם ${name}, ומתקדמים. אעדכן כשיהיה חדש.`
+      : st === 2 ? `נסגרה עסקה עם ${name}! 🎉 התודה שלך תגיע אחרי שהכסף ייכנס למשי.`
+      : st === 3 ? (owed ? `${name} שילמו, ומגיע לך ${shekel(owed)}. אני מעביר לך בימים הקרובים.` : `${name} שילמו. תודה ענקית על ההפניה!`)
+      : `הפעם זה לא נסגר עם ${name}. תודה שחשבת עלינו, וכל הפניה נוספת מתקבלת בשמחה.`;
+    return `${hi}
+${line}
+${sign}`;
+  }
+  return "";
+}
+const pMsgNote = kind => ({
+  invite: "ההזמנה הראשונה. לפני ששולחים: לבדוק שהסכומים ב\"⚙️ הכללים\" אושרו.",
+  kit: "את ההודעה הזאת מעבירים לחברים (או שמים בסטטוס בוואטסאפ). הקישור כבר עם הקוד האישי, כך שכל פנייה ממנו נרשמת על השם הנכון.",
+  recruit: "בונוס רק על מי שהשותף הביא בעצמו (דרגה אחת). לא מבטיחים הכנסה.",
+  monthly: "פעם בחודש, לשותפים פעילים. מספרים אמיתיים מהמערכת.",
+}[kind] || "");
+const prOkWarn = () => PR().ok ? "" : `<p class="pwarn">⚠️ הסכומים והאחוזים עוד טיוטה. לפני ששולחים הודעה עם סכום, מאשרים אותם ב"⚙️ הכללים" (ועדיף אחרי עורך הדין ורואה החשבון).</p>`;
+
+// ----- הכרטיס של שותף -----
+function partnerCards(p) {
+  const lv = pLevel(p), refs = partnerRefs(p), lines = pLines(p), owed = lines.reduce((a, l) => a + l.owed, 0);
+  const head = `<div class="card"><h4><span class="lvl ${lv.k}">${lv.i} ${esc(lv.l)}</span> ${esc(p.name || "")}</h4>
+    <div class="pstats"><span><b>${refs.length}</b> הפניות</span><span><b>${refs.filter(x => refStage(x) >= 2).length}</b> נסגרו</span><span><b>${money(meshiFrom(p))}</b> משי קיבלה</span><span><b>${money(pPaidTotal(p))}</b> שולם ל${esc(firstName(p.name) || "שותף")}</span>${owed ? `<span class="powe"><b>${money(owed)}</b> מגיע עכשיו</span>` : ""}</div>
+    ${lv.need ? `<div class="bar" role="img" aria-label="התקדמות לדרגה הבאה: ${lv.pct}%"><span style="width:${Math.max(4, lv.pct)}%"></span></div><p class="muted" style="margin:0">${esc(lvNext(lv, firstName(p.name) || "השותף"))}</p>` : ""}</div>`;
+  const links = `<div class="card"><h4>🔗 הקישורים האישיים</h4>` + (codeOk(p.code)
+    ? `<p class="muted">כל פנייה מקישור כזה מגיעה למייל עם "מקור הפנייה: partner, קמפיין: <bdi>${esc(p.code)}</bdi>". מדביקים אותה ב"📥 ההפניות", והיא נרשמת על השם של ${esc(firstName(p.name) || "השותף")}.</p>
+      <ul class="plinks">${(HAFNAYA_LIVE ? [["hafnaya", "מכירים מישהו? (הדף לשותפים)"]] : []).concat(LPAGES).map(([pg, l], i) => { const u = pg === "hafnaya" ? hLink(p) : pLink(p, pg); return `<li><span class="plt">${esc(l)}</span><input id="pl${i}" readonly value="${esc(u)}" aria-label="קישור: ${esc(l)}"><button type="button" class="btn ghost" data-qcopy="pl${i}">העתק</button></li>`; }).join("")}</ul>
+      ${HAFNAYA_LIVE ? "" : `<p class="muted">הדף "מכירים מישהו?" (meshismc.co.il/hafnaya) עוד בסקיצה. כשיעלה, יופיע כאן גם הקישור האישי אליו.</p>`}
+      <button type="button" class="btn ghost" id="qrBtn">🔳 כרטיס עם QR</button><div id="qrBox" aria-live="polite"></div>`
+    : `<p class="muted">עוד אין קוד. לוחצים "שמירה", והמערכת יוצרת קוד ואת הקישורים.</p>`) + `</div>`;
+  const kind = P_MSGS[0][0], msg = pMsg(kind, p), wa = waLink(p.phone, msg);
+  const msgs = `<div class="card" id="pMsgCard"><h4>💬 הודעות מוכנות ל${esc(firstName(p.name) || "שותף")}</h4>${prOkWarn()}
+    <label class="fl"><span>איזו הודעה</span><select id="pMsgKind">${P_MSGS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></label>
+    <textarea id="pMsg" aria-label="ההודעה" style="min-height:170px;width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px;margin-top:8px">${esc(msg)}</textarea>
+    <p class="muted" id="pMsgNote">${esc(pMsgNote(kind))}</p>
+    <button type="button" class="btn" data-qcopy="pMsg">העתק הודעה</button> <a class="btn ghost" id="pWa" href="${esc(wa || "#")}" target="_blank"${wa ? "" : " hidden"}>פתח בוואטסאפ</a> <button type="button" class="btn ghost" id="pSent">✓ שלחתי, לרשום ביומן</button></div>`;
+  const rows = refs.slice().sort((a, b) => refStage(a) - refStage(b) || added(b.r) - added(a.r)).map(x => {
+    const rw = refReward(p, x), st = refStage(x);
+    return `<tr><td data-l="מי"><button type="button" class="linkbtn2" data-pgo="${esc(x.t + ":" + x.r.id)}">${esc(x.r.name || "")}</button></td><td data-l="מה">${esc(refWhat(x))}</td><td data-l="שלב"><span class="pill${st === 3 ? " ok" : ""}">${STAGE_L[st]}</span></td><td data-l="משי קיבלה">${rw.earned ? money(rw.earned) : ""}</td><td data-l="ל${esc(firstName(p.name) || "שותף")}">${rw.due ? money(rw.due) : rw.est && st >= 0 ? `<span class="muted">בערך ${money(rw.est)}</span>` : ""}</td><td data-l="עדכון"><button type="button" class="btn ghost sm" data-pupd="${esc(refKey(x))}">💬 לעדכן</button></td></tr>`;
+  }).join("");
+  const refCard = `<div class="card"><h4>📥 ההפניות של ${esc(firstName(p.name) || "השותף")}</h4>` + (refs.length
+    ? `<table class="stack"><thead><tr><th>מי</th><th>מה</th><th>שלב</th><th>משי קיבלה</th><th>ל${esc(firstName(p.name) || "שותף")}</th><th>עדכון</th></tr></thead><tbody>${rows}</tbody></table><div id="pUpdBox"></div>`
+    : `<p class="muted">עוד אין הפניות. כשמישהו מגיע ממנו, בוחרים אותו בשדה "🌐 הגיע דרך שותף" בכרטיס של הלקוח, או לוחצים כאן:</p>`) +
+    (canEdit() ? `<p><button type="button" class="btn ghost" data-pnew="leads">+ הפניה: לקוח שמחפש הסעדה</button> <button type="button" class="btn ghost" data-pnew="deals">+ הפניה: ציוד, רישוי או שירות</button></p>` : "") + `</div>`;
+  const payRows = lines.map(l => `<li><span>${l.kind === "bonus" ? `🌱 בונוס על ${esc(l.from.name || "")}: ` : ""}<button type="button" class="linkbtn2" data-pgo="${esc(l.x.t + ":" + l.x.r.id)}">${esc(l.x.r.name || "")}</button> · מגיע ${money(l.due)}${l.paid ? ` · שולם ${money(l.paid)}` : ""}</span>${l.owed ? ` <b>נשאר ${money(l.owed)}</b>${canEdit() ? ` <button type="button" class="btn sm" data-ppay="${esc(l.key)}">💸 שילמתי ${money(l.owed)}</button>` : ""}` : ` <span class="pill ok">שולם ✓</span>`}</li>`).join("");
+  const hist = payList(p).slice().sort((a, b) => String(b.d || "").localeCompare(String(a.d || ""))).map(y => `<li>${fmtDate(y.d)} · <b>${money(y.amt)}</b>${y.t ? " · " + esc(y.t) : ""}</li>`).join("");
+  const pay = `<div class="card"><h4>💸 מה מגיע ל${esc(firstName(p.name) || "שותף")}</h4>` + (payRows ? `<ul class="rows plines">${payRows}</ul>` : `<p class="muted">עוד לא מגיע כלום. משלמים רק אחרי שהלקוח שילם למשי.</p>`) +
+    (hist ? `<details><summary>היסטוריית תשלומים (${payList(p).length})</summary><ul class="loglist">${hist}</ul></details>` : "") +
+    `<p class="muted">לפני התשלום הראשון לשותף: לברר עם רואה החשבון איך מדווחים (קבלה או חשבונית מהשותף, או דיווח אחר).</p></div>`;
+  const kids = db.partners.filter(k => k.referredBy === p.id && k.id !== p.id);
+  const net = `<div class="card"><h4>🌱 שותפים שהגיעו דרך ${esc(firstName(p.name) || "השותף")}</h4>` + (kids.length
+    ? `<ul class="rows">${kids.map(k => li("partners:" + k.id, `${esc(k.name || "")} <span class="who">${pLevel(k).i} ${esc(k.type || "")}</span>`, `${partnerRefs(k).length} הפניות`)).join("")}</ul>`
+    : `<p class="muted">עוד אף אחד.</p>`) +
+    `<p class="muted">על כל עסקה ששולמה של שותף שהגיע דרך ${esc(firstName(p.name) || "השותף")}, מגיעים ל${esc(firstName(p.name) || "שותף")} ${PR().bonusPct}% ממה שמשי הרוויחה, במשך ${PR().bonusMonths} חודשים מההצטרפות. רק דרגה אחת: על מי שהשותף החדש מביא, לא מגיע כלום.</p>` +
+    (canEdit() ? `<button type="button" class="btn ghost" data-pkid="${esc(p.id)}">+ שותף חדש דרך ${esc(firstName(p.name) || "השותף")}</button>` : "") + `</div>`;
+  return head + links + msgs + refCard + pay + net + logCard(p) +
+    `<p class="muted pfoot">🛡️ בלי דמי הצטרפות · בלי לקנות כלום · משלמים רק אחרי שהכסף נכנס למשי · בונוס רק בדרגה אחת · לא מבטיחים הכנסה</p>`;
+}
+// בכרטיס של לקוח פוטנציאלי, עסקה או לקוח: מי הפנה, וכמה מגיע לו
+function viaCard(t, row) {
+  const p = canPriv() ? pOf(row.via) : null; if (!p) return "";
+  const x = { t, r: row }, rw = refReward(p, x), lv = pLevel(p), st = refStage(x);
+  const upd = pMsg("update", p, x), wa = waLink(p.phone, upd);
+  return `<div class="card"><h4>🌐 הגיע דרך ${esc(p.name || "שותף")} <span class="lvl ${lv.k}">${lv.i} ${esc(lv.l)}</span></h4>
+    <p class="meta">${rw.due ? `מגיע ל${esc(firstName(p.name))}: <b>${money(rw.due)}</b>${paidFor(p, refKey(x)) ? ` · שולם ${money(paidFor(p, refKey(x)))}` : ""}` : st >= 0 ? `כשהכסף ייכנס למשי, מגיע ל${esc(firstName(p.name))} ${rw.est ? `בערך <b>${money(rw.est)}</b>` : "סכום לפי הכללים"}.` : "לא נסגר, ולכן לא מגיע כלום."}</p>
+    ${msgBox("viaMsg", `לעדכן את ${esc(firstName(p.name) || "השותף")} (${STAGE_L[st]})`, upd, p.phone, "רק השלב, בלי פרטים של העסקה.")}
+    <button type="button" class="btn ghost" id="viaSent" data-p="${esc(p.id)}">✓ שלחתי, לרשום אצל השותף</button>
+    <p><button type="button" class="linkbtn2" data-pgo="partners:${esc(p.id)}">לכרטיס של ${esc(firstName(p.name) || "השותף")}</button></p></div>`;
+}
+
+// ----- המסך "🌐 שותפים" -----
+function partnersTopHtml() {
+  const R = PR(), act = db.partners.filter(p => p.status === "פעיל").length, refs = allRefs();
+  const open = refs.filter(x => refStage(x) === 0 || refStage(x) === 1).length, won = refs.filter(x => refStage(x) >= 2).length;
+  const meshi = refs.reduce((a, x) => a + refEarned(x), 0), owed = owedLines().reduce((a, l) => a + l.owed, 0);
+  return `<div class="stats">
+    <div class="stat"><div class="n">${act}</div><div class="l">שותפים פעילים · ${db.partners.length} ברשימה</div></div>
+    <div class="stat"><div class="n">${open}</div><div class="l">הפניות בתהליך · ${won} נסגרו</div></div>
+    <div class="stat"><div class="n">${money(meshi)}</div><div class="l">משי קיבלה מההפניות</div></div>
+    <div class="stat"><div class="n">${money(owed)}</div><div class="l">מגיע לשותפים עכשיו</div></div>
+  </div>` + (R.ok ? "" : `<p class="pwarn">⚠️ הסכומים עוד טיוטה (ההצעה מ-docs/partners.md). קובעים אותם ב"⚙️ הכללים".</p>`);
+}
+function refRow(x) {
+  const rw = refReward(x.p, x), st = refStage(x);
+  return li(x.t + ":" + x.r.id, `${esc(x.r.name || "")} <span class="who">${esc(refWhat(x))} · דרך ${esc(x.p.name || "")}</span>`,
+    `<span class="pill${st === 3 ? " ok" : ""}">${STAGE_L[st]}</span>${rw.due ? " " + money(rw.due) : ""}`);
+}
+function pImportBox() {
+  return `<details class="card pimp" id="pImp"${PIMP.open ? " open" : ""}><summary>📥 הגיעה הפניה במייל? להדביק כאן</summary>
+    <p class="muted">מדביקים את כל המייל: פנייה מהאתר שהגיעה מקישור של שותף ("מקור הפנייה: partner, קמפיין: ..."), או הפניה מהדף "מכירים מישהו?" (שורה שמתחילה ב-MESHI-R1). המערכת פותחת לקוח פוטנציאלי או עסקה, ומחברת אותם לשותף. אם השותף חדש, הוא נכנס לרשימה.</p>
+    <textarea id="pImpText" aria-label="המייל עם ההפניה" style="min-height:110px;width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(PIMP.text)}</textarea>
+    <p><button type="button" class="btn" id="pImpBtn">להכניס את ההפניה</button></p><p id="pImpMsg" role="status" class="muted">${esc(PIMP.msg)}</p></details>`;
+}
+let PIMP = { open: false, text: "", msg: "" };
+function renderPRefs() {
+  const q = $("search").value.trim(), refs = allRefs().filter(x => matchQ(x.r, q) || matchQ(x.p, q));
+  const grp = (title, items) => items.length ? `<div class="grp">${title} (${items.length})</div><div class="card"><ul class="rows">${items.map(refRow).join("")}</ul></div>` : "";
+  const by = s => refs.filter(x => s.includes(refStage(x))).sort((a, b) => added(b.r) - added(a.r));
+  const month = isoDay(0).slice(0, 7);
+  const board = db.partners.map(p => ({ p, n: partnerRefs(p).filter(x => tsIso(added(x.r)).slice(0, 7) === month).length, w: pPaidRefs(p).length })).filter(y => y.n || y.w).sort((a, b) => b.n - a.n || b.w - a.w).slice(0, 5);
+  const body = grp("🆕 חדשות: לחזור אליהן תוך יום עסקים, ולעדכן את השותף", by([0])) + grp("בתהליך", by([1])) + grp("נסגרו", by([2, 3])) + grp("לא נסגרו", by([-1]));
+  $("view").innerHTML = pImportBox() +
+    (board.length ? `<div class="card"><h4>🏆 טבלת השותפים</h4><ul class="rows">${board.map((y, i) => li("partners:" + y.p.id, `${["🥇", "🥈", "🥉", "4.", "5."][i]} ${esc(y.p.name || "")}`, [y.n ? (y.n === 1 ? "הפניה אחת החודש" : y.n + " הפניות החודש") : "", y.w ? (y.w === 1 ? "עסקה אחת ששולמה" : y.w + " עסקאות ששולמו") : ""].filter(Boolean).join(" · "))).join("")}</ul><p class="muted">פרס רבעוני, אם מחליטים עליו, רק מכסף של עסקאות שנסגרו.</p></div>` : "") +
+    (body || `<div class="empty">${q ? "אין הפניות שמתאימות לחיפוש." : "עוד אין הפניות. כשלקוח מגיע דרך שותף, בוחרים את השותף בשדה \"🌐 הגיע דרך שותף\" בכרטיס של הלקוח או העסקה, או מדביקים את המייל למעלה."}</div>`);
+}
+function renderPPay() {
+  const lines = owedLines(), hist = db.partners.flatMap(p => payList(p).map(y => ({ p, y }))).sort((a, b) => String(b.y.d || "").localeCompare(String(a.y.d || ""))).slice(0, 20);
+  $("view").innerHTML = `<p class="muted">מה מגיע לשותפים, לפי הכללים, על עסקאות שהכסף שלהן כבר נכנס למשי. "💸 שילמתי" רושם את התשלום בכרטיס של השותף.</p>` +
+    (lines.length ? `<div class="card"><ul class="rows plines">${lines.map(l => `<li><span>${l.kind === "bonus" ? "🌱 בונוס · " : ""}<button type="button" class="linkbtn2" data-go="partners:${esc(l.p.id)}">${esc(l.p.name || "")}</button> על <button type="button" class="linkbtn2" data-go="${esc(l.x.t + ":" + l.x.r.id)}">${esc(l.x.r.name || "")}</button>${l.kind === "bonus" ? ` (ההפניה של ${esc(l.from.name || "")})` : ""}</span> <b>${money(l.owed)}</b>${canEdit() ? ` <button type="button" class="btn sm" data-ppay="${esc(l.key)}" data-pp="${esc(l.p.id)}">💸 שילמתי</button>` : ""}</li>`).join("")}</ul><p class="muted">סה"כ: <b>${money(lines.reduce((a, l) => a + l.owed, 0))}</b></p></div>`
+      : `<div class="empty">אין כרגע תשלומים לשותפים. משלמים רק אחרי שהלקוח שילם למשי.</div>`) +
+    (hist.length ? `<div class="grp">שולם לאחרונה</div><div class="card"><ul class="rows">${hist.map(h => li("partners:" + h.p.id, `${esc(h.p.name || "")}${h.y.t ? ` <span class="who">${esc(h.y.t)}</span>` : ""}`, `${fmtDate(h.y.d)} · ${money(h.y.amt)}`)).join("")}</ul></div>` : "");
+}
+const PRULE_ROWS = [
+  ["🥉 חבר משי: סכום קבוע, ב-3 העסקאות הראשונות ששולמו", [
+    [["ציוד למטבח עד", "eq1", "₪"], ["מקבל", "eq1a", "₪"]],
+    [["ציוד למטבח עד", "eq2", "₪"], ["מקבל", "eq2a", "₪"]],
+    [["ציוד יקר יותר: מקבל", "eq3a", "₪"]],
+    [["רישוי, תוכנית עסקית ושירותים אחרים: מקבל", "svc", "₪"]],
+    [["לקוח הסעדה קבוע, מ-", "bigMeals", "מנות בחודש"], ["מקבל", "cater", "₪"]],
+    [["לקוח הסעדה קטן או אירוע: מקבל", "small", "₪"]],
+    [["ובכל מקרה, לא יותר מ-", "cap", "% ממה שמשי קיבלה"]],
+  ]],
+  ["🥈 שותף ו-🥇 שותף זהב: אחוז ממה שמשי מרוויחה", [
+    [["🥈 שותף: אחרי", "silverAt", "עסקאות ששולמו"], ["מקבל", "silverPct", "%"]],
+    [["🥇 שותף זהב: אחרי", "goldAt", "עסקאות ששולמו"], ["מקבל", "goldPct", "%"]],
+  ]],
+  ["🌱 בונוס על שותף שהביא (דרגה אחת בלבד)", [
+    [["מי שהביא שותף מקבל", "bonusPct", "% ממה שמשי מרוויחה מההפניות שלו"], ["במשך", "bonusMonths", "חודשים"]],
+  ]],
+];
+function renderPRules() {
+  const R = PR(), ed = canEdit(), old = $("prForm");
+  const keep = old && old.dataset.dirty === "1" ? { v: Object.fromEntries(new FormData(old)), focus: old.contains(document.activeElement) ? document.activeElement.name : "" } : null;
+  const inp = ([l, k, u]) => `<span class="pgrp"><span class="prl">${esc(l)}</span> <span class="pin"><input type="number" min="0" step="any" name="${k}" value="${esc(R[k])}" aria-label="${esc(l + " (" + u + ")")}"${ed ? "" : " readonly"}> <span class="prl">${esc(u)}</span></span></span>`;
+  const ex = { t: "deals", r: { kind: "ציוד למטבח", price: 82000, fee: 4000, status: "שולם ✓" } }, ex2 = { t: "deals", r: { kind: "רישוי ואישורים", fee: 2000, status: "שולם ✓" } };
+  const bronze = x => Math.round(Math.min(fixedAmt(x), dealFee(x.r) * R.cap / 100));
+  $("view").innerHTML = `<form class="card prules" id="prForm"><h4>⚙️ כמה מקבל כל שותף</h4>
+    <p class="muted">הכול ממה שמשי מרוויחה, ומשולם רק אחרי שהכסף נכנס. המערכת מחשבת לבד בכל כרטיס של שותף ובכל הפניה. הדרגה נקבעת רק לפי עסקאות שהשותף הביא בעצמו.</p>
+    ${PRULE_ROWS.map(([title, rows]) => `<fieldset><legend>${esc(title)}</legend>${rows.map(r => `<div class="prow">${r.map(inp).join(" ")}</div>`).join("")}</fieldset>`).join("")}
+    <label class="prok"><input type="checkbox" name="ok" id="prOk"${R.ok ? " checked" : ""}${ed ? "" : " disabled"}> ✓ אישרתי את הסכומים${R.okAt ? ` (${esc(fmtDate(R.okAt))})` : ""}. עד שמסמנים, ההודעות לשותפים מציגות אזהרה.</label>
+    ${ed ? `<p><button type="submit" class="btn">שמירה</button> <button type="button" class="btn ghost" id="prReset">להחזיר להצעה המקורית</button> <span id="prMsg" role="status" class="qok"></span></p>` : ""}</form>
+    <div class="card"><h4>🧮 דוגמה, לפי הכללים כרגע</h4><ul class="rows">
+      <li><span>עסקת התנור: ציוד ב-82,000 ₪, ומשי קיבלה 4,000 ₪</span><span>🥉 ${money(bronze(ex))} · 🥈 ${money(4000 * R.silverPct / 100)} · 🥇 ${money(4000 * R.goldPct / 100)} · 🌱 בונוס ${money(4000 * R.bonusPct / 100)}</span></li>
+      <li><span>רישוי עסק, ומשי קיבלה 2,000 ₪</span><span>🥉 ${money(bronze(ex2))} · 🥈 ${money(2000 * R.silverPct / 100)} · 🥇 ${money(2000 * R.goldPct / 100)}</span></li>
+    </ul><p class="muted">אחרי התשלום לשותף, למשי נשאר ${money(4000 - bronze(ex))} מעסקת התנור (חבר), או ${money(4000 - 4000 * R.goldPct / 100 - 4000 * R.bonusPct / 100)} (שותף זהב שמישהו הביא).</p></div>
+    <div class="card"><h4>🛡️ למה זה לא פירמידה</h4><ul class="plist">
+      <li>אין דמי הצטרפות, ולא קונים כלום. אף פעם.</li>
+      <li>כל שקל מגיע רק מעסקה אמיתית, עם לקוח אמיתי ששילם. על גיוס לבד לא משלמים.</li>
+      <li>בונוס רק בדרגה אחת: על מי שהביא, ולא על מי שהשותף ההוא מביא.</li>
+      <li>לא מבטיחים הכנסה. רק דוגמאות אמיתיות.</li>
+      <li>שותפים שולחים אישית למי שהם מכירים, לא הודעות פרסום בכמויות.</li>
+      <li>לא משלמים לעובד של הלקוח, ולא על מכרזים ציבוריים.</li>
+    </ul><p class="muted">לפני שמתחילים: עורך הדין בודק את הכללים ואת תנאי התוכנית, ורואה החשבון את הדיווח. הפירוט: docs/partners.md.</p></div>`;
+  if (keep) {
+    const f = $("prForm"); f.dataset.dirty = "1";
+    for (const el of f.elements) if (el.name && el.type !== "checkbox" && el.name in keep.v) el.value = keep.v[el.name];
+    if (f.elements.ok) f.elements.ok.checked = keep.v.ok === "on";
+    if (keep.focus && f.elements[keep.focus]) f.elements[keep.focus].focus();
+  }
+}
+function savePRules(form) {
+  const fd = new FormData(form), r = {};
+  for (const k of Object.keys(PRULES0)) { const v = Number(fd.get(k)); r[k] = isFinite(v) && v >= 0 ? v : PRULES0[k]; }
+  if (r.goldAt <= r.silverAt) r.goldAt = r.silverAt + 1;
+  if (r.eq2 < r.eq1) r.eq2 = r.eq1;
+  r.ok = fd.get("ok") === "on";
+  r.okAt = r.ok ? ((db.prules && db.prules.ok && db.prules.okAt) || isoDay(0)) : "";
+  form.dataset.dirty = "";
+  db.prules = r; saveMeta(); render();
+  const m = $("prMsg"); if (m) m.textContent = "נשמר ✓";
+}
+function partnerPay(pid, key, btn) {
+  const p = pOf(pid); if (!p) return;
+  const l = pLines(p).find(z => z.key === key); if (!l || !l.owed) return;
+  if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = `בטוח? לרשום ששילמת ${money(l.owed)}`; return; }
+  const t = `${l.kind === "bonus" ? "בונוס על " + (l.from.name || "") + ": " : ""}${l.x.r.name || ""}`;
+  p.pays = [...payList(p), { id: uid(), ref: key, amt: l.owed, d: isoDay(0), t }];
+  p.log = [...logOf(p), { d: isoDay(0), ch: "אחר", t: `💸 שולם ${money(l.owed)} על ${t}`, ts: Date.now() }];
+  saveRow("partners", p);
+  if (formCtx && formCtx.t === "partners" && formCtx.id === p.id) { $("dlg").close(); render(); openForm(p.id); return; }
+  render();
+}
+// ----- הפניה מהמייל: מהדף "מכירים מישהו?" (MESHI-R1) או מקישור אישי באתר ("קמפיין: הקוד") -----
+const R_NEEDS = ["ציוד למטבח", "רישוי עסק", "פתיחת עסק הסעדה", "קייטרינג או הסעדה", "ספק שמחפש לקוחות", "אחר"];
+function rDecode(text) {
+  const m = String(text || "").match(/MESHI-R1:([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, ch => ch.charCodeAt(0))));
+    if (!o || typeof o !== "object") return null;
+    const s = (v, n) => typeof v === "string" ? v.trim().slice(0, n) : "";
+    const me = o.me && typeof o.me === "object" ? o.me : {}, fr = o.fr && typeof o.fr === "object" ? o.fr : {};
+    return { mode: o.m === "join" ? "join" : "ref", code: s(o.p, 20).toLowerCase(), consent: o.ok === true,
+      me: { name: s(me.n, 80), phone: s(me.t, 30), email: s(me.e, 120), field: s(me.f, 80), area: s(me.a, 80) },
+      fr: { name: s(fr.n, 80), phone: s(fr.t, 30), email: s(fr.e, 120), biz: s(fr.b, 120), area: s(fr.a, 80), notes: s(fr.x, 1500),
+        need: (Array.isArray(fr.need) ? fr.need : []).filter(x => R_NEEDS.includes(x)) } };
+  } catch (e) { return null; }
+}
+function siteDecode(text) { // פנייה רגילה מהאתר, שהגיעה מקישור של שותף
+  const t = String(text || ""), c = t.match(/(?:קמפיין|utm_campaign)[:=]\s*([a-z0-9][a-z0-9-]{1,19})/i);
+  if (!c || !/partner/i.test(t)) return null;
+  const val = k => { const m = t.match(new RegExp("(?:^|\\n)\\s*" + k + "\\s*[:\\t]\\s*(.+)")); return m ? m[1].trim().slice(0, 120) : ""; };
+  const phone = (t.match(/0\d{1,2}[-\s]?\d{3}[-\s]?\d{4}/) || [""])[0], email = (t.match(/[\w.+-]+@[\w-]+\.[\w.-]+/) || [""])[0];
+  const org = val("עסק או ארגון"), who = val("פונה בתור"), msg = val("הודעה");
+  const need = /ציוד/.test(who + msg) ? ["ציוד למטבח"] : /רישוי|רישיון/.test(who + msg) ? ["רישוי עסק"] : /נפתח|מתרחב/.test(who) ? ["פתיחת עסק הסעדה"] : /ספק/.test(who) ? ["ספק שמחפש לקוחות"] : ["קייטרינג או הסעדה"];
+  return { mode: "ref", code: c[1].toLowerCase(), consent: true, site: true, me: {},
+    fr: { name: val("שם"), phone, email: email === "meshismc12@gmail.com" ? "" : email, biz: org === "-" ? "" : org, area: "", notes: t.slice(0, 1500), need } };
+}
+const digits9 = s => String(s || "").replace(/\D/g, "").slice(-9);
+async function pImport() {
+  const text = $("pImpText") ? $("pImpText").value : PIMP.text;
+  const d = rDecode(text) || siteDecode(text);
+  const say = m => { PIMP.msg = m; const el = $("pImpMsg"); if (el) el.textContent = m; };
+  if (!d) return say("לא מצאתי הפניה בהודעה. צריך להדביק את כל המייל: עם השורה שמתחילה ב-MESHI-R1, או עם \"מקור הפנייה: partner, קמפיין: ...\".");
+  let p = (d.code && db.partners.find(x => x.code === d.code)) || (digits9(d.me.phone).length === 9 && db.partners.find(x => digits9(x.phone) === digits9(d.me.phone))) || (d.me.email && db.partners.find(x => x.email && x.email.toLowerCase() === d.me.email.toLowerCase())) || null;
+  let isNew = false;
+  if (!p) {
+    if (d.site || !d.me.name) return say(`לא מצאתי שותף עם הקוד "${d.code || ""}". אולי הקוד נמחק או השתנה. אפשר לפתוח את הלקוח ידנית ולבחור את השותף.`);
+    p = { id: uid(), created: Date.now(), name: d.me.name, phone: d.me.phone, email: d.me.email, field: d.me.field, area: d.me.area,
+      type: d.me.field ? PARTNER_TYPES[1] : PARTNER_TYPES[0], status: "בשיחה", agreement: "עוד לא", code: newCode(), joined: isoDay(0),
+      notes: "נרשם מהדף \"מכירים מישהו?\".", log: [], pays: [] };
+    db.partners.push(p); isNew = true;
+  } else { for (const k of ["phone", "email", "field", "area"]) if (!p[k] && d.me[k]) p[k] = d.me[k]; }
+  if (d.mode === "join") {
+    p.log = [...logOf(p), { d: isoDay(0), ch: "אחר", t: "השאיר פרטים בדף \"מכירים מישהו?\": רוצה להיות שותף" + (d.fr.notes ? ". כתב: " + d.fr.notes : ""), ts: Date.now() }];
+    p.nextDate = p.nextDate || isoDay(1);
+    await saveRow("partners", p); PIMP = { open: false, text: "", msg: "" };
+    render(); go("partners:" + p.id); return;
+  }
+  const fr = d.fr, dup = digits9(fr.phone).length === 9 && [...db.leads.map(r => ["leads", r]), ...db.deals.map(r => ["deals", r]), ...db.clients.map(r => ["clients", r])].find(([, r]) => digits9(r.phone) === digits9(fr.phone));
+  if (dup) { if (isNew) await saveRow("partners", p); return say(`הלקוח הזה כבר במערכת (${dup[1].name || ""}${dup[1].via && dup[1].via !== p.id ? ", דרך שותף אחר" : ""}). לא רשמתי הפניה חדשה: ההפניה הראשונה קובעת. כדאי לעדכן את ${p.name} תוך יום עסקים.`); }
+  const eq = fr.need.includes("ציוד למטבח"), lic = fr.need.includes("רישוי עסק");
+  const notes = [`הפניה מ${p.name} (${fmtDate(isoDay(0))}).`, fr.need.length ? "צריך: " + fr.need.join(", ") : "", d.consent ? "" : "⚠️ המפנה לא סימן שהחבר יודע. לא לפנות לפני שמוודאים איתו.", d.site ? "פנה בעצמו דרך הקישור של השותף." : "", fr.notes].filter(Boolean).join("\n");
+  let t, r;
+  if (eq || lic) { t = "deals"; r = { id: uid(), created: Date.now(), name: fr.biz || fr.name || "הפניה חדשה", kind: eq ? "ציוד למטבח" : "רישוי ואישורים", area: fr.area, contact: fr.name, phone: fr.phone, email: fr.email, status: "פנייה חדשה", source: "הפניה", referrer: p.name, via: p.id, notes, log: [] }; }
+  else { t = "leads"; r = { id: uid(), created: Date.now(), name: fr.biz || fr.name || "הפניה חדשה", kind: fr.need.includes("פתיחת עסק הסעדה") ? "עסק הסעדה שנפתח" : kindOf({ name: fr.biz, notes: fr.notes }), area: fr.area, contact: fr.name, phone: fr.phone, email: fr.email, status: "חדש", via: p.id, notes, log: [] }; }
+  db[t].push(r);
+  p.log = [...logOf(p), { d: isoDay(0), ch: "אחר", t: `📥 הפניה חדשה: ${r.name}`, ts: Date.now() }];
+  await saveRow("partners", p); await saveRow(t, r);
+  PIMP = { open: false, text: "", msg: "" };
+  render(); go(t + ":" + r.id);
+}
+// ----- כרטיס עם QR, להדפסה או לצילום מסך -----
+const QR_SRC = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+let qrReady = null;
+function loadQr() {
+  if (!qrReady) qrReady = loadScript(QR_SRC).then(ok => { if (!ok || typeof window.qrcode !== "function") { qrReady = null; throw new Error("qr"); } return window.qrcode; });
+  return qrReady;
+}
+async function showQr(p) {
+  const box = $("qrBox"); if (!box) return;
+  box.innerHTML = `<p class="muted">מכין את הכרטיס...</p>`;
+  try {
+    const qrcode = await loadQr(), url = mainLink(p), q = qrcode(0, "M");
+    q.addData(url); q.make();
+    const svg = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, title: { text: "קוד QR לקישור האישי של " + (p.name || "השותף"), id: "qrT" } });
+    box.innerHTML = `<div class="qrcard" id="qrCard"><div class="qrb">משי אס.אמ.סי</div><div class="qrimg">${svg}</div><div class="qrt">מכירים מישהו שצריך ציוד למטבח, רישוי עסק או קייטרינג?</div><div class="qrs">סרקו, והשאירו פרטים. שיחה ראשונה בלי עלות.</div><div class="qrn">בהמלצת ${esc(p.name || "")}</div><div class="qru" dir="ltr">${esc(url.replace(/^https:\/\//, ""))}</div></div>
+      <p><button type="button" class="btn ghost" id="qrPrint">🖨️ הדפסה</button> <span class="muted">או צילום מסך של הכרטיס, ולשלוח ל${esc(firstName(p.name) || "שותף")}.</span></p>`;
+  } catch (e) { box.innerHTML = `<p class="muted">לא הצלחתי לטעון את הכלי של ה-QR. אפשר לנסות שוב בעוד רגע.</p>`; }
+}
+function printQr() {
+  const card = $("qrCard"); if (!card) return;
+  const css = [...document.styleSheets].map(s => { try { return [...s.cssRules].map(r => r.cssText).filter(c => /\.qr/.test(c)).join("\n"); } catch (e) { return ""; } }).join("\n");
+  const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;width:0;height:0;border:0;inset:auto";
+  document.body.appendChild(f);
+  f.srcdoc = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><title>כרטיס QR</title><style>body{margin:24px;font-family:Arial,sans-serif}${css}</style></head><body>${card.outerHTML}</body></html>`;
+  f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 60000); };
+}
+
 function matchPills(o) {
   const best = bestCaterers(o);
   return best.length ? `<div class="meta">מתאים ל: ${best.map(x => `<span class="pill">${esc(x.c.name)} ${x.s}%</span>`).join(" ")}</div>`
@@ -1367,7 +1840,7 @@ function dealToInvoice() {
 }
 function leadToDeal() {
   const l = db.leads.find(r => r.id === formCtx.id); if (!l) return;
-  const d = { id: uid(), created: Date.now(), name: l.name, kind: "ציוד למטבח", area: l.area || "", contact: l.contact || "", phone: l.phone || "", email: l.email || "", status: "פנייה חדשה", source: "פנייה שלנו", notes: "נפתח מהלקוחות הפוטנציאליים.", leadId: l.id, log: [] };
+  const d = { id: uid(), created: Date.now(), name: l.name, kind: "ציוד למטבח", area: l.area || "", contact: l.contact || "", phone: l.phone || "", email: l.email || "", status: "פנייה חדשה", source: l.via ? "הפניה" : "פנייה שלנו", via: l.via || "", notes: "נפתח מהלקוחות הפוטנציאליים.", leadId: l.id, log: [] };
   db.deals.push(d); saveRow("deals", d);
   $("dlg").close(); go("deals:" + d.id);
 }
@@ -1394,7 +1867,7 @@ async function addLog(t, id, ch, text, next) {
   const f = formCtx && formCtx.t === t && formCtx.id === id ? $("dlgForm") : null;
   row.log = [...logOf(row), { d: isoDay(0), ch, t: text, ts: Date.now() }];
   row.nextDate = next === "" ? "" : isoDay(num(next));
-  const first = t === "caterers" || t === "suppliers" ? ["עוד לא פנינו", "נשלחה הודעה"] : t === "leads" ? ["חדש", "נשלחה פנייה"] : null; // בעסקה, הסטטוס לא משתנה מעצמו
+  const first = t === "caterers" || t === "suppliers" ? ["עוד לא פנינו", "נשלחה הודעה"] : t === "leads" ? ["חדש", "נשלחה פנייה"] : t === "partners" ? ["עוד לא פנינו", "נשלחה הזמנה"] : null; // בעסקה, הסטטוס לא משתנה מעצמו
   const cur = f && f.elements.status ? f.elements.status.value : row.status;
   if (first) row.status = !cur || cur === first[0] ? first[1] : cur;
   await saveRow(t, row);
@@ -1410,7 +1883,7 @@ async function addLog(t, id, ch, text, next) {
 // ----- מסך מעקב הפניות -----
 function followRow(x) {
   const r = x.r, last = lastLog(r);
-  const who = { caterers: "🍽️ קייטרינג", suppliers: "🏭 ספק ציוד", leads: "👥 לקוח", deals: "🔧 " + (r.kind || "ציוד ושירותים") }[x.t];
+  const who = { caterers: "🍽️ קייטרינג", suppliers: "🏭 ספק ציוד", leads: "👥 לקוח", deals: "🔧 " + (r.kind || "ציוד ושירותים"), partners: "🌐 שותף" }[x.t];
   const pa = r.profile && r.profile.a || {}, how = [pa.hot ? pa.hot.split(" ")[0] : "", pa.channel && pa.channel !== "__other" ? pa.channel : ""].filter(Boolean).join(" ");
   return li(x.t + ":" + r.id, `${esc(r.name)} <span class="who">${who} · ${esc(r.status || "")}${how ? " · " + esc(how) : ""}</span>${last ? `<br><span class="muted" style="font-size:13px">${fmtDate(last.d)} · ${esc(last.ch)}${last.t ? ": " + esc(last.t) : ""}</span>` : ""}`, r.nextDate ? dueHtml(r.nextDate) : "");
 }
@@ -1422,8 +1895,8 @@ function renderFollowups() {
   const today = withDate.filter(x => daysTo(x.r.nextDate) === 0);
   const week = withDate.filter(x => inDays(x.r.nextDate, 1, 7));
   const later = withDate.filter(x => daysTo(x.r.nextDate) > 7);
-  const noDate = all.filter(x => !x.r.nextDate && (x.t === "deals" || (x.t === "caterers" ? CAT_ACTIVE : x.t === "suppliers" ? SUP_ACTIVE : LEAD_ACTIVE).includes(x.r.status)));
-  const recent = [...db.caterers.map(r => ["caterers", r]), ...db.suppliers.map(r => ["suppliers", r]), ...db.leads.map(r => ["leads", r]), ...db.deals.map(r => ["deals", r])]
+  const noDate = all.filter(x => !x.r.nextDate && (x.t === "deals" || (x.t === "caterers" ? CAT_ACTIVE : x.t === "suppliers" ? SUP_ACTIVE : x.t === "partners" ? PARTNER_ACTIVE : LEAD_ACTIVE).includes(x.r.status)));
+  const recent = [...db.caterers.map(r => ["caterers", r]), ...db.suppliers.map(r => ["suppliers", r]), ...db.leads.map(r => ["leads", r]), ...db.deals.map(r => ["deals", r]), ...(canPriv() ? db.partners.map(r => ["partners", r]) : [])]
     .flatMap(([t, r]) => logOf(r).map(e => ({ t, r, e }))).sort((a, b) => byLog(a.e, b.e)).slice(0, 12);
   const grp = (title, items, cls) => items.length ? `<div class="grp ${cls || ""}">${title} (${items.length})</div><div class="card"><ul class="rows">${items.map(followRow).join("")}</ul></div>` : "";
   const body = grp("⚠️ באיחור", late, "late") + grp("היום", today) + grp("השבוע", week) + grp("בהמשך", later) +
@@ -1617,7 +2090,7 @@ document.addEventListener("click", e => {
 });
 
 // ----- סינון וחיפוש -----
-const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { view:"list", show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" }, caterers: { view:"list" } };
+const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { view:"list", show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" }, caterers: { view:"list" }, partners: { view:"list" } };
 let FIL = clean(FDEF);
 try { const s = JSON.parse(localStorage.getItem("meshi-filters")); if (s) for (const k in FDEF) FIL[k] = { ...FDEF[k], ...(s[k] || {}) }; } catch (e) {}
 if (FIL.found.type === "ציוד") { FIL.found.type = ""; FIL.found.cat = "eq"; } // פעם "ציוד ורישוי" היה בתוך "סוג"
@@ -1646,7 +2119,7 @@ function renderFilters() {
       sel("kind", "סוג", [["","כל הסוגים"], ...KINDS.map(x => [x, x])], f.kind) +
       sel("follow", "מעקב", [["","הכל"],["due","לחזור היום / באיחור"],["none","בלי תאריך מעקב"]], f.follow) +
       sel("sort", "מיון", [["next","לפי מעקב הבא"],["new","החדשים קודם"],["name","לפי שם"]], f.sort) + reset("leads");
-  } else if (tab === "caterers") {
+  } else if (tab === "caterers" || tab === "partners") {
     box.innerHTML = `<div class="cats" id="subt" role="group" aria-label="מה להציג"></div>`;
   } else if (tab === "deals" && FIL.deals.view === "opps") {
     box.innerHTML = `<div class="cats" id="subt" role="group" aria-label="מה להציג"></div>`;
@@ -1788,10 +2261,14 @@ function nextStep() {
     : { text: `הסוכנים מחכים לך: ${ak.title}.${ak.due ? ` המועד: ${fmtDate(ak.due)}.` : ""}`, go: "asks:" + ak.id, btn: "מה צריך ממני" };
   const fu = dueFollow()[0];
   if (fu) { const d = daysTo(fu.r.nextDate); return { text: `לחזור ל${fu.r.name} (${WHO[fu.t]}). ${d === 0 ? "קבעת לחזור אליהם היום." : `היית אמור לחזור אליהם לפני ${-d} ימים.`}${lastLog(fu.r) ? " בפעם האחרונה: " + (lastLog(fu.r).t || lastLog(fu.r).ch) : ""}`, go: fu.t + ":" + fu.r.id, btn: "פתח ורשום מה היה" }; }
+  const nr = canPriv() ? allRefs().filter(x => refStage(x) === 0).sort((a, b) => added(a.r) - added(b.r))[0] : null;
+  if (nr) return { text: `הפניה חדשה מ${nr.p.name || "שותף"}: ${nr.r.name}. הבטחנו לחזור תוך יום עסקים, ואחר כך לעדכן את ${firstName(nr.p.name) || "השותף"}. ההודעה לעדכון כבר מוכנה בכרטיס.`, go: nr.t + ":" + nr.r.id, btn: "פתח את ההפניה" };
   const nd = db.deals.filter(d => d.status === "פנייה חדשה").sort((a,b) => added(b) - added(a))[0];
   if (nd) return { text: `פנייה חדשה ב${nd.kind || "ציוד ושירותים"}: ${nd.name}${nd.item ? " (" + nd.item + ")" : ""}. לשלוח לספק ולבקש הצעה. ההודעה לספק כבר מוכנה.`, go: "deals:" + nd.id, btn: "להודעה לספק" };
   const late = db.tasks.filter(t => t.who === "גלעד" && t.status !== "בוצע" && daysTo(t.due) !== null && daysTo(t.due) < 0).sort(byDue)[0];
   if (late) return { text: `משימה באיחור: ${late.name}`, go: "tasks:" + late.id, btn: "פתח את המשימה" };
+  const ow = canPriv() ? owedLines()[0] : null;
+  if (ow) return { text: `מגיע ל${ow.p.name || "שותף"} ${money(ow.owed)} על ${ow.x.r.name}. להעביר, ללחוץ "💸 שילמתי" ולשלוח תודה.`, go: "partners:" + ow.p.id, btn: "לכרטיס של השותף" };
   const hot = freshFound().filter(f => num(f.score) >= 7).sort((a,b) => num(b.score) - num(a.score))[0];
   if (hot) return { text: `ממצא חזק מחכה להחלטה: ${hot.name} (התאמה ${hot.score}/10). להעביר למכרזים שלך, או לסמן "לא רלוונטי".`, go: "found", btn: "לממצאים" };
   const cat = db.caterers.filter(c => c.status === "עוד לא פנינו").map(c => ({ c, n: bestOpps(c, 99).length })).filter(x => x.n).sort((a,b) => b.n - a.n)[0];
@@ -1801,6 +2278,15 @@ function nextStep() {
   const task = db.tasks.filter(t => t.who === "גלעד" && t.status !== "בוצע").sort(byDue)[0];
   if (task) return { text: `המשימה הבאה: ${task.name}`, go: "tasks:" + task.id, btn: "פתח את המשימה" };
   return { text: "הכול מעודכן. זה זמן טוב לפנות לקייטרינג חדש או ללקוח חדש.", go: "caterers", btn: "לקייטרינגים" };
+}
+function partnersTodayCard() { // רק לגלעד: הפניות חדשות ותשלומים לשותפים
+  if (!canPriv()) return "";
+  if (!db.partners.length) return todayCard("🌐 רשת השותפים", [li("partners", "להוסיף את 3 עד 5 השותפים הראשונים: רואה חשבון, טכנאי, מתווך, חבר מהתחום. לכל אחד יש קישור אישי והודעה מוכנה", "")], "");
+  const fresh = allRefs().filter(x => refStage(x) === 0).sort((a, b) => added(b.r) - added(a.r)).slice(0, 3), owe = owedLines().slice(0, 3);
+  return todayCard("🌐 רשת השותפים", [
+    ...fresh.map(x => li(x.t + ":" + x.r.id, `הפניה מ${esc(x.p.name || "")}: ${esc(x.r.name || "")} <span class="who">לחזור תוך יום עסקים</span>`, "")),
+    ...owe.map(l => li("partners:" + l.p.id, `לשלם ל${esc(l.p.name || "")} <span class="who">על ${esc(l.x.r.name || "")}</span>`, money(l.owed))),
+  ], "אין הפניות חדשות ואין תשלומים פתוחים. אפשר לשלוח לשותפים את העדכון החודשי.");
 }
 const li = (go, text, meta) => `<li data-go="${esc(go)}" tabindex="0"><span class="rt">${text}</span><span class="rm">${meta || ""}</span></li>`;
 function todayCard(title, items, empty) {
@@ -1833,7 +2319,7 @@ function renderToday() {
         ...newDeals.map(d => li("deals:" + d.id, `פנייה חדשה: ${esc(d.name)} <span class="who">🔧 ${esc(d.kind || "ציוד ושירותים")}</span>`, esc(d.item || ""))),
         ...newLeads.map(l => li("leads:" + l.id, `לפנות ל${esc(l.name)} <span class="who">לקוח חדש</span>`, esc(l.area || ""))),
         ...toContact.map(x => li("caterers:" + x.c.id, `לפנות ל${esc(x.c.name)} <span class="who">קייטרינג</span>`, x.n ? `🎯 ${x.n} הזדמנויות` : "")),
-      ], "אין למי לחזור היום. כל הכבוד!") +
+      ], "אין למי לחזור היום. כל הכבוד!") + partnersTodayCard() +
     `</div>` + notifyHtml();
   bindNotify();
 }
@@ -2156,7 +2642,8 @@ function foundCardHtml(f) {
 }
 // ----- הזדמנויות בתוך המסכים "קייטרינגים" ו"ציוד ושירותים" -----
 // אותו פריט, לא עותק: ממצא שמטפלים בו כאן יורד גם מ"הסוכנים מצאו", ולהפך
-const SUBT = { caterers: [["list", "🍽️ הקייטרינגים"], ["opps", "🎯 הזדמנויות פתוחות"]], deals: [["list", "🔧 העסקאות שלנו"], ["opps", "🎯 הזדמנויות מהסוכנים"]] };
+const SUBT = { caterers: [["list", "🍽️ הקייטרינגים"], ["opps", "🎯 הזדמנויות פתוחות"]], deals: [["list", "🔧 העסקאות שלנו"], ["opps", "🎯 הזדמנויות מהסוכנים"]],
+  partners: [["list", "🌐 השותפים"], ["refs", "📥 ההפניות"], ["pay", "💸 לתשלום"], ["rules", "⚙️ הכללים"]] };
 const subOf = t => (FIL[t] && FIL[t].view) || "list";
 const catOppList = q => opportunities().filter(o => matchQ(o, q)).sort(byDeadline);
 const eqFoundList = q => FOUND.filter(f => isEqFound(f) && !handled(f.id) && matchQ(f, q)).filter(f => { const d = daysTo(f.deadline); return d === null || d >= 0; })
@@ -2165,9 +2652,10 @@ function fillSub(t) {
   const box = $("subt"); if (!box) return;
   const q = $("search").value.trim();
   const n = t === "caterers" ? { list: db.caterers.filter(r => matchQ(r, q)).length, opps: catOppList(q).length }
+    : t === "partners" ? { list: db.partners.filter(r => matchQ(r, q)).length, refs: allRefs().filter(x => matchQ(x.r, q) || matchQ(x.p, q)).length, pay: owedLines().length, rules: "" }
     : { list: filterDeals(db.deals.filter(r => matchQ(r, q))).length, opps: eqFoundList(q).length };
   const had = box.contains(document.activeElement) ? document.activeElement.dataset.sub : null;
-  box.innerHTML = SUBT[t].map(([v, l]) => `<button type="button" data-sub="${t}:${v}" aria-pressed="${subOf(t) === v}">${l}<span class="n">${n[v]}</span></button>`).join("");
+  box.innerHTML = SUBT[t].map(([v, l]) => `<button type="button" data-sub="${t}:${v}" aria-pressed="${subOf(t) === v}">${l}${n[v] === "" ? "" : `<span class="n">${n[v]}</span>`}</button>`).join("");
   if (had) { const b = box.querySelector(`[data-sub="${had}"]`); if (b) b.focus(); }
 }
 function supPills(f) { // ספקי הציוד שהכי מתאימים לממצא ציוד (רק למי שרואה את ספקי הציוד)
@@ -2245,6 +2733,7 @@ function renderView() {
   if (tab === "know") return renderKnow();
   if (tab === "tasks") return renderTasks();
   if (tab === "caterers" || tab === "deals") { fillSub(tab); if (subOf(tab) === "opps") return renderOpps(); }
+  if (tab === "partners") { fillSub(tab); const v = subOf(tab); if (v === "refs") return renderPRefs(); if (v === "pay") return renderPPay(); if (v === "rules") return renderPRules(); }
   const s = SCHEMA[tab];
   const q = $("search").value.trim();
   const total = db[tab].length;
@@ -2254,9 +2743,9 @@ function renderView() {
   if (tab === "deals") rows = filterDeals(rows);
   if (tab === "tasks") rows.sort((a,b) => (a.status === "בוצע") - (b.status === "בוצע") || byDue(a,b));
   if (tab === "myprices") rows.sort((a,b) => String(a.cat || "").localeCompare(String(b.cat || ""), "he") || String(a.name || "").localeCompare(String(b.name || ""), "he"));
-  const top = tab === "myprices" ? mypricesTopHtml() : tab === "suppliers" ? suppliersTopHtml() : !total ? "" : tab === "leads" ? funnelHtml() : tab === "deals" ? dealsTopHtml() : "";
+  const top = tab === "myprices" ? mypricesTopHtml() : tab === "suppliers" ? suppliersTopHtml() : tab === "partners" ? partnersTopHtml() : !total ? "" : tab === "leads" ? funnelHtml() : tab === "deals" ? dealsTopHtml() : "";
   if (!rows.length) {
-    $("view").innerHTML = top + (total ? `<div class="empty">אין תוצאות שמתאימות לחיפוש או לסינון.</div>` : `<div class="empty">${tab === "suppliers" ? 'עוד אין ספקים. מתחילים מהספק של עסקת התנור: לוחצים "+ ספק חדש", ומכניסים מה הוא מוכר, באיזה אזור, וכמה עמלה סיכמתם. את הספקים שסוכן הציוד מצא אפשר להוסיף בלחיצה מ"📚 מחירון ורישוי", בחלק "ספקי ציוד לגיוס".' : tab === "myprices" ? 'עוד אין פריטים. לוחצים "+ פריט חדש" ומכניסים מחיר שקיבלתם מהספק. אפשר להתחיל מעסקת התנור: הלקוח קיבל הצעה של 95,000 ₪, ודרכנו זה עלה 82,000 ₪. כדאי לכתוב גם את הדגם, ואם המחיר כולל מע"מ. ובכל עסקה שיש בה מחיר, יש בכרטיס שלה כפתור ששומר את המחיר כאן.' : tab === "deals" ? 'עוד אין עסקאות. כשמישהו פונה על ציוד, רישוי או תוכנית עסקית, לוחצים "+ עסקה חדשה", ממלאים מה צריך ומה הציעו לו, ושולחים לספק את ההודעה המוכנה.' : `אין עדיין ${s.title}. לחץ "+ ${s.one} ${FEM.includes(tab) ? "חדשה" : "חדש"}"${tab === "leads" ? ', או הוסף לקוח מהמסך "הסוכנים מצאו"' : ""}.`}</div>`);
+    $("view").innerHTML = top + (total ? `<div class="empty">אין תוצאות שמתאימות לחיפוש או לסינון.</div>` : `<div class="empty">${tab === "partners" ? 'עוד אין שותפים. מתחילים מ-3 עד 5 אנשים שאתה מכיר ושפוגשים בעלי עסקים בהסעדה: רואה חשבון, טכנאי, מתווך, ספק או חבר מהתחום. לוחצים "+ שותף חדש", ובכרטיס יש קישור אישי, הודעת הזמנה מוכנה וכרטיס עם QR. כמה כל אחד מקבל, קובעים ב"⚙️ הכללים".' : tab === "suppliers" ? 'עוד אין ספקים. מתחילים מהספק של עסקת התנור: לוחצים "+ ספק חדש", ומכניסים מה הוא מוכר, באיזה אזור, וכמה עמלה סיכמתם. את הספקים שסוכן הציוד מצא אפשר להוסיף בלחיצה מ"📚 מחירון ורישוי", בחלק "ספקי ציוד לגיוס".' : tab === "myprices" ? 'עוד אין פריטים. לוחצים "+ פריט חדש" ומכניסים מחיר שקיבלתם מהספק. אפשר להתחיל מעסקת התנור: הלקוח קיבל הצעה של 95,000 ₪, ודרכנו זה עלה 82,000 ₪. כדאי לכתוב גם את הדגם, ואם המחיר כולל מע"מ. ובכל עסקה שיש בה מחיר, יש בכרטיס שלה כפתור ששומר את המחיר כאן.' : tab === "deals" ? 'עוד אין עסקאות. כשמישהו פונה על ציוד, רישוי או תוכנית עסקית, לוחצים "+ עסקה חדשה", ממלאים מה צריך ומה הציעו לו, ושולחים לספק את ההודעה המוכנה.' : `אין עדיין ${s.title}. לחץ "+ ${s.one} ${FEM.includes(tab) ? "חדשה" : "חדש"}"${tab === "leads" ? ', או הוסף לקוח מהמסך "הסוכנים מצאו"' : ""}.`}</div>`);
     return;
   }
   const head = s.cols.map(k => `<th>${colLabel(s, k)}</th>`).join("");
@@ -2322,7 +2811,9 @@ function openForm(id) {
   const html = s.fields.map(f => {
     const v = esc(row[f.k]);
     let input;
-    if (f.t === "select") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${f.o.map(o => `<option ${row[f.k] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+    if (f.t === "partner" && !canPriv()) return ""; // השותפים פרטיים לגלעד
+    if (f.t === "partner") input = `<select name="${f.k}" id="f_${f.k}"><option value="">${f.k === "via" ? "לא, הגיע ישירות" : "אף אחד"}</option>${db.partners.filter(x => !(tab === "partners" && x.id === id)).map(x => `<option value="${esc(x.id)}"${row[f.k] === x.id ? " selected" : ""}>${esc(x.name || "")}${x.type ? " · " + esc(x.type) : ""}</option>`).join("")}</select>`;
+    else if (f.t === "select") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${f.o.map(o => `<option ${row[f.k] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
     else if (f.t === "caterer") input = `<select name="${f.k}" id="f_${f.k}"><option value=""></option>${db.caterers.map(c => `<option ${row[f.k] === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`;
     else if (f.t === "textarea") input = `<textarea name="${f.k}" id="f_${f.k}">${v}</textarea>`;
     else input = `<input name="${f.k}" id="f_${f.k}" type="${f.t}" value="${v}" ${f.t === "number" ? 'step="any"' : ""}${f.dl ? ` list="dl_${f.k}" autocomplete="off"` : ""}>` +
@@ -2346,7 +2837,7 @@ function openForm(id) {
   if (tab === "leads" && id && (row.kind || kindOf(row)) === "עסק הסעדה שנפתח") extra += `<div class="card"><h4>🔧 צריכים גם ציוד, רישוי או תוכנית עסקית?</h4><p class="muted">פותחים עסקה ב"ציוד ושירותים", ושם יש הודעה מוכנה לספק וחישוב של העמלה.</p><button type="button" class="btn ghost" id="toDealBtn">פתח עסקה בציוד ושירותים</button></div>`;
   if (tab === "clients" && id) extra = `<p class="muted">עמלה נטו בחודש: <b>${money(monthly(row))}</b> · בחשבונית, כולל מע"מ: <b>${money(monthly(row) * (1 + VAT))}</b></p>`;
   $("dlgForm").innerHTML = `
-    <h3>${id ? "עריכת " : "הוספת "}${s.one}</h3>${id && Q_TABS.includes(tab) && tab !== "deals" ? folderHtml(tab, row) : ""}${tab === "tenders" && id ? docsCard(row) : ""}${tab === "leads" && id ? leadMsgHtml(row) + logCard(row) : ""}${tab === "deals" && id ? dealCards(row) + folderHtml(tab, row) : ""}${html}${extra}
+    <h3>${id ? "עריכת " : "הוספת "}${s.one}</h3>${id && REF_TABS.includes(tab) ? viaCard(tab, row) : ""}${tab === "partners" && id ? partnerCards(row) : ""}${id && Q_TABS.includes(tab) && tab !== "deals" ? folderHtml(tab, row) : ""}${tab === "tenders" && id ? docsCard(row) : ""}${tab === "leads" && id ? leadMsgHtml(row) + logCard(row) : ""}${tab === "deals" && id ? dealCards(row) + folderHtml(tab, row) : ""}${html}${extra}
     <div class="actions">
       <span>${id ? `<button type="button" class="btn danger" id="delBtn">מחיקה</button>` : ""}</span>
       <span><button type="button" class="btn ghost" id="cancelBtn">ביטול</button> <button type="submit" class="btn">שמירה</button></span>
@@ -2368,6 +2859,16 @@ function openForm(id) {
     const data = Object.fromEntries(new FormData(e.target));
     if (!data.name) { const n = e.target.querySelector("[name=name]"); n.focus(); n.placeholder = "צריך למלא שם"; return; }
     const t = formCtx.t;
+    if (t === "partners") { // קוד לקישור האישי: אותיות באנגלית ומספרים, בלי כפילויות
+      const c = $("f_code"), code = String(data.code || "").trim().toLowerCase();
+      const bad = code && !codeOk(code) ? "הקוד: רק אותיות באנגלית, מספרים ומקף (2 עד 20). או להשאיר ריק" : code && db.partners.some(x => x.id !== id && x.code === code) ? "הקוד הזה כבר של שותף אחר" : "";
+      if (bad) { c.value = ""; c.placeholder = bad; c.focus(); return; }
+      data.code = code || (id && codeOk((db.partners.find(x => x.id === id) || {}).code) ? db.partners.find(x => x.id === id).code : newCode());
+      const by = pOf(data.referredBy);
+      if (by && id && by.referredBy === id) { const rb = $("f_referredBy"); rb.value = ""; rb.focus(); return; }
+      if (!data.joined) data.joined = isoDay(0);
+      if (!data.status) data.status = "עוד לא פנינו";
+    }
     const cur = id ? db[t].find(r => r.id === id) : null; // השורה העדכנית, אם היא השתנתה בענן בזמן העריכה
     let saved;
     if (cur) { Object.assign(cur, data); saved = cur; } else { data.id = id || uid(); data.created = Date.now(); db[t].push(data); saved = data; }
@@ -2376,6 +2877,7 @@ function openForm(id) {
       if (DEAL_WON.includes(saved.status) && !saved.closeDate) saved.closeDate = isoDay(0);
     }
     saveRow(t, saved); dlg.close(); render();
+    if (t === "partners" && !id) openForm(saved.id); // שותף חדש: ישר לכרטיס, עם הקישורים וההודעה המוכנה
   };
   hotSnap();
 }
@@ -2662,6 +3164,74 @@ $("dlgForm").addEventListener("click", e => {
   if (e.target.closest("#qImportBtn")) qImport();
 });
 
+// ----- 🌐 שותפים: הכפתורים בכרטיסים ובמסך -----
+async function pNote(p, text) { // רושם ביומן של השותף, בלי לשנות את המעקב
+  p.log = [...logOf(p), { d: isoDay(0), ch: "וואטסאפ", t: text, ts: Date.now() }];
+  await saveRow("partners", p);
+  if (formCtx && formCtx.t === "partners" && formCtx.id === p.id) { const c = $("logCard"); if (c) c.outerHTML = logCard(p); }
+  render();
+}
+const refFrom = k => { const i = String(k || "").indexOf("."), t = k.slice(0, i), r = REF_TABS.includes(t) && db[t].find(z => z.id === k.slice(i + 1)); return r ? { t, r } : null; };
+$("dlgForm").addEventListener("click", e => {
+  const pg = e.target.closest("[data-pgo]");
+  if (pg) { $("dlg").close(); go(pg.dataset.pgo); return; }
+  const pn = e.target.closest("[data-pnew]");
+  if (pn) {
+    const p = pOf(formCtx && formCtx.id), t = pn.dataset.pnew; if (!p || !REF_TABS.includes(t)) return;
+    $("dlg").close();
+    PREFILL = { t, data: t === "deals" ? { via: p.id, status: "פנייה חדשה", source: "הפניה", referrer: p.name || "" } : { via: p.id, status: "חדש" } };
+    go(t); openForm(); return;
+  }
+  const pk = e.target.closest("[data-pkid]");
+  if (pk) { $("dlg").close(); PREFILL = { t: "partners", data: { referredBy: pk.dataset.pkid, joined: isoDay(0), status: "בשיחה", type: PARTNER_TYPES[0] } }; go("partners"); openForm(); return; }
+  const pu = e.target.closest("[data-pupd]");
+  if (pu) {
+    const p = pOf(formCtx && formCtx.id), x = refFrom(pu.dataset.pupd); if (!p || !x) return;
+    $("pUpdBox").innerHTML = msgBox("pUpdMsg", `עדכון ל${esc(firstName(p.name) || "שותף")} על ${esc(x.r.name || "")} (${STAGE_L[refStage(x)]})`, pMsg("update", p, x), p.phone, "רק השלב, בלי פרטים של העסקה.") +
+      ` <button type="button" class="btn ghost" id="pUpdSent" data-k="${esc(pu.dataset.pupd)}">✓ שלחתי, לרשום ביומן</button>`;
+    $("pUpdMsg").focus(); return;
+  }
+  const us = e.target.closest("#pUpdSent, #viaSent");
+  if (us) {
+    const p = us.id === "viaSent" ? pOf(us.dataset.p) : pOf(formCtx && formCtx.id), x = us.id === "viaSent" ? refFrom(formCtx.t + "." + formCtx.id) : refFrom(us.dataset.k);
+    if (!p || !x) return;
+    pNote(p, `עדכון על ${x.r.name || ""}: ${STAGE_L[refStage(x)]}`); us.textContent = "נרשם ✓"; us.disabled = true; return;
+  }
+  const pp = e.target.closest("[data-ppay]");
+  if (pp && formCtx && formCtx.t === "partners") { partnerPay(formCtx.id, pp.dataset.ppay, pp); return; }
+  if (e.target.closest("#qrBtn")) { const p = pOf(formCtx && formCtx.id); if (p) showQr(p); return; }
+  if (e.target.closest("#qrPrint")) { printQr(); return; }
+  if (e.target.closest("#pSent")) {
+    const p = pOf(formCtx && formCtx.id); if (!p) return;
+    const k = $("pMsgKind").value, lab = (P_MSGS.find(z => z[0] === k) || ["", "הודעה"])[1];
+    addLog("partners", p.id, "וואטסאפ", "נשלחה הודעה: " + lab, { invite: 3, kit: 7, recruit: 14, monthly: 30 }[k] || 7); return;
+  }
+});
+$("dlgForm").addEventListener("change", e => {
+  if (e.target.id !== "pMsgKind" || !formCtx || formCtx.t !== "partners") return;
+  const p = pOf(formCtx.id); if (!p) return;
+  const k = e.target.value, m = pMsg(k, p), wa = waLink(p.phone, m), a = $("pWa");
+  $("pMsg").value = m; $("pMsgNote").textContent = pMsgNote(k);
+  if (a) { a.hidden = !wa; a.href = wa || "#"; }
+});
+$("view").addEventListener("click", e => {
+  if (e.target.closest("#pImpBtn")) { pImport(); return; }
+  const pp = e.target.closest("[data-ppay]");
+  if (pp && pp.dataset.pp) { partnerPay(pp.dataset.pp, pp.dataset.ppay, pp); return; }
+  const rs = e.target.closest("#prReset");
+  if (rs) {
+    if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; rs.textContent = "בטוח? לחץ שוב כדי להחזיר"; return; }
+    const f = $("prForm"); if (f) f.dataset.dirty = "";
+    db.prules = null; saveMeta(); render(); return;
+  }
+});
+$("view").addEventListener("submit", e => { if (e.target.id === "prForm") { e.preventDefault(); if (canEdit()) savePRules(e.target); } });
+$("view").addEventListener("input", e => {
+  if (e.target.id === "pImpText") { PIMP.text = e.target.value; PIMP.open = true; }
+  const f = e.target.form; if (f && f.id === "prForm") f.dataset.dirty = "1";
+});
+document.addEventListener("toggle", e => { if (e.target.id === "pImp") PIMP.open = e.target.open; }, true);
+
 // ----- 🙋 מחכה לך: הבקשות של הסוכנים לגלעד (docs/asks.md, מ-23/12/2026) -----
 // הסוכנים כותבים בקשות ל-app/asks.js עם tools/asks.py, והן מגיעות לכאן (במחשב מהקובץ, באינטרנט מהאוסף asks).
 // מה שגלעד מסמן נשמר ב-meta/state.asks = {id: {a:"yes"|"no", at, note}}, והסוכנים קוראים את זה משם וממשיכים.
@@ -2801,7 +3371,7 @@ function tenderToLead(b) {
 }
 function leadToClient() {
   const l = db.leads.find(r => r.id === formCtx.id); if (!l) return;
-  const c = { id: uid(), created: Date.now(), name: l.name, source: "עסקה חדשה", caterer: l.caterer || "", start: isoDay(0), status: "בהקמה", notes: l.meals ? `מנות ביום (הערכה): ${l.meals}` : "" };
+  const c = { id: uid(), created: Date.now(), name: l.name, source: "עסקה חדשה", caterer: l.caterer || "", start: isoDay(0), status: "בהקמה", notes: l.meals ? `מנות ביום (הערכה): ${l.meals}` : "", via: l.via || "", leadId: l.id };
   db.clients.push(c); saveRow("clients", c);
   $("dlg").close(); go("clients:" + c.id);
 }
