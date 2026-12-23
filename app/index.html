@@ -1408,8 +1408,9 @@ const owedLines = () => db.partners.flatMap(p => pLines(p).filter(l => l.owed > 
 const codeOk = c => /^[a-z0-9][a-z0-9-]{1,19}$/.test(c || "");
 function newCode() { let c; do { c = "m" + Math.random().toString(36).slice(2, 6); } while (db.partners.some(p => p.code === c)); return c; }
 const SITE_URL = "https://meshismc.co.il/";
-// הדף "מכירים מישהו?" (drafts/hafnaya). עד שגלעד מאשר והוא עולה לאתר, הקישורים האישיים הולכים לאתר ולדפי הנחיתה
-const HAFNAYA_LIVE = false, HAFNAYA_URL = "https://meshismc.co.il/hafnaya/";
+// הדף "מכירים מישהו?" (meshismc.co.il/hafnaya, באוויר מ-23/12/2026). ההזמנה והעדכון החודשי לשותף מפנים אליו (שם הוא שולח הפניות),
+// וההודעה שהשותף מעביר לחברים וכרטיס ה-QR מפנים לאתר עם הקוד שלו (שם הלקוח עצמו משאיר פרטים)
+const HAFNAYA_LIVE = true, HAFNAYA_URL = "https://meshismc.co.il/hafnaya/";
 const LPAGES = [["", "האתר של משי (כל השירותים)"], ["tziyud", "ציוד למטבח"], ["rishui", "רישוי עסק"], ["sherutim", "עסק שנפתח או מתרחב"], ["lakochot", "מחפשים הסעדה"], ["sapakim", "ספקי הסעדה"]];
 const pLink = (p, page) => `${SITE_URL}${page ? page + "/" : ""}?src=partner&utm_campaign=${encodeURIComponent(p.code || "")}`;
 const hLink = p => `${HAFNAYA_URL}?p=${encodeURIComponent(p.code || "")}`;
@@ -1494,7 +1495,7 @@ function partnerCards(p) {
     <div class="pstats"><span><b>${refs.length}</b> הפניות</span><span><b>${refs.filter(x => refStage(x) >= 2).length}</b> נסגרו</span><span><b>${money(meshiFrom(p))}</b> משי קיבלה</span><span><b>${money(pPaidTotal(p))}</b> שולם ל${esc(firstName(p.name) || "שותף")}</span>${owed ? `<span class="powe"><b>${money(owed)}</b> מגיע עכשיו</span>` : ""}</div>
     ${lv.need ? `<div class="bar" role="img" aria-label="התקדמות לדרגה הבאה: ${lv.pct}%"><span style="width:${Math.max(4, lv.pct)}%"></span></div><p class="muted" style="margin:0">${esc(lvNext(lv, firstName(p.name) || "השותף"))}</p>` : ""}</div>`;
   const links = `<div class="card"><h4>🔗 הקישורים האישיים</h4>` + (codeOk(p.code)
-    ? `<p class="muted">כל פנייה מקישור כזה מגיעה למייל עם "מקור הפנייה: partner, קמפיין: <bdi>${esc(p.code)}</bdi>". מדביקים אותה ב"📥 ההפניות", והיא נרשמת על השם של ${esc(firstName(p.name) || "השותף")}.</p>
+    ? `<p class="muted">${HAFNAYA_LIVE ? `הקישור הראשון הוא בשביל ${esc(firstName(p.name) || "השותף")}: שם ממלאים פרטים של מי שצריך, והמייל מגיע עם שורה "MESHI-R1". את האחרים שולחים ללקוחות עצמם, והמייל מגיע עם "מקור הפנייה: partner, קמפיין: <bdi>${esc(p.code)}</bdi>". ` : `כל פנייה מקישור כזה מגיעה למייל עם "מקור הפנייה: partner, קמפיין: <bdi>${esc(p.code)}</bdi>". `}מדביקים את המייל ב"📥 ההפניות", וההפניה נרשמת על השם של ${esc(firstName(p.name) || "השותף")}.</p>
       <ul class="plinks">${(HAFNAYA_LIVE ? [["hafnaya", "מכירים מישהו? (הדף לשותפים)"]] : []).concat(LPAGES).map(([pg, l], i) => { const u = pg === "hafnaya" ? hLink(p) : pLink(p, pg); return `<li><span class="plt">${esc(l)}</span><input id="pl${i}" readonly value="${esc(u)}" aria-label="קישור: ${esc(l)}"><button type="button" class="btn ghost" data-qcopy="pl${i}">העתק</button></li>`; }).join("")}</ul>
       ${HAFNAYA_LIVE ? "" : `<p class="muted">הדף "מכירים מישהו?" (meshismc.co.il/hafnaya) עוד בסקיצה. כשיעלה, יופיע כאן גם הקישור האישי אליו.</p>`}
       <button type="button" class="btn ghost" id="qrBtn">🔳 כרטיס עם QR</button><div id="qrBox" aria-live="polite"></div>`
@@ -1723,7 +1724,7 @@ async function showQr(p) {
   const box = $("qrBox"); if (!box) return;
   box.innerHTML = `<p class="muted">מכין את הכרטיס...</p>`;
   try {
-    const qrcode = await loadQr(), url = mainLink(p), q = qrcode(0, "M");
+    const qrcode = await loadQr(), url = pLink(p, ""), q = qrcode(0, "M");
     q.addData(url); q.make();
     const svg = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, title: { text: "קוד QR לקישור האישי של " + (p.name || "השותף"), id: "qrT" } });
     box.innerHTML = `<div class="qrcard" id="qrCard"><div class="qrb">משי אס.אמ.סי</div><div class="qrimg">${svg}</div><div class="qrt">מכירים מישהו שצריך ציוד למטבח, רישוי עסק או קייטרינג?</div><div class="qrs">סרקו, והשאירו פרטים. שיחה ראשונה בלי עלות.</div><div class="qrn">בהמלצת ${esc(p.name || "")}</div><div class="qru" dir="ltr">${esc(url.replace(/^https:\/\//, ""))}</div></div>
