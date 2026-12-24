@@ -140,6 +140,8 @@
   .req { font-size:13px; margin:0 0 8px; color:var(--muted); }
   .req b { color:var(--ink); }
   .news { font-size:13px; background:#fff6dc; color:#6b4a00; border-radius:8px; padding:6px 10px; margin:0 0 8px; }
+  .gone { font-size:13px; background:#f6e9eb; color:#7a1f2a; border-radius:8px; padding:6px 10px; margin:0 0 8px; }
+  .hidnote { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px; }
   .skipq { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; }
   .skipq .chip { background:#eef1f7; color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
   .skipq .chip:hover, .skipq .chip:focus-visible { border-color:var(--accent); color:var(--accent); }
@@ -194,7 +196,7 @@
   #pwdDlg form { display:grid; gap:8px; min-width:min(340px, 80vw); }
   #pwdDlg input { padding:9px 10px; font-size:16px; border:1px solid #c9cfdb; border-radius:8px; font-family:inherit; }
   #menu .who { padding:8px 12px 2px; font-size:13px; color:var(--muted); }
-  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear, body.ro #qImportBox, body.ro #qSave { display:none !important; }
+  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro [data-unskip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear, body.ro #qImportBox, body.ro #qSave { display:none !important; }
   /* 📚 מחירון ורישוי: הידע של סוכני הציוד והרישוי (docs/agents-equipment.md) */
   .kintro { color:#4f5668; font-size:14px; margin:0 0 10px; }
   .kjump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
@@ -1069,7 +1071,17 @@ const dueFollow = () => followItems().filter(x => x.r.nextDate && daysTo(x.r.nex
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 let tab = "today";
 const TITLES = { today:"היום", asks:"🙋 מחכה לך", brief:"🧭 דוח המנהל", advisors:"🧠 היועצים", found:"🔎 הסוכנים מצאו", taxes:"💰 מע\"מ ומיסים", followups:"📞 מעקב פניות", know:"📚 מחירון ורישוי", landing:"🛬 דפי נחיתה" };
-const freshFound = () => FOUND.filter(f => !handled(f.id) && !(daysTo(f.deadline) < 0));
+// ממצא שכבר אי אפשר להגיש: המועד עבר, או שמפגש המציעים היה חובה וכבר עבר. מחזיר את הסיבה, או "" אם עוד אפשר
+function foundGone(f) {
+  const d = daysTo(f.deadline);
+  if (d !== null && d < 0) return "המועד להגשה עבר";
+  const tour = String(f.tour || "").slice(0, 10), must = String(f.tourMust || "");
+  const t = daysTo(tour);
+  if (t !== null && t < 0 && /חובה|^כן/.test(must) && !/לא חובה/.test(must)) return `מפגש המציעים היה חובה, והוא כבר עבר (${fmtDate(tour)})`;
+  return "";
+}
+const isSkipped = id => !!(db.skips && db.skips[id]); // גלעד סימן "לא רלוונטי"
+const freshFound = () => FOUND.filter(f => !handled(f.id) && !foundGone(f));
 const MENU = [
   { k:"today", i:"🏠", l:"היום" },
   { k:"asks", i:"🙋", l:"מחכה לך", n: () => needMe(), hot: true },
@@ -1226,7 +1238,7 @@ function opportunities() { // הזדמנויות פתוחות: ממצאי הסו
   const mine = db.tenders.filter(t => !closed.includes(t.status)).map(t => ({ ...t, _mine: true }));
   const leads = openLeads().map(l => ({ ...l, type: "לקוח פרטי", _mine: true, _lead: true }));
   const names = new Set([...mine, ...leads].map(t => t.name));
-  return [...mine, ...leads, ...FOUND.filter(f => !names.has(f.name) && !handled(f.id) && !isEqFound(f))]
+  return [...mine, ...leads, ...FOUND.filter(f => !names.has(f.name) && !handled(f.id) && !isEqFound(f) && !foundGone(f))]
     .filter(o => { const d = daysTo(o.deadline); return d === null || d >= 0; });
 }
 function bestCaterers(o, n = 3) {
@@ -2155,7 +2167,7 @@ document.addEventListener("click", e => {
 });
 
 // ----- סינון וחיפוש -----
-const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", type:"", score:"", docs:false, done:false, past:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { view:"list", show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" }, caterers: { view:"list" }, partners: { view:"list" } };
+const FDEF = { tenders: { show:"open", status:"", type:"", when:"", caterer:"", sort:"deadline" }, found: { cat:"", show:"open", type:"", score:"", docs:false, sort:"deadline" }, leads: { show:"open", status:"", kind:"", follow:"", sort:"next" }, deals: { view:"list", show:"open", status:"", kind:"", sort:"next" }, tasks: { show:"open", who:"" }, caterers: { view:"list" }, partners: { view:"list" } };
 let FIL = clean(FDEF);
 try { const s = JSON.parse(localStorage.getItem("meshi-filters")); if (s) for (const k in FDEF) FIL[k] = { ...FDEF[k], ...(s[k] || {}) }; } catch (e) {}
 if (FIL.found.type === "ציוד") { FIL.found.type = ""; FIL.found.cat = "eq"; } // פעם "ציוד ורישוי" היה בתוך "סוג"
@@ -2198,10 +2210,11 @@ function renderFilters() {
   } else if (tab === "found") {
     const f = FIL.found;
     box.innerHTML = `<div class="cats" id="fcats" role="group" aria-label="תחום"></div>` +
+      sel("show", "להציג", FSHOW, FSHOW.some(o => o[0] === f.show) ? f.show : "open") +
       sel("type", "סוג", [["","כל הסוגים"],["מכרז פומבי","מכרז פומבי"],["בקשה להצעת מחיר","בקשה להצעת מחיר"],["לקוח פרטי","לקוח פרטי"]], f.type) +
       sel("score", "התאמה", [["","כל הציונים"],["5","5 ומעלה"],["7","7 ומעלה"]], f.score) +
       sel("sort", "מיון", [["deadline","לפי מועד הגשה"],["score","ההתאמה הכי גבוהה"],["new","החדשים קודם"]], f.sort) +
-      chk("docs", "רק עם מסמכים", f.docs) + chk("done", "גם מה שטופל", f.done) + chk("past", "גם מה שהמועד עבר", f.past) + reset("found");
+      chk("docs", "רק עם מסמכים", f.docs) + reset("found");
   } else if (tab === "tasks") {
     const f = FIL.tasks;
     box.innerHTML =
@@ -2298,16 +2311,17 @@ function funnelHtml() {
   const cur = FIL.leads.status;
   return `<div class="funnel">${LEAD_STATUS.map(st => `<button type="button" data-funnel="${esc(st)}" class="${cur === st ? "on" : ""}"><b>${db.leads.filter(l => l.status === st).length}</b><span>${esc(st)}</span></button>`).join("")}</div>`;
 }
+// "להציג" במסך "הסוכנים מצאו": מה שפתוח, מה שלא רלוונטי (סימנת, או שכבר אי אפשר להגיש), מה שהעברת, או הכל
+const FSHOW = [["open","מה שפתוח"],["skip","❌ לא רלוונטי"],["taken","מה שהעברתי"],["all","הכל"]];
+const foundShow = x => isSkipped(x.id) || (!handled(x.id) && foundGone(x)) ? "skip" : handled(x.id) ? "taken" : "open";
 function filterFound(items, anyCat) {
-  const f = FIL.found;
+  const f = FIL.found, show = FSHOW.some(o => o[0] === f.show) ? f.show : "open";
   items = items.filter(x => {
-    if (!f.done && handled(x.id)) return false;
+    if (show !== "all" && foundShow(x) !== show) return false;
     if (!anyCat && f.cat && foundCat(x) !== f.cat) return false;
     if (f.type && x.type !== f.type) return false;
     if (f.score && num(x.score) < num(f.score)) return false;
     if (f.docs && !docInfo(x).count) return false;
-    const d = daysTo(x.deadline);
-    if (!f.past && d !== null && d < 0) return false;
     return true;
   });
   const by = { deadline: byDeadline, score: (a,b) => num(b.score) - num(a.score), new: (a,b) => foundKey(b).localeCompare(foundKey(a)) };
@@ -2766,7 +2780,7 @@ function keyFacts(o) { // הנתונים שקובעים אם שווה להגיש
     (req ? `<div class="req"><b>תנאי סף:</b> ${esc(req)}</div>` : "") +
     (o.news ? `<div class="news">🔄 ${esc(o.news)}</div>` : "");
 }
-const SKIP_R = ["רחוק מדי","קטן מדי","גדול מדי עלינו","לא בתחום שלנו","תנאי סף שלא נעמוד בהם","אין מספיק זמן","כבר ידוע לנו","בלי סיבה"];
+const SKIP_R = ["עבר הזמן, אי אפשר להגיש","רחוק מדי","קטן מדי","גדול מדי עלינו","לא בתחום שלנו","תנאי סף שלא נעמוד בהם","אין מספיק זמן","כבר ידוע לנו","בלי סיבה"];
 let skipAsk = null; // הממצא שמחכה לסיבה של "לא רלוונטי"
 function skipHtml(f) {
   return `<div class="skipq" role="group" aria-label="למה לא רלוונטי?"><span>למה לא רלוונטי? <span class="muted">(הסוכנים לומדים מזה)</span></span>${SKIP_R.map(r => `<button type="button" class="chip" data-skipr="${esc(r)}" data-id="${esc(f.id)}">${esc(r)}</button>`).join("")}<button type="button" class="linkbtn" data-skipcancel="1">ביטול</button></div>`;
@@ -2779,11 +2793,16 @@ function renderFound() {
   const cb = $("fcats"), had = cb && cb.contains(document.activeElement) ? document.activeElement.dataset.fcat : null;
   if (cb) { cb.innerHTML = FCATS.map(([c, l]) => `<button type="button" data-fcat="${c}" aria-pressed="${FIL.found.cat === c}">${l}<span class="n">${nCat(c)}</span></button>`).join("");
     if (had !== null) { const b = cb.querySelector(`[data-fcat="${had}"]`); if (b) b.focus(); } }
-  const head = `<p class="muted">מכרזים ולקוחות שהסוכנים מצאו לבד${FOUND_UPDATED ? " · עודכן " + esc(FOUND_UPDATED) : ""}${dlNote()}. מכרז עובר ל"מכרזים", לקוח עובר ל"לקוחות פוטנציאליים", וציוד ורישוי עוברים ל"ציוד ושירותים".</p>`;
-  if (!items.length) { $("view").innerHTML = head + `<div class="empty">${FOUND.length ? "אין ממצאים שמתאימים לחיפוש או לסינון." : "אין כרגע ממצאים. הסוכנים מעדכנים כאן פעמיים ביום."}</div>`; return; }
+  const show = FSHOW.some(o => o[0] === FIL.found.show) ? FIL.found.show : "open";
+  const nSkip = FOUND.filter(f => matchQ(f, q) && foundShow(f) === "skip").length;
+  const note = show === "open" && nSkip ? `<div class="hidnote"><span class="muted">❌ ${nSkip} לא רלוונטיים מוסתרים: מה שסימנת "לא רלוונטי", ומכרזים שכבר אי אפשר להגיש.</span> <button type="button" class="btn ghost" data-fshow="skip">להציג אותם</button></div>`
+    : show === "skip" ? `<div class="hidnote"><span class="muted">כאן מה שסימנת "לא רלוונטי", ומכרזים שכבר אי אפשר להגיש (המועד עבר, או שמפגש המציעים היה חובה וכבר עבר). מה שסימנת אפשר להחזיר לרשימה.</span> <button type="button" class="btn ghost" data-fshow="open">← חזרה למה שפתוח</button></div>` : "";
+  const head = `<p class="muted">מכרזים ולקוחות שהסוכנים מצאו לבד${FOUND_UPDATED ? " · עודכן " + esc(FOUND_UPDATED) : ""}${dlNote()}. מכרז עובר ל"מכרזים", לקוח עובר ל"לקוחות פוטנציאליים", וציוד ורישוי עוברים ל"ציוד ושירותים".</p>` + note;
+  if (!items.length) { $("view").innerHTML = head + `<div class="empty">${!FOUND.length ? "אין כרגע ממצאים. הסוכנים מעדכנים כאן פעמיים ביום." : show === "skip" && !FIL.found.cat && !q ? "אין כאן כלום: לא סימנת שום דבר \"לא רלוונטי\", ואין מכרזים שעבר הזמן להגיש אותם." : "אין ממצאים שמתאימים לחיפוש או לסינון."}</div>`; return; }
   $("view").innerHTML = head + `<p class="count">מוצגים ${items.length} מתוך ${FOUND.length}</p>` + items.map(f => foundCardHtml(f)).join("");
 }
-const foundActs = f => handled(f.id) ? `<span class="pill">טופל${db.skips && db.skips[f.id] ? ": לא רלוונטי (" + esc(db.skips[f.id].r || "") + ")" : ""}</span>` : skipAsk === f.id ? skipHtml(f) : `<button type="button" class="btn" data-take="${esc(f.id)}">${isEqFound(f) ? "הוסף לציוד ושירותים" : isLeadFound(f) ? "הוסף ללקוחות הפוטנציאליים" : "הוסף למכרזים שלי"}</button> <button type="button" class="btn ghost" data-skip="${esc(f.id)}">לא רלוונטי</button>`;
+const foundActs = f => isSkipped(f.id) ? `<span class="pill">❌ לא רלוונטי${db.skips[f.id].r ? ": " + esc(db.skips[f.id].r) : ""}</span> <button type="button" class="btn ghost" data-unskip="${esc(f.id)}">↩ להחזיר לרשימה</button>`
+  : handled(f.id) ? `<span class="pill">טופל</span>` : skipAsk === f.id ? skipHtml(f) : `<button type="button" class="btn" data-take="${esc(f.id)}">${isEqFound(f) ? "הוסף לציוד ושירותים" : isLeadFound(f) ? "הוסף ללקוחות הפוטנציאליים" : "הוסף למכרזים שלי"}</button> <button type="button" class="btn ghost" data-skip="${esc(f.id)}">לא רלוונטי</button>`;
 function foundCardHtml(f) {
     const d = daysTo(f.deadline);
     const dl = f.deadline ? `<span class="${d !== null && d >= 0 && d <= 7 ? "soon" : ""}">מועד אחרון: ${fmtDate(f.deadline)}${d !== null ? (d < 0 ? " (עבר)" : ` (עוד ${d} ימים)`) : ""}</span>` : "מועד אחרון: לבדוק";
@@ -2797,6 +2816,7 @@ function foundCardHtml(f) {
       ${isEqFound(f) ? (tab === "deals" ? supPills(f) : "") : matchPills(f)}
       ${docsHtml(f)}
       <div class="meta">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">פתח את המקור</a>` : ""}${f.found ? (link ? " · " : "") + "נמצא ב-" + esc(f.found) : ""}</div>
+      ${!handled(f.id) && foundGone(f) ? `<div class="gone">⌛ אי אפשר להגיש: ${esc(foundGone(f))}.</div>` : ""}
       ${foundActs(f)}
     </div>`;
 }
@@ -2806,7 +2826,7 @@ const SUBT = { caterers: [["list", "🍽️ הקייטרינגים"], ["opps", "
   partners: [["list", "🌐 השותפים"], ["refs", "📥 ההפניות"], ["pay", "💸 לתשלום"], ["rules", "⚙️ הכללים"]] };
 const subOf = t => (FIL[t] && FIL[t].view) || "list";
 const catOppList = q => opportunities().filter(o => matchQ(o, q)).sort(byDeadline);
-const eqFoundList = q => FOUND.filter(f => isEqFound(f) && !handled(f.id) && matchQ(f, q)).filter(f => { const d = daysTo(f.deadline); return d === null || d >= 0; })
+const eqFoundList = q => FOUND.filter(f => isEqFound(f) && !handled(f.id) && matchQ(f, q) && !foundGone(f))
   .sort((a, b) => byDeadline(a, b) || num(b.score) - num(a.score));
 function fillSub(t) {
   const box = $("subt"); if (!box) return;
@@ -3715,6 +3735,10 @@ $("view").addEventListener("click", e => {
   const sr = e.target.closest("[data-skipr]");
   if (sr) { db.skips = { ...(db.skips || {}), [sr.dataset.id]: { r: sr.dataset.skipr, d: isoDay(0) } }; skipAsk = null; markHandled(sr.dataset.id); render(); return; }
   if (e.target.closest("[data-skipcancel]")) { skipAsk = null; render(); return; }
+  const us = e.target.closest("[data-unskip]");
+  if (us) { const id = us.dataset.unskip, sk = { ...(db.skips || {}) }; delete sk[id]; db.skips = sk; db.handled = (db.handled || []).filter(x => x !== id); saveMeta(); render(); const fsel = $("f-show"); if (fsel) fsel.focus(); return; }
+  const fs = e.target.closest("[data-fshow]");
+  if (fs) { FIL.found.show = fs.dataset.fshow; saveFil(); renderFilters(); renderView(); const fsel = $("f-show"); if (fsel) fsel.focus(); return; }
   const cp = e.target.closest("[data-copy]");
   if (cp) { copyText($(cp.dataset.copy), cp); return; }
   const gm = e.target.closest("[data-gomy]");
