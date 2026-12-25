@@ -3335,7 +3335,7 @@ async function qNewImport() {
   const say = m => { QNEW.msg = m; const el = $("qNewMsg"); if (el) el.textContent = m; };
   const d = qDecode(text);
   if (!d) { QNEW.sure = ""; return say("לא מצאתי תשובות בהודעה. צריך להדביק את כל המייל, כולל השורה שמתחילה ב-MESHI-Q1."); }
-  const src = ((String(text).match(/מקור הפנייה\s*[:\t]\s*([^\n]+)/) || [])[1] || "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 120);
+  const src = ((String(text).match(/מקור הפנייה[ \t]*[:\t\n][ \t]*([^\n]+)/) || [])[1] || "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 120);
   const ok = tt => Q_TABS.includes(tt) && db[tt] && (!PRIV.includes(tt) || canPriv());
   const arr = v => Array.isArray(v) ? v : v ? [v] : [];
   const ans = id => arr(d.a[id]).map(v => v === "__other" ? (d.o[id] || "אחר") : v);
