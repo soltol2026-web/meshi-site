@@ -383,6 +383,22 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 #h-pledge .swipe{display:block;margin:14px 0 0;font-weight:500;color:var(--mute);font-size:15px}
 }
 /* end site v3 home */
+/* site nav: questions that point to the right page, and the questionnaire */
+.alsoq{margin:16px 0 0;font-weight:500;line-height:1.5}
+.alsoq a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px;color:var(--hl);font-weight:700;text-underline-offset:4px}
+.mqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:26px}
+.mq{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;padding-inline-end:56px;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+.mq b{font:400 21px/1.3 var(--fh);color:var(--hl)}
+.mq span{color:var(--mute);line-height:1.5}
+.mq i{position:absolute;inset-inline-end:20px;top:50%;translate:0 -50%;font-style:normal;font-size:26px;line-height:1;color:var(--red)}
+.mq:hover,.mq:focus-visible{border-color:var(--red)}
+.mq.q{background:var(--deep);border-color:var(--deep);color:#fff}
+.mq.q b,.mq.q i{color:#ffd58a}
+.mq.q span{color:#f3e3e5}
+.mq.q:hover,.mq.q:focus-visible{border-color:#f0a52a}
+/* one more item in the menu: on computers "ראשי" goes (the logo leads home) and the label is short, so it stays one row */
+@media(min-width:900px){.links a[href="#home"],.links .nx{display:none}}
+/* end site nav */
 </style>
 </head>
 <body>
@@ -403,6 +419,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     <a href="#services">שירותים</a>
     <a href="#about">מי אנחנו</a>
     <a href="#faq">שאלות נפוצות</a>
+    <a href="https://meshismc.co.il/shelon/"><span>שאלון<span class="nx"> התאמה</span></span></a>
     <a href="#contact" class="go" data-go="contact">צרו קשר</a>
   </nav>
 </header>
@@ -414,6 +431,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <h1>דרך המשי<br> של עולם ההסעדה</h1>
       <p class="lead">פעם, דרך המשי חיברה בין סוחרים לקונים. היום, משי עושה את אותו הדבר בעולם ההסעדה: מחברת בין הקייטרינגים וספקי ההסעדה הטובים&nbsp;ביותר לבין לקוחות שמחפשים אוכל טוב ושירות אמין, בכל&nbsp;הארץ. ומי שפותח או מרחיב עסק הסעדה מקבל אצלנו כתובת אחת: ציוד למטבח במחיר הוגן, רישיון עסק ואישורים, ועד הלקוחות&nbsp;הראשונים.</p>
       <div class="ctas"><a class="btn pri" href="#clients">ללקוחות</a><a class="btn sec" href="#caterers">לספקי הסעדה</a><a class="btn sec" href="#equipment">ציוד למטבח</a><a class="btn sec" href="#services">פותחים עסק</a></div>
+      <p class="alsoq">לא בטוחים מה מתאים לכם? <a href="https://meshismc.co.il/shelon/">שאלון קצר, רק לסמן<span aria-hidden="true"> ←</span></a></p>
       <a class="pbadge" href="#h-pledge" data-go="h-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>ללקוחות: לא משלמים לנו שקל. לספקים: לא הבאנו לקוח? לא שילמתם שקל. ולמי שקונה ציוד: הבדיקה בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
       <p class="lead">משי פועלת כבר <span class="nw">יותר מ-10 שנים</span>, ומאחוריה צוות וספקים עם <span class="nw">עשרות שנות ניסיון</span> בהסעדה ובקמעונאות. אנחנו מכירים את התחום מבפנים: את השוק, את הרישיונות, האישורים והדרישות, ואת האנשים. והכי חשוב, אנחנו דואגים שכולם יישארו עם <b class="hl nw">טעם של עוד</b>: הלקוח, הקייטרינג&nbsp;והסועדים.</p>
     </div>
@@ -424,6 +442,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <p class="terms">*בכפוף ל<a href="#c-pledge" data-go="c-pledge">תנאי ההתחייבות</a></p>
       <p class="lead">ספרו לנו כמה סועדים או אורחים יש לכם, איזו כשרות אתם צריכים, אם יש אלרגיות ומה התקציב. בין אם זה ארוחות קבועות לעובדים ובין אם אירוע אחד, נמצא לכם ספק שמתאים: קייטרינג, חברת הסעדה או מסעדה באזור, נבדוק אותו ונביא לכם הצעת מחיר. וגם המחיר שלכם לא עולה בגלל שעבדתם&nbsp;דרכנו.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לקבלת הצעה</a><a class="btn sec" href="#c-why" data-go="c-why">למה צריך אותנו</a></div>
+      <p class="alsoq">אתם בעצם ספק הסעדה ומחפשים לקוחות? <a href="#caterers">לעמוד לספקי הסעדה<span aria-hidden="true"> ←</span></a></p>
     </div>
     <div data-view="caterers" hidden>
       <p class="kick">לקוחות חדשים לעסק ההסעדה שלכם</p>
@@ -431,6 +450,7 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <p class="terms">*בכפוף ל<a href="#k-pledge" data-go="k-pledge">תנאי ההתחייבות</a></p>
       <p class="lead">קייטרינג, חברת הסעדה, מסעדה או ספק כיבוד? משי מאתרת מכרזים, בקשות להצעות מחיר ולקוחות פרטיים, ומביאה אותם לספק שמתאים להם. אין דמי הצטרפות. משלמים רק על לקוח שחתם אצלכם.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#k-what" data-go="k-what">למה צריך אותנו</a></div>
+      <p class="alsoq">מחפשים ספק הסעדה לעובדים, למוסד או לאירוע? <a href="#clients">לעמוד ללקוחות<span aria-hidden="true"> ←</span></a></p>
     </div>
     <div data-view="equipment" hidden>
       <p class="kick">ציוד למטבחים מקצועיים, בכל הארץ</p>
@@ -439,12 +459,14 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
       <p class="terms">*בכפוף ל<a href="#e-pledge" data-go="e-pledge">תנאי ההתחייבות</a></p>
       <p class="lead">תנור, קירור, מדיח, מטבח שלם ועוד: משווים את ההצעה שקיבלתם מול ספקים שאנחנו מכירים ובחרנו בקפידה. אותו דגם, עם אחריות, התקנה ושירות. והבדיקה בלי&nbsp;עלות.</p>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לבדיקת הצעה</a><a class="btn sec" href="#e-example" data-go="e-example">דוגמה אמיתית</a></div>
+      <p class="alsoq">פותחים עסק חדש, ולא רק קונים ציוד? <a href="#services">לכל מה שעסק חדש צריך<span aria-hidden="true"> ←</span></a></p>
     </div>
     <div data-view="services" hidden>
       <h1>פותחים או מרחיבים<br> עסק הסעדה?</h1>
       <p class="lead">כתובת אחת לכל מה שעסק הסעדה צריך: רישיון עסק ואישורים, תכנון המטבח וציוד, תוכנית עסקית ומימון, ועד הלקוחות הראשונים. משי מחברת אתכם לאנשי מקצוע שבחרנו בקפידה, ומלווה אתכם לאורך כל&nbsp;הדרך.</p>
       <a class="pbadge" href="#s-pledge" data-go="s-pledge"><span class="pseal" aria-hidden="true"><svg><use href="#mk"/></svg></span><span class="ptxt"><b>ההתחייבות של משי</b>מתחילים בשיחה אחת, בלי התחייבות. שיחת היכרות ומפת דרכים ראשונה, בלי עלות.</span><span class="pgo" aria-hidden="true">←</span></a>
       <div class="ctas"><a class="btn pri" href="#contact" data-go="contact">לשיחת היכרות</a><a class="btn sec" href="#s-steps" data-go="s-steps">איך זה עובד</a><a class="btn sec" href="#s-lic" data-go="s-lic">רישוי ואישורים</a></div>
+      <p class="alsoq">צריכים רק ציוד למטבח? <a href="#equipment">לבדיקת הצעה על ציוד<span aria-hidden="true"> ←</span></a></p>
     </div>
     <div data-view="about" hidden>
       <h1>מי אנחנו</h1>
@@ -1042,6 +1064,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
       </div>
     </section>
+
+    <section class="band" id="c-more" aria-labelledby="c-more-t">
+      <div class="wrap">
+        <h2 id="c-more-t">אולי זה מה שאתם מחפשים?</h2>
+        <div class="mqs">
+          <a class="mq" href="#caterers"><b>אתם ספק הסעדה ומחפשים לקוחות?</b><span>מביאים לקוחות לקייטרינגים, לחברות הסעדה, למסעדות ועוד. לא הבאנו לקוח? לא שילמתם שקל.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#equipment"><b>צריכים ציוד למטבח?</b><span>קיבלתם הצעה על תנור, מקרר או מטבח שלם? נבדוק אותה מול ספקים שאנחנו מכירים, והבדיקה בלי עלות.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#faq"><b>יש לכם עוד שאלה?</b><span>כל השאלות הנפוצות במקום אחד, עם חיפוש.</span><i aria-hidden="true">←</i></a>
+          <a class="mq q" href="https://meshismc.co.il/shelon/"><b>לא בטוחים מה אתם צריכים?</b><span>שאלון קצר, רק לסמן. ככה נדע בדיוק איך לעזור לכם, ונחזור אליכם עם הצעה שמתאימה.</span><i aria-hidden="true">←</i></a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- לספקי הסעדה -->
@@ -1137,6 +1171,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>באילו אזורים אתם עובדים?</summary><p>בכל הארץ.</p></details>
         </div>
         <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
+      </div>
+    </section>
+
+    <section class="band soft" id="k-more" aria-labelledby="k-more-t">
+      <div class="wrap">
+        <h2 id="k-more-t">אולי זה מה שאתם מחפשים?</h2>
+        <div class="mqs">
+          <a class="mq" href="#clients"><b>מחפשים ספק הסעדה?</b><span>לעובדים, למוסד או לאירוע. אתם לא משלמים לנו שקל, והמחיר שלכם לא עולה.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#equipment"><b>מחליפים ציוד או מוסיפים?</b><span>שלחו לנו את ההצעה שקיבלתם, ונבדוק אם אפשר טוב יותר. אותו דגם, עם אחריות, התקנה ושירות.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#services"><b>פותחים סניף או מטבח חדש?</b><span>רישיון עסק, תכנון המטבח, ציוד ומימון, עם אנשי מקצוע שבחרנו בקפידה.</span><i aria-hidden="true">←</i></a>
+          <a class="mq q" href="https://meshismc.co.il/shelon/"><b>לא בטוחים מה אתם צריכים?</b><span>שאלון קצר, רק לסמן. ככה נדע בדיוק איך לעזור לכם, ונחזור אליכם עם הצעה שמתאימה.</span><i aria-hidden="true">←</i></a>
+        </div>
       </div>
     </section>
   </div>
@@ -1249,6 +1295,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
         <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
       </div>
     </section>
+
+    <section class="band" id="e-more" aria-labelledby="e-more-t">
+      <div class="wrap">
+        <h2 id="e-more-t">אולי זה מה שאתם מחפשים?</h2>
+        <div class="mqs">
+          <a class="mq" href="#services"><b>פותחים עסק חדש?</b><span>ציוד הוא רק חלק מהדרך. רישיון עסק, תכנון, תוכנית עסקית ומימון, בכתובת אחת.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#services" data-then="s-lic"><b>צריכים גם רישיון עסק?</b><span>אדריכלים ומומחי רישוי שמתכננים את העסק לפי הדרישות, מהיום הראשון.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#caterers"><b>אתם ספק הסעדה ומחפשים עוד לקוחות?</b><span>מביאים לקוחות ומכרזים לקייטרינגים, לחברות הסעדה ולמסעדות. משלמים רק על לקוח שחתם.</span><i aria-hidden="true">←</i></a>
+          <a class="mq q" href="https://meshismc.co.il/shelon/"><b>לא בטוחים מה אתם צריכים?</b><span>שאלון קצר, רק לסמן. ככה נדע בדיוק איך לעזור לכם, ונחזור אליכם עם הצעה שמתאימה.</span><i aria-hidden="true">←</i></a>
+        </div>
+      </div>
+    </section>
   </div>
   <div data-view="services" hidden>
     <section class="band pband" id="s-pledge">
@@ -1346,6 +1404,18 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
           <details><summary>כבר יש לנו עסק פעיל. זה רלוונטי?</summary><p>בהחלט. דווקא עסק שמתרחב צריך לא פעם ציוד, מימון או רישוי חדש, וגם לקוחות כדי שההרחבה תשתלם.</p></details>
         </div>
         <p class="fmore"><a href="#faq">לכל השאלות הנפוצות<span aria-hidden="true"> ←</span></a></p>
+      </div>
+    </section>
+
+    <section class="band" id="s-more" aria-labelledby="s-more-t">
+      <div class="wrap">
+        <h2 id="s-more-t">אולי זה מה שאתם מחפשים?</h2>
+        <div class="mqs">
+          <a class="mq" href="#equipment"><b>צריכים רק ציוד למטבח?</b><span>קיבלתם הצעה? שלחו לנו אותה, ונבדוק אם אפשר טוב יותר. הבדיקה בלי עלות.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#s-lic" data-go="s-lic"><b>צריכים רק רישיון עסק?</b><span>אדריכלים ומומחי רישוי שמתכננים את העסק לפי הדרישות, מהיום הראשון.</span><i aria-hidden="true">←</i></a>
+          <a class="mq" href="#caterers"><b>העסק כבר פתוח, ומחפשים לקוחות?</b><span>מביאים לקוחות ומכרזים לקייטרינגים, לחברות הסעדה ולמסעדות. לא הבאנו לקוח? לא שילמתם שקל.</span><i aria-hidden="true">←</i></a>
+          <a class="mq q" href="https://meshismc.co.il/shelon/"><b>לא בטוחים מה אתם צריכים?</b><span>שאלון קצר, רק לסמן. ככה נדע בדיוק איך לעזור לכם, ונחזור אליכם עם הצעה שמתאימה.</span><i aria-hidden="true">←</i></a>
+        </div>
       </div>
     </section>
   </div>
@@ -1769,6 +1839,22 @@ html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && topbar.classList.contains('open')) { setMenu(false); mbtn.focus(); } });
   document.addEventListener('click', e => { if (topbar.classList.contains('open') && !topbar.contains(e.target)) setMenu(false); });
+
+  // a question on one page that points to a part of another page (like the licensing part of the services page)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-then]');
+    if (!a) return;
+    const to = $(a.dataset.then);
+    if (!to) return;
+    // the site scrolls smoothly: on a page that just opened, jump straight to the part (no slide from the top)
+    const go = smooth => {
+      to.scrollIntoView({ behavior: smooth && !reduce && !root.classList.contains('a-still') ? 'smooth' : 'instant' });
+      const h = to.querySelector('h2');
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    };
+    if (location.hash === a.getAttribute('href')) { e.preventDefault(); go(true); return; }
+    addEventListener('hashchange', () => setTimeout(() => go(false), 0), { once: true });
+  });
 
   // contact details
   const info = $('info');

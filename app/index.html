@@ -196,7 +196,7 @@
   #pwdDlg form { display:grid; gap:8px; min-width:min(340px, 80vw); }
   #pwdDlg input { padding:9px 10px; font-size:16px; border:1px solid #c9cfdb; border-radius:8px; font-family:inherit; }
   #menu .who { padding:8px 12px 2px; font-size:13px; color:var(--muted); }
-  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro [data-unskip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear, body.ro #qImportBox, body.ro #qSave { display:none !important; }
+  body.ro #addBtn, body.ro [data-take], body.ro [data-skip], body.ro [data-unskip], body.ro #delBtn, body.ro #dlgForm button[type=submit], body.ro #logAdd, body.ro #sentBtn, body.ro #attachBtn, body.ro [data-rmfile], body.ro #toLeadBtn, body.ro #toClientBtn, body.ro #toDealBtn, body.ro #toInvoiceBtn, body.ro #addMyPrice, body.ro [data-useprice], body.ro .tquick, body.ro .tchk, body.ro .tdel, body.ro #tClear, body.ro #qImportBox, body.ro #qSave, body.ro #qNew { display:none !important; }
   /* 📚 מחירון ורישוי: הידע של סוכני הציוד והרישוי (docs/agents-equipment.md) */
   .kintro { color:#4f5668; font-size:14px; margin:0 0 10px; }
   .kjump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
@@ -472,8 +472,8 @@ const LANDING = [
     subj:"פנייה מהאתר של משי: ספק הסעדה, מדף הנחיתה",
     msgs:[["לקייטרינג או לספק הסעדה", "היי, אני גלעד ממשי אס.אמ.סי. אנחנו מביאים לקוחות לקייטרינגים ולספקי הסעדה: חברות, מוסדות, אירועים ומכרזים. אין דמי הצטרפות, ומשלמים לנו רק כשהלקוח חותם. אשמח ל-10 דקות שיחה השבוע.\nכל הפרטים כאן: meshismc.co.il/sapakim"]] },
   { k:"shelon", path:"shelon", g:"special", i:"📝", name:"שאלון היכרות", head:"נכיר אתכם, ונתאים בדיוק.",
-    aud:"לקוח או ספק שכבר בקשר איתנו: ממלא בעצמו, ותשובות נכנסות לכרטיס שלו", live:"2026-12-23", art:"UvENTTVq9Bb6BfjjS9QHq9", img:"thumb.png", hidden:true,
-    subj:"פנייה מהאתר של משי: שאלון היכרות", how:"שולחים מהכרטיס של הלקוח: \"📁 התיקייה\" ← \"🔗 לשלוח ללקוח קישור לשאלון\". ככה הקישור אישי, והתשובות נכנסות לכרטיס הנכון (\"📥 הדבקת תשובות מהמייל\")." },
+    aud:"מי שנכנס מהתפריט באתר (\"שאלון התאמה\"), ולקוח או ספק שכבר בקשר איתנו: ממלא בעצמו, ומסמן מה הוא צריך", live:"2026-12-23", art:"UvENTTVq9Bb6BfjjS9QHq9", img:"thumb.png", noindex:true, menu:"שאלון התאמה",
+    subj:"פנייה מהאתר של משי: שאלון היכרות", how:"ללקוח שכבר במערכת שולחים מהכרטיס שלו: \"📁 התיקייה\" ← \"🔗 לשלוח ללקוח קישור לשאלון\", והתשובות נכנסות לכרטיס שלו. מייל משאלון שמישהו מילא מהתפריט באתר מדביקים ב\"👥 לקוחות פוטנציאליים\" ← \"📥 מישהו מילא את השאלון באתר?\", והמערכת פותחת לבד את הכרטיס המתאים." },
   { k:"hafnaya", path:"hafnaya", g:"special", i:"🎁", name:"מכירים מישהו?", head:"מכירים מישהו שצריך? תעשו טובה לחבר.",
     aud:"שותפים ומפנים: מי שמכיר בעלי עסקים בהסעדה", live:"2026-12-23", art:"U2VSdyKsFfVQvaHn3gN9en", img:"hafnaya/thumb.png", hidden:true,
     subj:"פנייה מהאתר של משי: הפניה מחבר", hold:"עוד לא שולחים: מתחילים רק אחרי אישור של עורך הדין.",
@@ -2670,7 +2670,7 @@ function lpCard(p) {
   const mail = p.subj ? `<p class="meta">✉️ פניות מהטופס מגיעות למייל עם הנושא "<bdi>${esc(p.subj)}</bdi>" · <a href="${esc(GMAIL_SEARCH + encodeURIComponent('subject:"' + p.subj + '"'))}" target="_blank" rel="noopener">🔎 לחפש ב-Gmail</a></p>` : "";
   const refsHtml = refs.length ? `<p class="meta">📥 נרשמו מהדף: <b>${refs.length}</b>${won ? ` · נסגרו: <b>${won}</b>` : ""} · ${refs.slice(0, 6).map(x => `<button type="button" class="linkbtn2" data-go="${x.t}:${esc(x.r.id)}">${esc(x.r.name || "בלי שם")}</button>`).join(", ")}${refs.length > 6 ? " ועוד" : ""}</p>`
     : `<p class="meta muted">📥 עוד לא נרשמו פניות מהדף.</p>`;
-  const extra = [canPriv() && p.art ? `<a href="https://claude.ai/artifact/${esc(p.art)}" target="_blank" rel="noopener">📝 הסקיצה ב-Claude</a>` : "", p.hidden ? "לא מופיע בגוגל, ואין אליו קישור מהאתר" : ""].filter(Boolean).join(" · ");
+  const extra = [canPriv() && p.art ? `<a href="https://claude.ai/artifact/${esc(p.art)}" target="_blank" rel="noopener">📝 הסקיצה ב-Claude</a>` : "", p.hidden ? "לא מופיע בגוגל, ואין אליו קישור מהאתר" : p.noindex ? `לא מופיע בגוגל${p.menu ? `. באתר יש אליו קישור בתפריט ("${esc(p.menu)}")` : ""}` : ""].filter(Boolean).join(" · ");
   return `<article class="card lpcard" id="${id}" aria-labelledby="${id}-h">
     <img class="lpimg" src="${esc(SITE_URL + p.img)}" alt="" loading="lazy" width="1200" height="630">
     <div class="lpbody">
@@ -2924,7 +2924,8 @@ function renderView() {
   if (tab === "deals") rows = filterDeals(rows);
   if (tab === "tasks") rows.sort((a,b) => (a.status === "בוצע") - (b.status === "בוצע") || byDue(a,b));
   if (tab === "myprices") rows.sort((a,b) => String(a.cat || "").localeCompare(String(b.cat || ""), "he") || String(a.name || "").localeCompare(String(b.name || ""), "he"));
-  const top = tab === "myprices" ? mypricesTopHtml() : tab === "suppliers" ? suppliersTopHtml() : tab === "partners" ? partnersTopHtml() : !total ? "" : tab === "leads" ? funnelHtml() : tab === "deals" ? dealsTopHtml() : "";
+  const top = (tab === "myprices" ? mypricesTopHtml() : tab === "suppliers" ? suppliersTopHtml() : tab === "partners" ? partnersTopHtml() : !total ? "" : tab === "leads" ? funnelHtml() : tab === "deals" ? dealsTopHtml() : "")
+    + (tab === "leads" && SHELON_LIVE && canEdit() ? qNewBox() : "");
   if (!rows.length) {
     $("view").innerHTML = top + (total ? `<div class="empty">אין תוצאות שמתאימות לחיפוש או לסינון.</div>` : `<div class="empty">${tab === "partners" ? 'עוד אין שותפים. מתחילים מ-3 עד 5 אנשים שאתה מכיר ושפוגשים בעלי עסקים בהסעדה: רואה חשבון, טכנאי, מתווך, ספק או חבר מהתחום. לוחצים "+ שותף חדש", ובכרטיס יש קישור אישי, הודעת הזמנה מוכנה וכרטיס עם QR. כמה כל אחד מקבל, קובעים ב"⚙️ הכללים".' : tab === "suppliers" ? 'עוד אין ספקים. מתחילים מהספק של עסקת התנור: לוחצים "+ ספק חדש", ומכניסים מה הוא מוכר, באיזה אזור, וכמה עמלה סיכמתם. את הספקים שסוכן הציוד מצא אפשר להוסיף בלחיצה מ"📚 מחירון ורישוי", בחלק "ספקי ציוד לגיוס".' : tab === "myprices" ? 'עוד אין פריטים. לוחצים "+ פריט חדש" ומכניסים מחיר שקיבלתם מהספק. אפשר להתחיל מעסקת התנור: הלקוח קיבל הצעה של 95,000 ₪, ודרכנו זה עלה 82,000 ₪. כדאי לכתוב גם את הדגם, ואם המחיר כולל מע"מ. ובכל עסקה שיש בה מחיר, יש בכרטיס שלה כפתור ששומר את המחיר כאן.' : tab === "deals" ? 'עוד אין עסקאות. כשמישהו פונה על ציוד, רישוי או תוכנית עסקית, לוחצים "+ עסקה חדשה", ממלאים מה צריך ומה הציעו לו, ושולחים לספק את ההודעה המוכנה.' : `אין עדיין ${s.title}. לחץ "+ ${s.one} ${FEM.includes(tab) ? "חדשה" : "חדש"}"${tab === "leads" ? ', או הוסף לקוח מהמסך "הסוכנים מצאו"' : ""}.`}</div>`);
     return;
@@ -3314,6 +3315,75 @@ async function qImport() {
   const m2 = $("qImportMsg"); if (m2) m2.textContent = "";
   const c = $("folderCard"); if (c) c.insertAdjacentHTML("afterbegin", `<p class="qok" role="status">✓ התשובות של הלקוח נכנסו${filled.length ? ", וגם פרטי הקשר שהיו חסרים" : ""}.</p>`);
 }
+// ----- שאלון שמישהו מילא מהאתר, בלי קישור אישי (מ-25/12/2026: "שאלון התאמה" בתפריט של האתר) -----
+// מדביקים את המייל במסך הלקוחות הפוטנציאליים, והמערכת פותחת את הכרטיס שמתאים לסוג: לקוח שמחפש הסעדה ועסק שנפתח
+// ← לקוח פוטנציאלי, עסק שקונה ציוד ← עסקה, ספק הסעדה ← קייטרינג, ספק ציוד ← ספקי ציוד (רק לגלעד).
+// אם הקישור היה אישי, או שהטלפון או המייל כבר במערכת, התשובות נכנסות לכרטיס שכבר קיים
+let QNEW = { open: false, text: "", msg: "", sure: "" };
+const Q_WHO_KIND = { "חברה או מפעל": "מפעל / חברה", "משרד": "משרד / הייטק", "בית ספר, גן או צהרון": "בית ספר / גן / צהרון", "ישיבה או פנימייה": "ישיבה / פנימייה", "בית אבות או מוסד בריאות": "בית אבות / בית חולים", "רשות מקומית": "עירייה / רשות" };
+const Q_SERVE_SECTOR = { "מפעלים וחברות": "מפעלים", "משרדים והייטק": "משרדים והייטק", "בתי ספר, גנים וצהרונים": "בתי ספר, גנים וצהרונים", "ישיבות ופנימיות": "ישיבות, פנימיות", "בתי אבות ובתי חולים": "בתי אבות וקשישים, בתי חולים", "צבא וביטחון": "צבא וביטחון", "אירועים וכנסים": "אירועים וכנסים" };
+const Q_DEST = { buyer: "leads", opening: "leads", equipment: "deals", caterer: "caterers", supplier: "suppliers" };
+const Q_DEST_L = { leads: "לקוח פוטנציאלי", deals: "עסקה ב\"🔧 ציוד ושירותים\"", caterers: "קייטרינג", suppliers: "ספק ב\"🏭 ספקי ציוד\"", clients: "לקוח" };
+function qNewBox() {
+  return `<details class="card pimp" id="qNew"${QNEW.open ? " open" : ""}><summary>📥 מישהו מילא את השאלון באתר? להדביק כאן את המייל</summary>
+    <p class="muted">מדביקים את כל המייל עם הנושא "שאלון היכרות" (יש בו שורה שמתחילה ב-MESHI-Q1). המערכת פותחת לבד את הכרטיס שמתאים: לקוח פוטנציאלי, עסקת ציוד, קייטרינג או ספק ציוד, והתשובות נכנסות ל"📁 התיקייה" שלו. אם הטלפון או המייל כבר במערכת, התשובות נכנסות לכרטיס שכבר קיים.</p>
+    <textarea id="qNewText" aria-label="המייל עם השאלון" style="min-height:110px;width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px">${esc(QNEW.text)}</textarea>
+    <p><button type="button" class="btn" id="qNewBtn">להכניס את השאלון</button></p><p id="qNewMsg" role="status" class="muted">${esc(QNEW.msg)}</p></details>`;
+}
+async function qNewImport() {
+  const text = $("qNewText") ? $("qNewText").value : QNEW.text;
+  const say = m => { QNEW.msg = m; const el = $("qNewMsg"); if (el) el.textContent = m; };
+  const d = qDecode(text);
+  if (!d) { QNEW.sure = ""; return say("לא מצאתי תשובות בהודעה. צריך להדביק את כל המייל, כולל השורה שמתחילה ב-MESHI-Q1."); }
+  const src = ((String(text).match(/מקור הפנייה\s*[:\t]\s*([^\n]+)/) || [])[1] || "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 120);
+  const ok = tt => Q_TABS.includes(tt) && db[tt] && (!PRIV.includes(tt) || canPriv());
+  const arr = v => Array.isArray(v) ? v : v ? [v] : [];
+  const ans = id => arr(d.a[id]).map(v => v === "__other" ? (d.o[id] || "אחר") : v);
+  const entry = { d: isoDay(0), ch: "אחר", t: "📝 מילא את השאלון באתר" + (src ? ` (מקור הפנייה: ${src})` : ""), ts: Date.now() };
+  // הכרטיס שכבר קיים: מהקישור האישי, או לפי הטלפון או המייל
+  let t = "", row = null, how = "";
+  const [rt, rid] = (d.ref || "").split(".");
+  if (rt && ok(rt)) { row = db[rt].find(r => r.id === rid) || null; if (row) { t = rt; how = "מהקישור האישי שלו"; } }
+  if (!row) {
+    const ph = digits9(d.c.c_phone), em = String(d.c.c_email || "").toLowerCase();
+    for (const tt of Q_TABS) {
+      if (!ok(tt)) continue;
+      const r = db[tt].find(x => (ph.length === 9 && digits9(x.phone) === ph) || (em && String(x.email || "").toLowerCase() === em));
+      if (r) { t = tt; row = r; how = "עם אותו טלפון או מייל"; break; }
+    }
+  }
+  const afyun = { type: d.type, a: d.a, o: d.o, notes: d.notes, c: d.c, at: isoDay(0), ts: Date.now(), via: "client" };
+  if (row) {
+    const key = t + ":" + row.id;
+    if (row.afyun && row.afyun.ts && QNEW.sure !== key) { QNEW.sure = key; return say(`ל${row.name || "כרטיס"} (${Q_DEST_L[t]}, ${how}) כבר יש תשובות לשאלון. ללחוץ שוב כדי להחליף אותן בחדשות.`); }
+    row.afyun = afyun;
+    const has = k => SCHEMA[t].fields.some(f => f.k === k);
+    for (const [k, field] of Object.entries(QBANK.map)) if (d.c[k] && !row[field] && has(field)) row[field] = d.c[k];
+    row.log = [...logOf(row), entry];
+    await saveRow(t, row);
+    QNEW = { open: false, text: "", msg: "", sure: "" };
+    render(); go(key);
+    const c = $("folderCard"); if (c) c.insertAdjacentHTML("afterbegin", `<p class="qok" role="status">✓ השאלון נכנס לכרטיס שכבר היה במערכת (${esc(how)}).</p>`);
+    return;
+  }
+  t = Q_DEST[d.type];
+  if (!ok(t)) { QNEW.sure = ""; return say("את השאלון מילא ספק ציוד. ספקי הציוד פרטיים לגלעד, ולכן רק הוא יכול להכניס אותו."); }
+  const areas = ans("areas"), city = d.c.c_city || "";
+  const r = { id: uid(), created: Date.now(), name: d.c.c_name || d.c.c_person || "שאלון מהאתר", contact: [d.c.c_person, d.c.c_role].filter(Boolean).join(", "),
+    phone: d.c.c_phone || "", email: d.c.c_email || "", area: [city, ...areas.filter(a => a !== city)].filter(Boolean).join(", "),
+    nextDate: isoDay(0), notes: `מילא את השאלון באתר (${fmtDate(isoDay(0))}).${src ? " מקור הפנייה: " + src + "." : ""}`, afyun, log: [entry] };
+  if (t === "leads") Object.assign(r, { status: "חדש", lp: "shelon",
+    kind: d.type === "opening" ? "עסק הסעדה שנפתח" : Q_WHO_KIND[ans("who")[0]] || (ans("need").some(v => /אירוע/.test(v)) ? "אירוע / כנס" : "אחר") });
+  else if (t === "deals") Object.assign(r, { kind: "ציוד למטבח", status: "פנייה חדשה", source: "דף הנחיתה", lp: "shelon", item: ans("items").join(", ") });
+  else if (t === "caterers") Object.assign(r, { status: "מעוניין", agreement: "אין", kosher: ans("kosher").join(", "), capacity: ans("meals").length ? ans("meals")[0] + " מנות ביום" : "",
+    sectors: [...new Set([...ans("serve"), ...ans("want")].map(v => Q_SERVE_SECTOR[v]).filter(Boolean))].join(", ") });
+  else Object.assign(r, { status: "מעוניין", agreement: "אין", cats: ans("sells").map(v => v.replace(/ \(.*\)$/, "")).join(", "), brands: String(d.a.brands || ""), services: ans("services").join(", ") });
+  db[t].push(r);
+  await saveRow(t, r);
+  QNEW = { open: false, text: "", msg: "", sure: "" };
+  render(); go(t + ":" + r.id);
+  const c = $("folderCard"); if (c) c.insertAdjacentHTML("afterbegin", `<p class="qok" role="status">✓ השאלון נכנס, ונפתח כרטיס חדש (${esc(Q_DEST_L[t])}). התשובות כאן, בתיקייה.</p>`);
+}
 $("qForm").addEventListener("submit", e => { e.preventDefault(); if (canEdit()) qSave(); });
 $("qForm").addEventListener("click", e => { if (e.target.closest("#qCancel")) $("qDlg").close(); });
 $("qForm").addEventListener("change", e => {
@@ -3398,6 +3468,7 @@ $("dlgForm").addEventListener("change", e => {
 });
 $("view").addEventListener("click", e => {
   if (e.target.closest("#pImpBtn")) { pImport(); return; }
+  if (e.target.closest("#qNewBtn")) { qNewImport(); return; }
   const pp = e.target.closest("[data-ppay]");
   if (pp && pp.dataset.pp) { partnerPay(pp.dataset.pp, pp.dataset.ppay, pp); return; }
   const rs = e.target.closest("#prReset");
@@ -3410,9 +3481,10 @@ $("view").addEventListener("click", e => {
 $("view").addEventListener("submit", e => { if (e.target.id === "prForm") { e.preventDefault(); if (canEdit()) savePRules(e.target); } });
 $("view").addEventListener("input", e => {
   if (e.target.id === "pImpText") { PIMP.text = e.target.value; PIMP.open = true; }
+  if (e.target.id === "qNewText") { QNEW.text = e.target.value; QNEW.open = true; QNEW.sure = ""; }
   const f = e.target.form; if (f && f.id === "prForm") f.dataset.dirty = "1";
 });
-document.addEventListener("toggle", e => { if (e.target.id === "pImp") PIMP.open = e.target.open; }, true);
+document.addEventListener("toggle", e => { if (e.target.id === "pImp") PIMP.open = e.target.open; if (e.target.id === "qNew") QNEW.open = e.target.open; }, true);
 
 // ----- 🙋 מחכה לך: הבקשות של הסוכנים לגלעד (docs/asks.md, מ-23/12/2026) -----
 // הסוכנים כותבים בקשות ל-app/asks.js עם tools/asks.py, והן מגיעות לכאן (במחשב מהקובץ, באינטרנט מהאוסף asks).
